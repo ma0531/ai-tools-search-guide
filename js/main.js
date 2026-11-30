@@ -365,6 +365,9 @@ function filterTools() {
     }
 }
 
+// 文中の改行（\n）を<br>にして表示する（エスケープ後に変換するので安全）
+function escBr(s) { return esc(s).replace(/\n/g, '<br>'); }
+
 function esc(s) {
     return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
@@ -466,7 +469,7 @@ function resetFilters() {
 const CATEGORY_GUIDE = [
     { group: '👑 特別な項目', items: [
         { cat: 'よく使われるAIのTOP10', label: 'よく使われるAIサイトTOP10', icon: '👑',
-          short: '世界で実際によく使われているAIを10個選んだものです。何から試せばいいか迷ったら、まずここから。アクセス解析会社Similarwebの世界ランキングをもとに掲載しています。',
+          short: '世界で実際によく使われているAIのベスト10です。何から試せばいいか迷ったら、まずここからご利用ください。\nアクセス解析会社Similarwebの世界ランキングをもとに掲載しています。（毎月1日更新）',
           long: '',
           ex: 'ChatGPT、Gemini、Claude、DeepSeek、Grok' },
         { cat: 'よく使われるAIのTOP11〜30', label: 'よく使われるAIサイトTOP11〜30', icon: '🥈',
@@ -1086,7 +1089,7 @@ function updateCategoryInfo(cats) {
         <div class="cat-info-item">
             <span class="cat-info-icon" aria-hidden="true">${i.icon}</span>
             <div>
-                <strong>${esc(i.label || i.cat)}</strong>${sep}${esc(i.short)}
+                <strong>${esc(i.label || i.cat)}</strong>${sep}${escBr(i.short)}
                 ${i.hint && !cats.includes(i.hintCat)
                     ? `<br><span class="cat-info-hint">💡 ${esc(i.hint)}
                        <button type="button" class="link-btn" data-pick-cat="${esc(i.hintCat)}" data-replace-cat="${esc(i.cat)}">${isEn() ? 'Switch to these' : 'こちらに切り替える'}</button></span>` : ''}
@@ -1108,7 +1111,7 @@ function openCategoryGuide() {
                     <h4>${i.icon} ${esc(i.label || i.cat)} <span class="count">(${n})</span></h4>
                     <button type="button" class="guide-pick" data-pick-cat="${esc(raw.cat)}" data-only>${isEn() ? 'Show these AI' : 'このAIを表示'}</button>
                 </div>
-                <p>${esc(i.short)}${isEn() ? ' ' : ''}${esc(i.long)}</p>
+                <p>${escBr(i.short)}${isEn() ? ' ' : ''}${esc(i.long)}</p>
                 <p class="guide-ex">${isEn() ? 'e.g. ' : '例：'}${esc(raw.ex)}</p>
             </div>`;
         }).join('')}`).join('');
