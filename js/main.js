@@ -534,7 +534,7 @@ const CATEGORY_GUIDE = [
         { cat: '画像編集', icon: '✂️',
           short: 'すでにある写真や画像を加工するAIです。背景除去、不要物の消去、高画質化など。',
           long: '背景を消す、写り込んだ物を消す、小さい画像をきれいに拡大する、といった作業が数秒でできます。',
-          ex: 'remove.bg、Upscayl、Photopea',
+          ex: 'Photoroom、Upscayl、Photopea',
           hint: 'ゼロから画像を作りたいなら「画像作成」です。', hintCat: '画像作成' },
         { cat: '3Dモデル生成', icon: '🧊',
           short: '文章や画像から、立体的な3Dデータを作るAIです。',

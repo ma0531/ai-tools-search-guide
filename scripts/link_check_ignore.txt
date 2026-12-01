@@ -39,6 +39,10 @@ OpenCV
 Comet
 TurboScribe
 Tensor.Art
+Picsart
+Meshy
+Ecosia
+niji・journey
 
 # --- ログイン画面に転送されるだけで正常なサイト ---
 Gemini Notebook（旧NotebookLM）
