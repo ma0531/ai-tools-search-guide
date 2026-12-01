@@ -469,7 +469,7 @@ function resetFilters() {
 const CATEGORY_GUIDE = [
     { group: '👑 特別な項目', items: [
         { cat: 'よく使われるAIのTOP10', label: 'よく使われるAIサイトTOP10', icon: '👑',
-          short: '世界で実際によく使われているAIのベスト10です。何から試せばいいか迷ったら、まずここからご利用ください。\nアクセス解析会社Similarwebの世界ランキングをもとに掲載しています。（毎月1日更新）',
+          short: '世界で実際によく使われているAIのベスト10です。何から試せばいいか迷ったら、まずここからご利用ください。\nアクセス解析会社Similarwebの世界ランキングをもとに掲載しています。（毎月1日頃更新）',
           long: '',
           ex: 'ChatGPT、Gemini、Claude、DeepSeek、Grok' },
         { cat: 'よく使われるAIのTOP11〜30', label: 'よく使われるAIサイトTOP11〜30', icon: '🥈',
