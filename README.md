@@ -35,7 +35,7 @@
 | ⭐ お気に入り | 気になるAIを保存（登録不要） |
 | 🔗 条件の共有 | 絞り込んだ状態をURLで共有 |
 | 📘 目的の説明 | 各目的の意味や、迷いやすい組み合わせの違いを解説 |
-| 📖 AIの詳しい情報 | よく使われるAIのTOP10について、モデルの種類・料金プラン・他にない機能・使い方（図つき）を専用ページで紹介 |
+| 📖 AIの詳しい情報 | よく使われるAIのTOP30について、モデルの種類・料金プラン・他にない機能・使い方（図つき）を専用ページで紹介 |
 | 🌐 日本語 / English | ボタン1つで英語表示に切り替え |
 | 📱 スマホ対応 | スマホではカード形式で見やすく表示 |
 | ♿ アクセシビリティ | 読み上げソフト・キーボード操作・音声操作に対応 |
@@ -92,7 +92,7 @@ A search site for finding **free AI tools by what you want to do** — create im
 | ⭐ Favorites | Save tools you like (no account needed) |
 | 🔗 Share filters | Share your current filters as a URL |
 | 📘 Categories explained | Explanations of each category and commonly confused pairs |
-| 📖 AI details | For the Top 10 most-used AI tools, a dedicated page with models, pricing, unique features and how to use them (Japanese only) |
+| 📖 AI details | For the Top 30 most-used AI tools, a dedicated page with models, pricing, unique features and how to use them (Japanese only) |
 | 🌐 日本語 / English | Switch languages with one click |
 | 📱 Mobile-friendly | Card layout on phones |
 | ♿ Accessibility | Works with screen readers, keyboard and voice control |
