@@ -55,7 +55,20 @@ document.addEventListener('DOMContentLoaded', function () {
     setupFeedbackLink();
     setupEventListeners();
     loadTools();
+    loadDetailNames();
 });
+
+// 詳しい情報のページ（detail.html）があるAIの名前一覧
+let detailNames = new Set();
+function loadDetailNames() {
+    fetch('data/details.json', { cache: 'no-cache' })
+        .then(r => r.ok ? r.json() : Promise.reject())
+        .then(data => { detailNames = new Set(Object.keys(data.tools || {})); })
+        .catch(() => { /* 読めなくても検索はそのまま使える */ });
+}
+function detailUrl(name) {
+    return `detail.html?ai=${encodeURIComponent(name)}`;
+}
 
 // ==========================================
 // 表示サイズ
@@ -1013,6 +1026,10 @@ function openModal(name) {
             <dt>${d.limit}</dt><dd>${esc(limitOf(tool))}</dd>
         </dl>
         ${tips.length ? `<h3>${T().tipsTitle}</h3><ul class="tips">${tips.join('')}</ul>` : ''}
+        ${detailNames.has(tool.name) ? `
+        <a class="more-detail-btn" href="${esc(detailUrl(tool.name))}">
+            <span aria-hidden="true">📖 </span>${isEn() ? 'See full details: models, pricing, unique features and how to use' : 'もっと詳しく見る（モデル・料金・他にない機能・使い方）'}
+        </a>` : ''}
         <div class="modal-actions">
             ${favButton(tool)}
             <a class="open-btn" href="${esc(tool.url)}" target="_blank" rel="noopener noreferrer">${T().officialSite} <span aria-hidden="true">→</span><span class="sr-only">${T().newTab}</span></a>

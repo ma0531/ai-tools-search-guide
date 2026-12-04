@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIの詳しい情報｜AIサイト検索ガイド</title>
+    <meta name="description" content="AIのモデルの種類、料金プラン、他にはない機能、かんたんな使い方をまとめた詳細ページです。">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔍</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/detail.css">
+    <!-- 自分のアクセスをGA4から除外するスイッチ（index.html と同じしくみ） -->
+    <script>
+      (function () {
+        var KEY = 'ga-optout';
+        var optout = false;
+        try {
+          var v = new URLSearchParams(location.search).get('notrack');
+          if (v === '1') localStorage.setItem(KEY, '1');
+          if (v === '0') localStorage.removeItem(KEY);
+          optout = localStorage.getItem(KEY) === '1';
+        } catch (e) { /* 保存できない環境では何もしない */ }
+        window.gaOptOut = optout;
+        if (optout || location.hostname !== 'ma0531.github.io') {
+          window['ga-disable-G-54THXGKFR8'] = true;
+        }
+      })();
+    </script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-54THXGKFR8"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-54THXGKFR8');
+    </script>
+</head>
+<body id="top">
+    <div class="container detail-container">
+        <div class="top-bar">
+            <div class="top-left">
+                <a class="back-link" id="backLink" href="index.html">← 検索に戻る</a>
+                <p class="ai-disclaimer">⚠️このサイトは生成AIで作成してますので、誤情報が含まれてる可能性があります。⚠️</p>
+            </div>
+        </div>
+
+        <main id="detail" class="detail-main" aria-live="polite">
+            <p class="detail-loading">読み込み中…</p>
+        </main>
+
+        <footer>
+            <p>© 2026 AIサイト検索ガイド</p>
+            <p>AI検索ガイド by まーくん</p>
+        </footer>
+    </div>
+    <script src="js/detail.js"></script>
+</body>
+</html>
