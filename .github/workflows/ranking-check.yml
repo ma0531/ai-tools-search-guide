@@ -1,0 +1,26 @@
+# 毎日、Similarweb の AI サイトランキングが新しい月に更新されたかを調べます。
+# 更新されていたら、リポジトリの「Issues」に書き込みます（GitHub から通知メールが届きます）。
+name: ランキング更新チェック
+
+on:
+  schedule:
+    - cron: "0 0 * * *"   # 毎日 朝9時（日本時間）
+  workflow_dispatch:       # 「Run workflow」ボタンで手動実行もできる
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: ランキングの月を確認
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/check_ranking.py

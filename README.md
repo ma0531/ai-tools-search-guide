@@ -64,6 +64,7 @@
 - **サイト**：HTML / CSS / JavaScript のみ（フレームワークなし）、GitHub Pagesで公開
 - **データ管理**：`data/ai-tools.xlsx` を更新すると、GitHub Actionsが自動で `data/ai-tools.json` に変換（入力ミスがあれば変換を止めて場所を表示）
 - **リンク切れチェック**：GitHub Actionsが毎週すべてのURLを確認し、結果をIssuesに報告
+- **ランキング更新チェック**：GitHub Actionsが毎日Similarwebのランキングを確認し、新しい月に更新されたらIssuesでお知らせ（反映済みの月は `scripts/ranking_month.txt`）
 
 ### 制作について
 
