@@ -413,6 +413,13 @@ body.view-mobile .action-buttons button { width: 100%; }
 .detail-list dd { color: #333; }
 .tips { padding-left: 1.2em; font-size: 0.9rem; line-height: 1.7; color: #444; }
 .modal-actions { display: flex; align-items: center; gap: 10px; margin-top: 18px; }
+/* 詳しい情報のページへのボタン（詳細ページがあるAIだけ表示） */
+.more-detail-btn {
+    display: block; margin-top: 16px; padding: 12px; border-radius: 10px;
+    background: #fff7d6; border: 2px solid #f2c94c; color: #6b4e00;
+    font-weight: 700; text-align: center; text-decoration: none;
+}
+.more-detail-btn:hover { background: #ffefad; }
 .modal-actions .open-btn { flex: 1; }
 .modal-actions .fav-btn { font-size: 1.8rem; }
 body.modal-open { overflow: hidden; }
