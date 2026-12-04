@@ -3,36 +3,113 @@
   "tools": {
     "ChatGPT": {
       "summary": "OpenAIが開発した、世界でいちばん使われている対話型AIです。文章・画像・音声会話・調べもの・プログラム作成までを1つでこなす「万能型」で、つながる外部アプリの多さが強みです。",
-      "for": { "personal": true, "business": true, "text": "個人向けの「無料・Go・Plus・Pro」と、会社向けの「Business・Enterprise」があります。" },
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "個人向けの「無料・Go・Plus・Pro」と、会社向けの「Business・Enterprise」があります。"
+      },
       "unique": [
-        { "title": "外部アプリを会話の中から使える", "text": "Canva・Spotify・PowerPoint・Excelなどのアプリを、ChatGPTの画面から呼び出して操作できます。連携できるアプリの数は、他のAIより多いのが特徴です。" },
-        { "title": "Dots（先回りアシスタント）", "text": "Plus以上で使える機能です。こちらが聞く前に、関心や予定に合わせて情報や提案を届けてくれます。" },
-        { "title": "学習モード（Study mode）", "text": "答えをすぐ教えるのではなく、質問を重ねながら自分で理解できるように導いてくれる、勉強向けのモードです。" },
-        { "title": "決まった時間に自動で作業（スケジュール実行）", "text": "「毎朝7時に今日のニュースを3行でまとめて」のように頼むと、決まった時間に自動で実行して知らせてくれます（有料プラン）。" },
-        { "title": "Codex（プログラミング代行）", "text": "プログラムの作成・修正・テストを任せられるAIエージェントです。無料版でも少し試せます。" }
+        {
+          "title": "外部アプリを会話の中から使える",
+          "text": "Canva・Spotify・PowerPoint・Excelなどのアプリを、ChatGPTの画面から呼び出して操作できます。連携できるアプリの数は、他のAIより多いのが特徴です。"
+        },
+        {
+          "title": "Dots（先回りアシスタント）",
+          "text": "Plus以上で使える機能です。こちらが聞く前に、関心や予定に合わせて情報や提案を届けてくれます。"
+        },
+        {
+          "title": "学習モード（Study mode）",
+          "text": "答えをすぐ教えるのではなく、質問を重ねながら自分で理解できるように導いてくれる、勉強向けのモードです。"
+        },
+        {
+          "title": "決まった時間に自動で作業（スケジュール実行）",
+          "text": "「毎朝7時に今日のニュースを3行でまとめて」のように頼むと、決まった時間に自動で実行して知らせてくれます（有料プラン）。"
+        },
+        {
+          "title": "Codex（プログラミング代行）",
+          "text": "プログラムの作成・修正・テストを任せられるAIエージェントです。無料版でも少し試せます。"
+        }
       ],
       "models": [
-        { "name": "GPT-6 Luna", "plan": "無料〜", "text": "速くて軽いモデル。日常の質問や文章作成に向いています。" },
-        { "name": "GPT-6 Sol / GPT-6.1 Sol", "plan": "Plus〜", "text": "じっくり考える高性能モデル。難しい分析や長い文章に向いています。" },
-        { "name": "GPT-6 Astra", "plan": "Plus〜（Proで最大限）", "text": "最上位の推論モデル。専門的な調査や難しい問題に向いています。" },
-        { "name": "GPT-5.6 シリーズ", "plan": "有料プラン", "text": "1つ前の世代のモデル。以前の答え方に慣れている人向けです。" }
+        {
+          "name": "GPT-6 Luna",
+          "plan": "無料〜",
+          "text": "速くて軽いモデル。日常の質問や文章作成に向いています。"
+        },
+        {
+          "name": "GPT-6 Sol / GPT-6.1 Sol",
+          "plan": "Plus〜",
+          "text": "じっくり考える高性能モデル。難しい分析や長い文章に向いています。"
+        },
+        {
+          "name": "GPT-6 Astra",
+          "plan": "Plus〜（Proで最大限）",
+          "text": "最上位の推論モデル。専門的な調査や難しい問題に向いています。"
+        },
+        {
+          "name": "GPT-5.6 シリーズ",
+          "plan": "有料プラン",
+          "text": "1つ前の世代のモデル。以前の答え方に慣れている人向けです。"
+        }
       ],
       "modelNote": "モデルは画面上部のモデル名の部分で切り替えます。名前や使えるプランはよく変わります。",
       "plans": [
-        { "name": "無料", "price": "0円", "who": "個人", "text": "GPT-6 Lunaが使えます。画像作成・音声会話・Deep Researchも回数制限つきで試せます。" },
-        { "name": "Go", "price": "月1,400円", "who": "個人", "text": "無料版より多く使えます。広告が表示される場合があります。" },
-        { "name": "Plus", "price": "月3,000円", "who": "個人", "text": "高性能モデル、Deep Researchの拡大、プロジェクト、カスタムGPT、Dotsなど。" },
-        { "name": "Pro", "price": "月16,800円〜（3段階）", "who": "個人", "text": "最上位モデルと最大の利用量。毎月のAPIクレジット付き。" },
-        { "name": "Business", "price": "1人 月3,050円（年払い）／月3,850円（月払い）", "who": "法人", "text": "2人から契約できる会社向けプラン。管理機能付き。" },
-        { "name": "Enterprise", "price": "要問い合わせ", "who": "法人", "text": "大企業向け。" }
+        {
+          "name": "無料",
+          "price": "0円",
+          "who": "個人",
+          "text": "GPT-6 Lunaが使えます。画像作成・音声会話・Deep Researchも回数制限つきで試せます。"
+        },
+        {
+          "name": "Go",
+          "price": "月1,400円",
+          "who": "個人",
+          "text": "無料版より多く使えます。広告が表示される場合があります。"
+        },
+        {
+          "name": "Plus",
+          "price": "月3,000円",
+          "who": "個人",
+          "text": "高性能モデル、Deep Researchの拡大、プロジェクト、カスタムGPT、Dotsなど。"
+        },
+        {
+          "name": "Pro",
+          "price": "月16,800円〜（3段階）",
+          "who": "個人",
+          "text": "最上位モデルと最大の利用量。毎月のAPIクレジット付き。"
+        },
+        {
+          "name": "Business",
+          "price": "1人 月3,050円（年払い）／月3,850円（月払い）",
+          "who": "法人",
+          "text": "2人から契約できる会社向けプラン。管理機能付き。"
+        },
+        {
+          "name": "Enterprise",
+          "price": "要問い合わせ",
+          "who": "法人",
+          "text": "大企業向け。"
+        }
       ],
       "priceNote": "日本円は公式の料金ページの表示（2026年10〜11月時点）。アプリ内で課金すると金額が変わることがあります。",
       "pricingUrl": "https://chatgpt.com/pricing",
       "marks": [
-        { "at": "top", "label": "モデル名：押すとモデルを切り替えられる" },
-        { "at": "plus", "label": "＋：ファイル・画像の追加、Deep Researchなどのツール" },
-        { "at": "input", "label": "入力欄：やりたいことを普通の文章で書く" },
-        { "at": "mic", "label": "マイク：声で入力・音声で会話" }
+        {
+          "at": "top",
+          "label": "モデル名：押すとモデルを切り替えられる"
+        },
+        {
+          "at": "plus",
+          "label": "＋：ファイル・画像の追加、Deep Researchなどのツール"
+        },
+        {
+          "at": "input",
+          "label": "入力欄：やりたいことを普通の文章で書く"
+        },
+        {
+          "at": "mic",
+          "label": "マイク：声で入力・音声で会話"
+        }
       ],
       "steps": [
         "chatgpt.com を開くか、スマホアプリを入れます。ログインしなくても少し試せます。",
@@ -47,42 +124,125 @@
         "大事な情報は、出典や公式サイトで確認しましょう。"
       ],
       "sources": [
-        { "label": "ChatGPT 公式料金ページ", "url": "https://chatgpt.com/pricing" },
-        { "label": "ChatGPT料金プランの日本円比較（Zenken AI）", "url": "https://ai.zenken.co.jp/post/chatgpt-plan-comparison/" }
+        {
+          "label": "ChatGPT 公式料金ページ",
+          "url": "https://chatgpt.com/pricing"
+        },
+        {
+          "label": "ChatGPT料金プランの日本円比較（Zenken AI）",
+          "url": "https://ai.zenken.co.jp/post/chatgpt-plan-comparison/"
+        }
       ]
     },
     "Google Gemini": {
       "summary": "Googleが開発したAIです。Gmail・Googleドライブ・カレンダー・マップ・YouTubeなどGoogleのサービスとつながるのが最大の特徴で、画像の編集や動画づくりも得意です。",
-      "for": { "personal": true, "business": true, "text": "個人向けの「無料・Google AI Plus・Pro・Ultra」と、会社向けの「Gemini with Google Workspace」「Gemini Enterprise」があります。" },
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "個人向けの「無料・Google AI Plus・Pro・Ultra」と、会社向けの「Gemini with Google Workspace」「Gemini Enterprise」があります。"
+      },
       "unique": [
-        { "title": "Googleのサービスとつながる", "text": "Gmail・Googleドライブ・カレンダー・マップ・YouTubeの情報を使って答えられます。「先週届いた旅行の予約メールをまとめて」といった頼み方ができます。" },
-        { "title": "Nano Bananaで自然な画像編集", "text": "写真の一部だけを変える、人物の雰囲気を保ったまま服や背景を変えるなど、自然な画像編集が得意です。" },
-        { "title": "Gemini Notebookの音声解説", "text": "資料を読み込ませると、2人がラジオのように会話する形で内容を解説する音声を作ってくれます。" },
-        { "title": "Gemini Live（カメラ・画面を見せて会話）", "text": "スマホのカメラや画面を映しながら、声でそのまま相談できます。" },
-        { "title": "保存容量がセットになる", "text": "有料プランには、GmailやGoogleフォトでも使える保存容量（400GB〜）が付いてきます。" }
+        {
+          "title": "Googleのサービスとつながる",
+          "text": "Gmail・Googleドライブ・カレンダー・マップ・YouTubeの情報を使って答えられます。「先週届いた旅行の予約メールをまとめて」といった頼み方ができます。"
+        },
+        {
+          "title": "Nano Bananaで自然な画像編集",
+          "text": "写真の一部だけを変える、人物の雰囲気を保ったまま服や背景を変えるなど、自然な画像編集が得意です。"
+        },
+        {
+          "title": "Gemini Notebookの音声解説",
+          "text": "資料を読み込ませると、2人がラジオのように会話する形で内容を解説する音声を作ってくれます。"
+        },
+        {
+          "title": "Gemini Live（カメラ・画面を見せて会話）",
+          "text": "スマホのカメラや画面を映しながら、声でそのまま相談できます。"
+        },
+        {
+          "title": "保存容量がセットになる",
+          "text": "有料プランには、GmailやGoogleフォトでも使える保存容量（400GB〜）が付いてきます。"
+        }
       ],
       "models": [
-        { "name": "Gemini 4 Hydrogen", "plan": "無料〜", "text": "速くて軽いモデル。普段の会話や調べものに向いています。" },
-        { "name": "Gemini 4 Neon", "plan": "Google AI Plus〜", "text": "性能と速さのバランスが良いモデルです。" },
-        { "name": "Gemini 4 Carbon", "plan": "Google AI Pro〜", "text": "最上位モデル。難しい分析や長い資料の読み込みに向いています。" },
-        { "name": "Nano Banana / Veo", "plan": "無料〜（上限はプランで変わる）", "text": "Nano Bananaは画像の生成・編集、Veoは動画の生成に使われるモデルです。" }
+        {
+          "name": "Gemini 4 Hydrogen",
+          "plan": "無料〜",
+          "text": "速くて軽いモデル。普段の会話や調べものに向いています。"
+        },
+        {
+          "name": "Gemini 4 Neon",
+          "plan": "Google AI Plus〜",
+          "text": "性能と速さのバランスが良いモデルです。"
+        },
+        {
+          "name": "Gemini 4 Carbon",
+          "plan": "Google AI Pro〜",
+          "text": "最上位モデル。難しい分析や長い資料の読み込みに向いています。"
+        },
+        {
+          "name": "Nano Banana / Veo",
+          "plan": "無料〜（上限はプランで変わる）",
+          "text": "Nano Bananaは画像の生成・編集、Veoは動画の生成に使われるモデルです。"
+        }
       ],
       "modelNote": "普段は「自動」でモデルが選ばれます。名前や使えるプランはよく変わります。",
       "plans": [
-        { "name": "無料", "price": "0円", "who": "個人", "text": "画像の生成・編集、Deep Research、Gemini Live、Canvasなど。保存容量15GB。" },
-        { "name": "Google AI Plus", "price": "月725円", "who": "個人", "text": "無料版の2倍の利用量、動画生成、Gmailでの利用、保存容量400GB。" },
-        { "name": "Google AI Pro", "price": "月2,900円", "who": "個人", "text": "無料版の4倍の利用量、Gmail・ドキュメントでの利用、保存容量5TB。" },
-        { "name": "Google AI Ultra", "price": "月14,500円／月32,000円", "who": "個人", "text": "Proの5倍／20倍の利用量、最新機能を先行して利用、保存容量20TB〜。" },
-        { "name": "Gemini with Google Workspace", "price": "1人 月14ドル", "who": "法人", "text": "会社のGmail・ドキュメントなどでGeminiを使えます。" },
-        { "name": "Gemini Enterprise", "price": "1人 月30ドル", "who": "法人", "text": "社内データと連携する企業向けのAI。" }
+        {
+          "name": "無料",
+          "price": "0円",
+          "who": "個人",
+          "text": "画像の生成・編集、Deep Research、Gemini Live、Canvasなど。保存容量15GB。"
+        },
+        {
+          "name": "Google AI Plus",
+          "price": "月725円",
+          "who": "個人",
+          "text": "無料版の2倍の利用量、動画生成、Gmailでの利用、保存容量400GB。"
+        },
+        {
+          "name": "Google AI Pro",
+          "price": "月2,900円",
+          "who": "個人",
+          "text": "無料版の4倍の利用量、Gmail・ドキュメントでの利用、保存容量5TB。"
+        },
+        {
+          "name": "Google AI Ultra",
+          "price": "月14,500円／月32,000円",
+          "who": "個人",
+          "text": "Proの5倍／20倍の利用量、最新機能を先行して利用、保存容量20TB〜。"
+        },
+        {
+          "name": "Gemini with Google Workspace",
+          "price": "1人 月14ドル",
+          "who": "法人",
+          "text": "会社のGmail・ドキュメントなどでGeminiを使えます。"
+        },
+        {
+          "name": "Gemini Enterprise",
+          "price": "1人 月30ドル",
+          "who": "法人",
+          "text": "社内データと連携する企業向けのAI。"
+        }
       ],
       "priceNote": "個人向けは公式ページの日本円表示（2026年12月確認）。法人向けはドル表示です。",
       "pricingUrl": "https://gemini.google/subscriptions/",
       "marks": [
-        { "at": "top", "label": "モード：「自動」のほかDeep Researchなどを選べる" },
-        { "at": "plus", "label": "＋：ファイル・写真・Googleドライブの資料を追加" },
-        { "at": "input", "label": "入力欄：「Geminiに相談」に質問を書く" },
-        { "at": "mic", "label": "マイク／Live：声で会話（カメラや画面も見せられる）" }
+        {
+          "at": "top",
+          "label": "モード：「自動」のほかDeep Researchなどを選べる"
+        },
+        {
+          "at": "plus",
+          "label": "＋：ファイル・写真・Googleドライブの資料を追加"
+        },
+        {
+          "at": "input",
+          "label": "入力欄：「Geminiに相談」に質問を書く"
+        },
+        {
+          "at": "mic",
+          "label": "マイク／Live：声で会話（カメラや画面も見せられる）"
+        }
       ],
       "steps": [
         "gemini.google.com を開くか、スマホアプリを入れて、Googleアカウントでログインします。",
@@ -97,42 +257,125 @@
         "作った画像には、AIで作ったことを示す見えない印（SynthID）が入ります。"
       ],
       "sources": [
-        { "label": "Gemini 公式プランページ", "url": "https://gemini.google/subscriptions/" },
-        { "label": "Gemini 公式サイト（機能の紹介）", "url": "https://gemini.google/overview/" }
+        {
+          "label": "Gemini 公式プランページ",
+          "url": "https://gemini.google/subscriptions/"
+        },
+        {
+          "label": "Gemini 公式サイト（機能の紹介）",
+          "url": "https://gemini.google/overview/"
+        }
       ]
     },
     "Claude": {
       "summary": "Anthropicが開発したAIです。長い資料の読み込み、自然で丁寧な文章、プログラム作成に強く、会話の横に動くアプリや図をその場で作る「アーティファクト」が特徴です。",
-      "for": { "personal": true, "business": true, "text": "個人向けの「Free・Pro・Max・Ultra」と、会社向けの「Team・Enterprise」があります。" },
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "個人向けの「Free・Pro・Max・Ultra」と、会社向けの「Team・Enterprise」があります。"
+      },
       "unique": [
-        { "title": "アーティファクト（作ったものがその場で動く）", "text": "「家計簿アプリを作って」「この表をグラフにして」と頼むと、会話の横に、実際に動くアプリや図が表示されます。リンクで人に共有することもできます。" },
-        { "title": "Claude Code（プログラミングをまるごと任せる）", "text": "プログラムの作成・修正からテストまでを任せられるAIエージェントです（Pro以上）。" },
-        { "title": "ChromeやExcel・Wordの中で使える", "text": "Claude in Chromeはブラウザの操作を手伝い、Microsoft 365版はExcel・Word・PowerPointの中で使えます（Pro以上）。" },
-        { "title": "スライド・文書・デザインを作る", "text": "Claude Slides・Docs・Designで、発表スライドや文書、デザインを作れます。無料版でも使えます。" },
-        { "title": "プロジェクトで資料と指示をまとめる", "text": "よく使う資料や「こう答えて」という指示をプロジェクトに入れておくと、毎回説明しなくて済みます。" }
+        {
+          "title": "アーティファクト（作ったものがその場で動く）",
+          "text": "「家計簿アプリを作って」「この表をグラフにして」と頼むと、会話の横に、実際に動くアプリや図が表示されます。リンクで人に共有することもできます。"
+        },
+        {
+          "title": "Claude Code（プログラミングをまるごと任せる）",
+          "text": "プログラムの作成・修正からテストまでを任せられるAIエージェントです（Pro以上）。"
+        },
+        {
+          "title": "ChromeやExcel・Wordの中で使える",
+          "text": "Claude in Chromeはブラウザの操作を手伝い、Microsoft 365版はExcel・Word・PowerPointの中で使えます（Pro以上）。"
+        },
+        {
+          "title": "スライド・文書・デザインを作る",
+          "text": "Claude Slides・Docs・Designで、発表スライドや文書、デザインを作れます。無料版でも使えます。"
+        },
+        {
+          "title": "プロジェクトで資料と指示をまとめる",
+          "text": "よく使う資料や「こう答えて」という指示をプロジェクトに入れておくと、毎回説明しなくて済みます。"
+        }
       ],
       "models": [
-        { "name": "Haiku", "plan": "無料〜", "text": "いちばん速くて軽いモデル。簡単な質問や短い文章に向いています。" },
-        { "name": "Sonnet", "plan": "無料〜", "text": "性能と速さのバランスが良い、普段使いの中心になるモデルです。" },
-        { "name": "Opus", "plan": "Pro〜", "text": "高性能モデル。難しい分析や長い文章、複雑なプログラムに向いています。" },
-        { "name": "Fable（Mythosシリーズ）", "plan": "Pro〜（Proは利用クレジットで）", "text": "最上位モデル。Max以上では週の利用上限の半分まで使えます。" }
+        {
+          "name": "Haiku",
+          "plan": "無料〜",
+          "text": "いちばん速くて軽いモデル。簡単な質問や短い文章に向いています。"
+        },
+        {
+          "name": "Sonnet",
+          "plan": "無料〜",
+          "text": "性能と速さのバランスが良い、普段使いの中心になるモデルです。"
+        },
+        {
+          "name": "Opus",
+          "plan": "Pro〜",
+          "text": "高性能モデル。難しい分析や長い文章、複雑なプログラムに向いています。"
+        },
+        {
+          "name": "Fable（Mythosシリーズ）",
+          "plan": "Pro〜（Proは利用クレジットで）",
+          "text": "最上位モデル。Max以上では週の利用上限の半分まで使えます。"
+        }
       ],
       "modelNote": "公式サイトでは、モデルはバージョン番号を付けずに紹介されています。入力欄のモデル名から切り替えます。",
       "plans": [
-        { "name": "Free", "price": "0ドル", "who": "個人", "text": "Sonnet・Haikuが使えます。Web検索、ファイル作成、アーティファクト、メモリーなど。5時間ごと・週ごとの上限あり。" },
-        { "name": "Pro", "price": "月20ドル（年払いなら月17ドル）", "who": "個人", "text": "Opus・Fableも利用可能。Claude Code、Research、プロジェクト、Claude in Chromeなど。" },
-        { "name": "Max", "price": "月100ドル", "who": "個人", "text": "Proの5倍の利用量。毎月100ドル分のAPIクレジット付き。" },
-        { "name": "Ultra", "price": "月200ドル", "who": "個人", "text": "Proの10倍の利用量（週あたり）。5時間ごとの上限なし（本人確認済みの場合）。" },
-        { "name": "Team", "price": "1人 月25ドル（年払い20ドル）、プレミアム席 月125ドル（年払い100ドル）", "who": "法人", "text": "2〜150人向け。管理機能、シングルサインオン、入力内容を学習に使わない設定が標準。" },
-        { "name": "Enterprise", "price": "1人 月20ドル＋利用量（年払い・20人〜）", "who": "法人", "text": "大企業向けのセキュリティ・管理機能。" }
+        {
+          "name": "Free",
+          "price": "0ドル",
+          "who": "個人",
+          "text": "Sonnet・Haikuが使えます。Web検索、ファイル作成、アーティファクト、メモリーなど。5時間ごと・週ごとの上限あり。"
+        },
+        {
+          "name": "Pro",
+          "price": "月20ドル（年払いなら月17ドル）",
+          "who": "個人",
+          "text": "Opus・Fableも利用可能。Claude Code、Research、プロジェクト、Claude in Chromeなど。"
+        },
+        {
+          "name": "Max",
+          "price": "月100ドル",
+          "who": "個人",
+          "text": "Proの5倍の利用量。毎月100ドル分のAPIクレジット付き。"
+        },
+        {
+          "name": "Ultra",
+          "price": "月200ドル",
+          "who": "個人",
+          "text": "Proの10倍の利用量（週あたり）。5時間ごとの上限なし（本人確認済みの場合）。"
+        },
+        {
+          "name": "Team",
+          "price": "1人 月25ドル（年払い20ドル）、プレミアム席 月125ドル（年払い100ドル）",
+          "who": "法人",
+          "text": "2〜150人向け。管理機能、シングルサインオン、入力内容を学習に使わない設定が標準。"
+        },
+        {
+          "name": "Enterprise",
+          "price": "1人 月20ドル＋利用量（年払い・20人〜）",
+          "who": "法人",
+          "text": "大企業向けのセキュリティ・管理機能。"
+        }
       ],
       "priceNote": "公式ページはドル表示（税別）です（2026年12月確認）。",
       "pricingUrl": "https://claude.com/pricing",
       "marks": [
-        { "at": "plus", "label": "＋：ファイルの追加、プロジェクト、外部サービスとの連携" },
-        { "at": "input", "label": "入力欄：頼みごとを書く" },
-        { "at": "toggle", "label": "モデル名：押すとSonnet・Opusなどに切り替え" },
-        { "at": "mic", "label": "マイク：音声モードで会話" }
+        {
+          "at": "plus",
+          "label": "＋：ファイルの追加、プロジェクト、外部サービスとの連携"
+        },
+        {
+          "at": "input",
+          "label": "入力欄：頼みごとを書く"
+        },
+        {
+          "at": "toggle",
+          "label": "モデル名：押すとSonnet・Opusなどに切り替え"
+        },
+        {
+          "at": "mic",
+          "label": "マイク：音声モードで会話"
+        }
       ],
       "steps": [
         "claude.ai を開き、メールアドレスかGoogleアカウントで登録します。",
@@ -147,35 +390,88 @@
         "長い会話ほど上限に早く達するので、話題が変わったら新しいチャットを始めるのがおすすめです。"
       ],
       "sources": [
-        { "label": "Claude 公式料金ページ", "url": "https://claude.com/pricing" },
-        { "label": "Claude 公式サイト", "url": "https://claude.com/product/overview" }
+        {
+          "label": "Claude 公式料金ページ",
+          "url": "https://claude.com/pricing"
+        },
+        {
+          "label": "Claude 公式サイト",
+          "url": "https://claude.com/product/overview"
+        }
       ]
     },
     "DeepSeek": {
       "summary": "中国のDeepSeek社が開発したAIです。高い推論力を持ちながら、Web版もアプリも無料で使えるのが最大の特徴です。モデルも公開されていて、誰でもダウンロードできます。",
-      "for": { "personal": true, "business": true, "text": "個人はWeb版・アプリを無料で使えます。会社や開発者は、使った分だけ払うAPIで自分のサービスに組み込めます。" },
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "個人はWeb版・アプリを無料で使えます。会社や開発者は、使った分だけ払うAPIで自分のサービスに組み込めます。"
+      },
       "unique": [
-        { "title": "深く考えるモードまで無料", "text": "「DeepThink」をオンにすると、考える過程を見せながら、数学や論理の難しい問題をじっくり解きます。他社では有料のことが多い機能が無料です。" },
-        { "title": "モデルが公開されている（オープンウェイト）", "text": "AIの中身（モデル）が公開されていて、自分のパソコンや会社のサーバーで動かすこともできます。" },
-        { "title": "開発者向けの料金が安い", "text": "APIの料金が他社より安く、自分のアプリにAIを組み込みたい開発者に人気です。" }
+        {
+          "title": "深く考えるモードまで無料",
+          "text": "「DeepThink」をオンにすると、考える過程を見せながら、数学や論理の難しい問題をじっくり解きます。他社では有料のことが多い機能が無料です。"
+        },
+        {
+          "title": "モデルが公開されている（オープンウェイト）",
+          "text": "AIの中身（モデル）が公開されていて、自分のパソコンや会社のサーバーで動かすこともできます。"
+        },
+        {
+          "title": "開発者向けの料金が安い",
+          "text": "APIの料金が他社より安く、自分のアプリにAIを組み込みたい開発者に人気です。"
+        }
       ],
       "models": [
-        { "name": "DeepSeek V4.1 Flash", "plan": "無料", "text": "アプリで使われる最新モデル（2026年10月に更新）。速くて低コストで、作業をこなす力が高められています。" },
-        { "name": "DeepSeek V4", "plan": "無料・API", "text": "1つ前の主力モデルです。" },
-        { "name": "DeepThink（深く考えるモード）", "plan": "無料", "text": "モデルの種類ではなくモードです。オンにすると、答える前にじっくり考えます。" }
+        {
+          "name": "DeepSeek V4.1 Flash",
+          "plan": "無料",
+          "text": "アプリで使われる最新モデル（2026年10月に更新）。速くて低コストで、作業をこなす力が高められています。"
+        },
+        {
+          "name": "DeepSeek V4",
+          "plan": "無料・API",
+          "text": "1つ前の主力モデルです。"
+        },
+        {
+          "name": "DeepThink（深く考えるモード）",
+          "plan": "無料",
+          "text": "モデルの種類ではなくモードです。オンにすると、答える前にじっくり考えます。"
+        }
       ],
       "modelNote": "アプリで使われるモデルは自動で新しいものに切り替わります。",
       "plans": [
-        { "name": "無料", "price": "0円", "who": "個人", "text": "Web版・アプリとも無料。個人向けの有料プランはありません。" },
-        { "name": "API", "price": "使った分だけ（従量課金）", "who": "開発者・法人", "text": "自分のアプリやサービスにDeepSeekを組み込むための料金です。" }
+        {
+          "name": "無料",
+          "price": "0円",
+          "who": "個人",
+          "text": "Web版・アプリとも無料。個人向けの有料プランはありません。"
+        },
+        {
+          "name": "API",
+          "price": "使った分だけ（従量課金）",
+          "who": "開発者・法人",
+          "text": "自分のアプリやサービスにDeepSeekを組み込むための料金です。"
+        }
       ],
       "priceNote": "混雑時は「サーバーが混雑しています」と表示され、使えないことがあります。",
       "pricingUrl": "https://www.deepseek.com",
       "marks": [
-        { "at": "top", "label": "新しいチャット：話題を変えるときに押す" },
-        { "at": "input", "label": "入力欄：質問を書く" },
-        { "at": "toggle", "label": "DeepThink／検索：深く考える・Webで調べるをオンにする" },
-        { "at": "plus", "label": "クリップ：ファイルや画像を添付" }
+        {
+          "at": "top",
+          "label": "新しいチャット：話題を変えるときに押す"
+        },
+        {
+          "at": "input",
+          "label": "入力欄：質問を書く"
+        },
+        {
+          "at": "toggle",
+          "label": "DeepThink／検索：深く考える・Webで調べるをオンにする"
+        },
+        {
+          "at": "plus",
+          "label": "クリップ：ファイルや画像を添付"
+        }
       ],
       "steps": [
         "chat.deepseek.com を開くか、アプリを入れて、メールアドレスなどで登録します。",
@@ -189,36 +485,115 @@
         "政治など一部の話題には答えないことがあります。"
       ],
       "sources": [
-        { "label": "DeepSeek 公式サイト", "url": "https://www.deepseek.com" },
-        { "label": "DeepSeekの無料範囲の解説（Apidog）", "url": "https://apidog.com/blog/is-deepseek-free/" }
+        {
+          "label": "DeepSeek 公式サイト",
+          "url": "https://www.deepseek.com"
+        },
+        {
+          "label": "DeepSeekの無料範囲の解説（Apidog）",
+          "url": "https://apidog.com/blog/is-deepseek-free/"
+        }
       ]
     },
     "Grok": {
       "summary": "イーロン・マスク氏のxAIが開発したAIです。X（旧Twitter）の投稿をもとに「今まさに話題のこと」に強く、画像・動画を作るGrok Imagineも備えています。",
-      "for": { "personal": true, "business": true, "text": "主に個人向けです。会社や開発者はAPIで利用できます。" },
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "主に個人向けです。会社や開発者はAPIで利用できます。"
+      },
       "unique": [
-        { "title": "Xのリアルタイム情報", "text": "X（旧Twitter）の投稿をもとに、最新の話題や世の中の反応をまとめて答えられます。" },
-        { "title": "Grok Imagine（画像・動画の生成）", "text": "文章や写真から、画像や短い動画を作れます。" },
-        { "title": "コンパニオン（キャラクターと会話）", "text": "キャラクターと音声で会話できる機能です。iPhoneアプリのみで使えます。" },
-        { "title": "Heavy（複数のAIで考える）", "text": "上位プランでは、複数のAIが協力して難しい問題に取り組むモードを使えます。" }
+        {
+          "title": "Xのリアルタイム情報",
+          "text": "X（旧Twitter）の投稿をもとに、最新の話題や世の中の反応をまとめて答えられます。"
+        },
+        {
+          "title": "Grok Imagine（画像・動画の生成）",
+          "text": "文章や写真から、画像や短い動画を作れます。"
+        },
+        {
+          "title": "コンパニオン（キャラクターと会話）",
+          "text": "キャラクターと音声で会話できる機能です。iPhoneアプリのみで使えます。"
+        },
+        {
+          "title": "Heavy（複数のAIで考える）",
+          "text": "上位プランでは、複数のAIが協力して難しい問題に取り組むモードを使えます。"
+        },
+        {
+          "title": "プログラミングAIのCursorもセット",
+          "text": "Grokを運営するSpaceXが2026年8月にCursorを買収し、有料プランでCursorも使えるようになりました。"
+        }
       ],
       "models": [
-        { "name": "Grok 4 シリーズ", "plan": "無料〜", "text": "Grokの主力モデル。最新版の名前は公式サイトで確認してください。" },
-        { "name": "Grok Heavy", "plan": "上位の有料プラン", "text": "複数のAIが協力して答える、いちばん性能の高いモードです。" }
+        {
+          "name": "Grok 4 シリーズ",
+          "plan": "無料〜",
+          "text": "Grokの主力モデル。最新版の名前は公式サイトで確認してください。"
+        },
+        {
+          "name": "Grok Heavy",
+          "plan": "上位の有料プラン",
+          "text": "複数のAIが協力して答える、いちばん性能の高いモードです。"
+        }
       ],
       "modelNote": "モデル名やプランの内容は短い期間で変わっています。",
       "plans": [
-        { "name": "無料", "price": "0円", "who": "個人", "text": "回数制限つきで会話や画像生成を試せます。" },
-        { "name": "有料プラン", "price": "公式サイトで確認", "who": "個人", "text": "2026年10月に料金体系が変わりました。Xの有料サブスクリプション（X Premiumなど）に含まれるプランもあります。" },
-        { "name": "API", "price": "使った分だけ（従量課金）", "who": "開発者・法人", "text": "自分のサービスにGrokを組み込むための料金です。" }
+        {
+          "name": "Free",
+          "price": "0ドル",
+          "who": "個人",
+          "text": "回数制限つきで会話や画像生成を試せます。"
+        },
+        {
+          "name": "Plus",
+          "price": "月8ドル",
+          "who": "個人",
+          "text": "Grok・X Premium・Cursorをまとめた「The X Subscription」の入門プラン。"
+        },
+        {
+          "name": "Premium",
+          "price": "月30ドル",
+          "who": "個人",
+          "text": "利用量の拡大。"
+        },
+        {
+          "name": "Super",
+          "price": "月100ドル",
+          "who": "個人",
+          "text": "さらに多い利用量。"
+        },
+        {
+          "name": "Ultra",
+          "price": "月200ドル",
+          "who": "個人",
+          "text": "Plusの50倍の利用量、新しいモデルの最速利用、Heavyモード。"
+        },
+        {
+          "name": "API",
+          "price": "使った分だけ（従量課金）",
+          "who": "開発者・法人",
+          "text": "自分のサービスにGrokを組み込むための料金です。"
+        }
       ],
-      "priceNote": "料金の情報は記事によって食い違っています。契約前に必ず公式ページで確認してください。",
+      "priceNote": "2026年10月12日から、Grok・X Premium・Cursor（プログラミング用AI）をまとめた「The X Subscription」の料金になりました。以前からのSuperGrok契約者は、今の料金のまま続けられます。",
       "pricingUrl": "https://grok.com/plans",
       "marks": [
-        { "at": "top", "label": "モード：速さ重視・じっくり考えるなどを選ぶ" },
-        { "at": "plus", "label": "クリップ：画像やファイルを添付" },
-        { "at": "input", "label": "入力欄：質問を書く（「Xでの反応は？」と聞くのも有効）" },
-        { "at": "mic", "label": "マイク：音声で会話" }
+        {
+          "at": "top",
+          "label": "モード：速さ重視・じっくり考えるなどを選ぶ"
+        },
+        {
+          "at": "plus",
+          "label": "クリップ：画像やファイルを添付"
+        },
+        {
+          "at": "input",
+          "label": "入力欄：質問を書く（「Xでの反応は？」と聞くのも有効）"
+        },
+        {
+          "at": "mic",
+          "label": "マイク：音声で会話"
+        }
       ],
       "steps": [
         "grok.com を開くか、アプリを入れて、XアカウントやGoogleアカウントでログインします。",
@@ -231,33 +606,78 @@
         "18歳未満の利用には制限があります。"
       ],
       "sources": [
-        { "label": "Grok 公式プランページ", "url": "https://grok.com/plans" },
-        { "label": "Grokの料金解説（CloudZero）", "url": "https://www.cloudzero.com/blog/grok-pricing/" }
+        {
+          "label": "Grok 公式プランページ",
+          "url": "https://grok.com/plans"
+        },
+        {
+          "label": "SpaceXがGrok・Cursor・Xを1つのサブスクにまとめた（Yahoo Finance）",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/spacex-just-rolled-grok-cursor-111541462.html"
+        }
       ]
     },
     "Character.AI": {
       "summary": "アニメや映画の登場人物、歴史上の人物、他のユーザーが作ったオリジナルキャラクターなどと会話を楽しめるAIです。自分でキャラクターを作ることもできます。",
-      "for": { "personal": true, "business": false, "text": "個人の楽しみ向けのサービスです。" },
+      "for": {
+        "personal": true,
+        "business": false,
+        "text": "個人の楽しみ向けのサービスです。"
+      },
       "unique": [
-        { "title": "膨大な数のキャラクター", "text": "世界中のユーザーが作ったキャラクターが公開されていて、好きなキャラクターを選んで会話できます。" },
-        { "title": "自分でキャラクターを作れる", "text": "名前・性格・話し方などを書くだけで、オリジナルのキャラクターを作れます。" },
-        { "title": "声で通話できる", "text": "キャラクターと電話のように声で会話できます。" },
-        { "title": "Stories（選んで進める物語）", "text": "選択肢を選びながら、キャラクターと一緒に物語を進められます。" }
+        {
+          "title": "膨大な数のキャラクター",
+          "text": "世界中のユーザーが作ったキャラクターが公開されていて、好きなキャラクターを選んで会話できます。"
+        },
+        {
+          "title": "自分でキャラクターを作れる",
+          "text": "名前・性格・話し方などを書くだけで、オリジナルのキャラクターを作れます。"
+        },
+        {
+          "title": "声で通話できる",
+          "text": "キャラクターと電話のように声で会話できます。"
+        },
+        {
+          "title": "Stories（選んで進める物語）",
+          "text": "選択肢を選びながら、キャラクターと一緒に物語を進められます。"
+        }
       ],
       "models": [
-        { "name": "独自開発のモデル", "plan": "無料〜", "text": "会話を楽しむために作られた独自のモデルです。名前は公開されていません。" }
+        {
+          "name": "独自開発のモデル",
+          "plan": "無料〜",
+          "text": "会話を楽しむために作られた独自のモデルです。名前は公開されていません。"
+        }
       ],
       "modelNote": "",
       "plans": [
-        { "name": "無料", "price": "0円", "who": "個人", "text": "キャラクターとの会話、キャラクター作成など。" },
-        { "name": "c.ai+", "price": "月9.99ドル前後（米国の目安）", "who": "個人", "text": "混雑時の優先利用や追加機能。" }
+        {
+          "name": "無料",
+          "price": "0円",
+          "who": "個人",
+          "text": "キャラクターとの会話、キャラクター作成など。"
+        },
+        {
+          "name": "c.ai+",
+          "price": "月9.99ドル前後（米国の目安）",
+          "who": "個人",
+          "text": "混雑時の優先利用や追加機能。"
+        }
       ],
       "priceNote": "c.ai+の料金は公式ページで確認できなかったため、報道をもとにした目安です。",
       "pricingUrl": "https://character.ai",
       "marks": [
-        { "at": "top", "label": "キャラクター名：会話している相手" },
-        { "at": "input", "label": "入力欄：キャラクターに話しかける" },
-        { "at": "mic", "label": "電話マーク：声で通話" }
+        {
+          "at": "top",
+          "label": "キャラクター名：会話している相手"
+        },
+        {
+          "at": "input",
+          "label": "入力欄：キャラクターに話しかける"
+        },
+        {
+          "at": "mic",
+          "label": "電話マーク：声で通話"
+        }
       ],
       "steps": [
         "character.ai を開くか、アプリを入れてアカウントを作ります。",
@@ -271,39 +691,108 @@
         "長時間使いすぎないよう、時間を決めて楽しみましょう。"
       ],
       "sources": [
-        { "label": "Character.AI 公式サイト", "url": "https://character.ai" },
-        { "label": "18歳未満の利用制限の解説（Dawiso）", "url": "https://www.dawiso.com/glossary/character-ai-safety-guide" }
+        {
+          "label": "Character.AI 公式サイト",
+          "url": "https://character.ai"
+        },
+        {
+          "label": "18歳未満の利用制限の解説（Dawiso）",
+          "url": "https://www.dawiso.com/glossary/character-ai-safety-guide"
+        }
       ]
     },
     "Perplexity": {
       "summary": "答えに必ず出典のリンクを付ける「AI検索エンジン」です。たくさんのWebサイトをまとめて調べ、根拠つきで分かりやすく要約してくれます。",
-      "for": { "personal": true, "business": true, "text": "個人向けの「Free・Pro・Max」と、会社向けの「Enterprise」があります。" },
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "個人向けの「Free・Pro・Max」と、会社向けの「Enterprise」があります。"
+      },
       "unique": [
-        { "title": "すべての答えに出典リンク", "text": "どのサイトの情報をもとに答えたかが番号付きのリンクで表示され、すぐ元の記事を確かめられます。" },
-        { "title": "複数社のAIを使い分ける", "text": "ChatGPT・Gemini・Claudeなど複数社のモデルから、質問ごとに最適なものを自動で選びます。有料版では自分でモデルを選べます。" },
-        { "title": "Model Council（AIどうしの答え比べ）", "text": "同じ質問を複数のAIに答えさせて、結果を比べられます（有料プラン）。" },
-        { "title": "Perplexity Computer（作業の代行）", "text": "調べものから文書・アプリの作成まで、まとめて任せられるAIエージェントです（Pro以上）。" },
-        { "title": "AIブラウザ「Comet」", "text": "AIが組み込まれたWebブラウザで、開いているページの要約や操作を手伝ってくれます。" }
+        {
+          "title": "すべての答えに出典リンク",
+          "text": "どのサイトの情報をもとに答えたかが番号付きのリンクで表示され、すぐ元の記事を確かめられます。"
+        },
+        {
+          "title": "複数社のAIを使い分ける",
+          "text": "ChatGPT・Gemini・Claudeなど複数社のモデルから、質問ごとに最適なものを自動で選びます。有料版では自分でモデルを選べます。"
+        },
+        {
+          "title": "Model Council（AIどうしの答え比べ）",
+          "text": "同じ質問を複数のAIに答えさせて、結果を比べられます（有料プラン）。"
+        },
+        {
+          "title": "Perplexity Computer（作業の代行）",
+          "text": "調べものから文書・アプリの作成まで、まとめて任せられるAIエージェントです（Pro以上）。"
+        },
+        {
+          "title": "AIブラウザ「Comet」",
+          "text": "AIが組み込まれたWebブラウザで、開いているページの要約や操作を手伝ってくれます。"
+        }
       ],
       "models": [
-        { "name": "自動で使い分け", "plan": "無料〜", "text": "ChatGPT・Gemini・Claude・NVIDIA Nemotronなどのモデルから、質問に合うものを自動で選びます。" },
-        { "name": "モデルを選ぶ", "plan": "Pro〜", "text": "好きなモデルを自分で選んで質問できます。" },
-        { "name": "高度な推論モデル", "plan": "Max", "text": "大量のデータや難しい調査向けのモデルが使えます。" }
+        {
+          "name": "自動で使い分け",
+          "plan": "無料〜",
+          "text": "ChatGPT・Gemini・Claude・NVIDIA Nemotronなどのモデルから、質問に合うものを自動で選びます。"
+        },
+        {
+          "name": "モデルを選ぶ",
+          "plan": "Pro〜",
+          "text": "好きなモデルを自分で選んで質問できます。"
+        },
+        {
+          "name": "高度な推論モデル",
+          "plan": "Max",
+          "text": "大量のデータや難しい調査向けのモデルが使えます。"
+        }
       ],
       "modelNote": "",
       "plans": [
-        { "name": "Free", "price": "0ドル", "who": "個人", "text": "出典つきの検索。週ごとの回数制限あり。" },
-        { "name": "Pro", "price": "月17ドル（年払いの場合）", "who": "個人", "text": "Deep Research、モデルの選択、ファイル読み込みの拡大、Perplexity Computer。" },
-        { "name": "Max", "price": "月167ドル（年払いの場合）", "who": "個人", "text": "最大の利用量、最先端のモデル、新機能の先行利用。" },
-        { "name": "Enterprise", "price": "公式サイトで確認", "who": "法人", "text": "会社向けの管理機能とセキュリティ。" }
+        {
+          "name": "Free",
+          "price": "0ドル",
+          "who": "個人",
+          "text": "出典つきの検索。週ごとの回数制限あり。"
+        },
+        {
+          "name": "Pro",
+          "price": "月17ドル（年払いの場合）",
+          "who": "個人",
+          "text": "Deep Research、モデルの選択、ファイル読み込みの拡大、Perplexity Computer。"
+        },
+        {
+          "name": "Max",
+          "price": "月167ドル（年払いの場合）",
+          "who": "個人",
+          "text": "最大の利用量、最先端のモデル、新機能の先行利用。"
+        },
+        {
+          "name": "Enterprise",
+          "price": "公式サイトで確認",
+          "who": "法人",
+          "text": "会社向けの管理機能とセキュリティ。"
+        }
       ],
       "priceNote": "公式ページはドル表示で、年払いのときの月あたりの金額です（2026年12月確認）。",
       "pricingUrl": "https://www.perplexity.ai/enterprise/pricing",
       "marks": [
-        { "at": "top", "label": "モード：普通の検索か、じっくり調べるリサーチかを選ぶ" },
-        { "at": "plus", "label": "＋：ファイルを追加、調べる範囲（Web・論文など）を選ぶ" },
-        { "at": "input", "label": "入力欄：「何でも聞いてください」に質問を書く" },
-        { "at": "mic", "label": "マイク：声で質問" }
+        {
+          "at": "top",
+          "label": "モード：普通の検索か、じっくり調べるリサーチかを選ぶ"
+        },
+        {
+          "at": "plus",
+          "label": "＋：ファイルを追加、調べる範囲（Web・論文など）を選ぶ"
+        },
+        {
+          "at": "input",
+          "label": "入力欄：「何でも聞いてください」に質問を書く"
+        },
+        {
+          "at": "mic",
+          "label": "マイク：声で質問"
+        }
       ],
       "steps": [
         "perplexity.ai を開きます。登録しなくても検索できます。",
@@ -315,34 +804,84 @@
         "出典があっても、元の記事自体が間違っていることがあります。大事な情報はリンク先を確認しましょう。"
       ],
       "sources": [
-        { "label": "Perplexity 公式料金ページ", "url": "https://www.perplexity.ai/enterprise/pricing" }
+        {
+          "label": "Perplexity 公式料金ページ",
+          "url": "https://www.perplexity.ai/enterprise/pricing"
+        }
       ]
     },
     "Microsoft Copilot": {
       "summary": "Microsoftが提供するAIです。WindowsやEdgeに最初から入っていて、無料で会話・検索・画像生成・音声会話ができます。有料プランならWordやExcelの中でも使えます。",
-      "for": { "personal": true, "business": true, "text": "個人向けの無料版・Microsoft 365 Premiumと、会社向けの「Microsoft 365 Copilot」は別のサービスです。" },
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "個人向けの無料版・Microsoft 365 Premiumと、会社向けの「Microsoft 365 Copilot」は別のサービスです。"
+      },
       "unique": [
-        { "title": "Windows・Edgeに最初から入っている", "text": "インストール不要で、パソコンのタスクバーやEdgeブラウザからすぐ使えます。" },
-        { "title": "Word・Excel・PowerPointの中で使える", "text": "有料プランでは、Wordで文章の下書き、Excelで表の分析、PowerPointでスライド作成をAIに頼めます。" },
-        { "title": "調査役・分析役のエージェント", "text": "有料プランでは、調査レポートを作る「Researcher」と、データを分析する「Analyst」を使えます。" },
-        { "title": "無料で画像生成", "text": "無料版でも、文章から画像を作れます。" }
+        {
+          "title": "Windows・Edgeに最初から入っている",
+          "text": "インストール不要で、パソコンのタスクバーやEdgeブラウザからすぐ使えます。"
+        },
+        {
+          "title": "Word・Excel・PowerPointの中で使える",
+          "text": "有料プランでは、Wordで文章の下書き、Excelで表の分析、PowerPointでスライド作成をAIに頼めます。"
+        },
+        {
+          "title": "調査役・分析役のエージェント",
+          "text": "有料プランでは、調査レポートを作る「Researcher」と、データを分析する「Analyst」を使えます。"
+        },
+        {
+          "title": "無料で画像生成",
+          "text": "無料版でも、文章から画像を作れます。"
+        }
       ],
       "models": [
-        { "name": "OpenAIのGPT系モデル＋Microsoft独自のモデル", "plan": "無料〜", "text": "質問に合わせて自動で使い分けます。自分でモデル名を選ぶことは基本的にありません。" }
+        {
+          "name": "OpenAIのGPT系モデル＋Microsoft独自のモデル",
+          "plan": "無料〜",
+          "text": "質問に合わせて自動で使い分けます。自分でモデル名を選ぶことは基本的にありません。"
+        }
       ],
       "modelNote": "",
       "plans": [
-        { "name": "無料", "price": "0円", "who": "個人", "text": "Web・Windows・Edgeで会話、検索、画像生成、音声会話。Officeアプリの中では使えません。" },
-        { "name": "Microsoft 365 Premium", "price": "月19.99ドル（米国）", "who": "個人", "text": "Word・Excel・PowerPoint・OutlookでCopilot、Researcher・Analyst、Officeアプリと保存容量付き。" },
-        { "name": "Microsoft 365 Copilot", "price": "公式サイトで確認", "who": "法人", "text": "会社のメール・ファイル・会議の情報を使える企業向けのCopilot。" }
+        {
+          "name": "無料",
+          "price": "0円",
+          "who": "個人",
+          "text": "Web・Windows・Edgeで会話、検索、画像生成、音声会話。Officeアプリの中では使えません。"
+        },
+        {
+          "name": "Microsoft 365 Premium",
+          "price": "月19.99ドル（米国）",
+          "who": "個人",
+          "text": "Word・Excel・PowerPoint・OutlookでCopilot、Researcher・Analyst、Officeアプリと保存容量付き。"
+        },
+        {
+          "name": "Microsoft 365 Copilot",
+          "price": "公式サイトで確認",
+          "who": "法人",
+          "text": "会社のメール・ファイル・会議の情報を使える企業向けのCopilot。"
+        }
       ],
       "priceNote": "日本での料金は公式サイトで確認してください。",
       "pricingUrl": "https://www.microsoft.com/microsoft-365/copilot",
       "marks": [
-        { "at": "top", "label": "会話のスタイル：速い回答・じっくり考える（Think Deeper）など" },
-        { "at": "plus", "label": "＋：画像やファイルを追加" },
-        { "at": "input", "label": "入力欄：メッセージを書く" },
-        { "at": "mic", "label": "マイク：声で会話" }
+        {
+          "at": "top",
+          "label": "会話のスタイル：速い回答・じっくり考える（Think Deeper）など"
+        },
+        {
+          "at": "plus",
+          "label": "＋：画像やファイルを追加"
+        },
+        {
+          "at": "input",
+          "label": "入力欄：メッセージを書く"
+        },
+        {
+          "at": "mic",
+          "label": "マイク：声で会話"
+        }
       ],
       "steps": [
         "copilot.com を開くか、Windowsのタスクバー／Edgeの右上のCopilotボタンを押します。",
@@ -355,31 +894,68 @@
         "会社で配られたアカウントのCopilot（Microsoft 365 Copilot）とは機能や扱うデータが違います。"
       ],
       "sources": [
-        { "label": "Microsoft 365 Copilot 公式ページ", "url": "https://www.microsoft.com/microsoft-365/copilot" },
-        { "label": "Copilotの無料版と有料版の比較（Microsoft Software Swap）", "url": "https://microsoftsoftwareswap.com/blogs/blog/copilot-vs-microsoft-365-copilot" }
+        {
+          "label": "Microsoft 365 Copilot 公式ページ",
+          "url": "https://www.microsoft.com/microsoft-365/copilot"
+        },
+        {
+          "label": "Copilotの無料版と有料版の比較（Microsoft Software Swap）",
+          "url": "https://microsoftsoftwareswap.com/blogs/blog/copilot-vs-microsoft-365-copilot"
+        }
       ]
     },
     "Meta AI": {
       "summary": "Facebook・Instagramを運営するMetaのAIです。Instagram・WhatsApp・Messengerの中から呼び出して、会話したり画像を作ったりできます。",
-      "for": { "personal": true, "business": false, "text": "個人向けの無料サービスです。" },
+      "for": {
+        "personal": true,
+        "business": false,
+        "text": "個人向けの無料サービスです。"
+      },
       "unique": [
-        { "title": "SNSアプリの中で使える", "text": "Instagram・WhatsApp・Messengerの検索欄やチャットから、アプリを切り替えずにAIを呼び出せます。" },
-        { "title": "画像づくりとアニメーション", "text": "文章から画像を作り、そのまま短いアニメーションにすることもできます。" },
-        { "title": "スマートグラスと連携", "text": "Ray-Ban MetaなどのAIグラスと連携し、見ているものについて声で質問できます。" }
+        {
+          "title": "SNSアプリの中で使える",
+          "text": "Instagram・WhatsApp・Messengerの検索欄やチャットから、アプリを切り替えずにAIを呼び出せます。"
+        },
+        {
+          "title": "画像づくりとアニメーション",
+          "text": "文章から画像を作り、そのまま短いアニメーションにすることもできます。"
+        },
+        {
+          "title": "スマートグラスと連携",
+          "text": "Ray-Ban MetaなどのAIグラスと連携し、見ているものについて声で質問できます。"
+        }
       ],
       "models": [
-        { "name": "Meta独自のモデル", "plan": "無料", "text": "Metaが開発したモデルを使っています。" }
+        {
+          "name": "Meta独自のモデル",
+          "plan": "無料",
+          "text": "Metaが開発したモデルを使っています。"
+        }
       ],
       "modelNote": "Metaは2026年10月から、別サービスのパーソナルAIエージェント「Muse」を日本でも提供しています（18歳以上、基本無料・有料プランあり）。",
       "plans": [
-        { "name": "無料", "price": "0円", "who": "個人", "text": "会話・画像生成などを無料で使えます。" }
+        {
+          "name": "無料",
+          "price": "0円",
+          "who": "個人",
+          "text": "会話・画像生成などを無料で使えます。"
+        }
       ],
       "priceNote": "",
       "pricingUrl": "https://www.meta.ai",
       "marks": [
-        { "at": "top", "label": "Meta AI：Instagramなどでは青い丸のアイコンから開く" },
-        { "at": "input", "label": "入力欄：質問や「〇〇の画像を作って」と書く" },
-        { "at": "mic", "label": "マイク：声で会話" }
+        {
+          "at": "top",
+          "label": "Meta AI：Instagramなどでは青い丸のアイコンから開く"
+        },
+        {
+          "at": "input",
+          "label": "入力欄：質問や「〇〇の画像を作って」と書く"
+        },
+        {
+          "at": "mic",
+          "label": "マイク：声で会話"
+        }
       ],
       "steps": [
         "meta.ai を開くか、InstagramやWhatsAppの検索欄・チャットでMeta AIを呼び出します。",
@@ -391,36 +967,92 @@
         "会話の内容がサービス改善に使われることがあります。個人情報は入力しないようにしましょう。"
       ],
       "sources": [
-        { "label": "Meta AI 公式サイト", "url": "https://www.meta.ai" },
-        { "label": "Muse 日本での提供開始（Meta 公式ニュース）", "url": "https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/" }
+        {
+          "label": "Meta AI 公式サイト",
+          "url": "https://www.meta.ai"
+        },
+        {
+          "label": "Muse 日本での提供開始（Meta 公式ニュース）",
+          "url": "https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/"
+        }
       ]
     },
     "Qwen Chat（通义千问）": {
       "summary": "中国のアリババ（Alibaba）が開発したAIです。会話・調査・画像や動画の生成・Webページ作りまで、多くの機能を無料で使えるのが特徴です。",
-      "for": { "personal": true, "business": true, "text": "個人はQwen Chatを無料で使えます。会社や開発者はAPIや公開モデルを利用できます。" },
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "個人はQwen Chatを無料で使えます。会社や開発者はAPIや公開モデルを利用できます。"
+      },
       "unique": [
-        { "title": "多機能なのに無料", "text": "Deep Research（調査レポート）、画像の生成・編集、動画生成、スライド作りなどが無料でそろっています。" },
-        { "title": "動画を作れる（Wan）", "text": "文章や画像から、短い動画を作れます。" },
-        { "title": "Webページ・アプリを作る", "text": "作りたい内容を書くと、そのまま動くWebページを作ってくれます。" },
-        { "title": "モデルが公開されている", "text": "Qwenシリーズの多くのモデルが公開されていて、自分のパソコンなどで動かすこともできます。" }
+        {
+          "title": "多機能なのに無料",
+          "text": "Deep Research（調査レポート）、画像の生成・編集、動画生成、スライド作りなどが無料でそろっています。"
+        },
+        {
+          "title": "動画を作れる（Wan）",
+          "text": "文章や画像から、短い動画を作れます。"
+        },
+        {
+          "title": "Webページ・アプリを作る",
+          "text": "作りたい内容を書くと、そのまま動くWebページを作ってくれます。"
+        },
+        {
+          "title": "モデルが公開されている",
+          "text": "Qwenシリーズの多くのモデルが公開されていて、自分のパソコンなどで動かすこともできます。"
+        }
       ],
       "models": [
-        { "name": "Qwen3.7-Plus", "plan": "無料", "text": "標準のモデル。画像や動画の内容を読み取ることもできます。" },
-        { "name": "Qwen3.7-Max", "plan": "無料", "text": "最上位のモデル。難しい問題向けです。" },
-        { "name": "Qwen-Image / Wan", "plan": "無料", "text": "Qwen-Imageは画像の生成・編集、Wanは動画の生成に使われるモデルです。" }
+        {
+          "name": "Qwen3.7-Plus",
+          "plan": "無料",
+          "text": "標準のモデル。画像や動画の内容を読み取ることもできます。"
+        },
+        {
+          "name": "Qwen3.7-Max",
+          "plan": "無料",
+          "text": "最上位のモデル。難しい問題向けです。"
+        },
+        {
+          "name": "Qwen-Image / Wan",
+          "plan": "無料",
+          "text": "Qwen-Imageは画像の生成・編集、Wanは動画の生成に使われるモデルです。"
+        }
       ],
       "modelNote": "画面上部のモデル名から切り替えます（「自動」も選べます）。",
       "plans": [
-        { "name": "無料", "price": "0円", "who": "個人", "text": "会話、Deep Research、画像・動画の生成などを無料で使えます。" },
-        { "name": "API", "price": "使った分だけ（従量課金）", "who": "開発者・法人", "text": "自分のサービスに組み込むための料金です。" }
+        {
+          "name": "無料",
+          "price": "0円",
+          "who": "個人",
+          "text": "会話、Deep Research、画像・動画の生成などを無料で使えます。"
+        },
+        {
+          "name": "API",
+          "price": "使った分だけ（従量課金）",
+          "who": "開発者・法人",
+          "text": "自分のサービスに組み込むための料金です。"
+        }
       ],
       "priceNote": "",
       "pricingUrl": "https://chat.qwen.ai",
       "marks": [
-        { "at": "top", "label": "モデル名：Qwen3.7-Plusなどに切り替え" },
-        { "at": "plus", "label": "＋：ファイル・画像の追加" },
-        { "at": "input", "label": "入力欄：質問を書く" },
-        { "at": "toggle", "label": "機能ボタン：Deep Research・画像生成・動画生成などを選ぶ" }
+        {
+          "at": "top",
+          "label": "モデル名：Qwen3.7-Plusなどに切り替え"
+        },
+        {
+          "at": "plus",
+          "label": "＋：ファイル・画像の追加"
+        },
+        {
+          "at": "input",
+          "label": "入力欄：質問を書く"
+        },
+        {
+          "at": "toggle",
+          "label": "機能ボタン：Deep Research・画像生成・動画生成などを選ぶ"
+        }
       ],
       "steps": [
         "chat.qwen.ai を開き、メールアドレスかGoogleアカウントで登録します。",
@@ -432,8 +1064,1867 @@
         "日本語の答えが少し不自然なことがあります。"
       ],
       "sources": [
-        { "label": "Qwen Chat", "url": "https://chat.qwen.ai" },
-        { "label": "Qwen3.7-Plusの発表（Qwen公式ブログ）", "url": "https://qwen.ai/blog?id=qwen3.7-plus" }
+        {
+          "label": "Qwen Chat",
+          "url": "https://chat.qwen.ai"
+        },
+        {
+          "label": "Qwen3.7-Plusの発表（Qwen公式ブログ）",
+          "url": "https://qwen.ai/blog?id=qwen3.7-plus"
+        }
+      ]
+    },
+    "Microsoft 365 Copilot": {
+      "summary": "Word・Excel・PowerPoint・Outlook・Teamsなどの「Microsoft 365」とひとつになったAIアプリです。会社や学校のアカウントで使うと、社内のファイル・メール・会議の内容をもとに答えてくれます。",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "個人のMicrosoftアカウントでも開けますが、本領を発揮するのは会社・学校のアカウントで使うときです。個人向けのAIは「Microsoft Copilot」をご覧ください。"
+      },
+      "unique": [
+        {
+          "title": "社内の情報をもとに答える",
+          "text": "「先週の会議で決まったことは？」のように、Teamsの会議・メール・社内ファイルの内容を使って答えられます（Microsoft 365 Copilotの有料ライセンス）。"
+        },
+        {
+          "title": "会社のアカウントならCopilot Chatが追加料金なし",
+          "text": "対象のMicrosoft 365を契約している会社なら、Webの情報をもとにしたCopilot Chatを追加料金なしで使えます。入力した内容は会社のデータ保護の対象になります。"
+        },
+        {
+          "title": "調査役・分析役のエージェント",
+          "text": "調査レポートを作る「Researcher」や、データを分析する「Analyst」などのエージェントを呼び出せます（有料ライセンス）。"
+        },
+        {
+          "title": "いつものOfficeアプリの中で使える",
+          "text": "Wordで下書き、Excelで分析、PowerPointでスライド作成、Teamsで会議の要約を、それぞれの画面の中で頼めます。"
+        }
+      ],
+      "models": [
+        {
+          "name": "OpenAIのGPT系モデルなど",
+          "plan": "全プラン",
+          "text": "Microsoftが用途に合わせて自動で選びます。自分でモデル名を選ぶことは基本的にありません。"
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "Copilot Chat",
+          "price": "追加料金なし",
+          "who": "法人",
+          "text": "対象のMicrosoft 365（ビジネス・企業向け）を契約していれば使えます。Webの情報をもとに答えます。"
+        },
+        {
+          "name": "Microsoft 365 Copilot",
+          "price": "1人あたりの月額アドオン（公式で確認）",
+          "who": "法人",
+          "text": "社内のファイル・メール・会議の情報を使える、Word・Excel・Teamsの中で使えるなど。"
+        },
+        {
+          "name": "個人のMicrosoft 365",
+          "price": "公式で確認",
+          "who": "個人",
+          "text": "個人向けプランで使えるCopilotについては「Microsoft Copilot」の詳細をご覧ください。"
+        }
+      ],
+      "priceNote": "Microsoft 365のビジネス向け料金は2026年7月1日に改定されています。最新の円の料金は公式ページで確認してください。",
+      "pricingUrl": "https://www.microsoft.com/ja-jp/microsoft-365/business/with-copilot-plans-and-pricing",
+      "marks": [
+        {
+          "at": "top",
+          "label": "Web／仕事：Webの情報で答えるか、社内の情報で答えるかを切り替え"
+        },
+        {
+          "at": "plus",
+          "label": "＋：ファイルを追加して質問"
+        },
+        {
+          "at": "input",
+          "label": "入力欄：Copilotへのメッセージを書く"
+        },
+        {
+          "at": "toggle",
+          "label": "エージェント：ResearcherやAnalystを呼び出す"
+        }
+      ],
+      "steps": [
+        "m365.cloud.microsoft を開き、会社・学校のアカウントでサインインします。",
+        "左側の「Copilot」を選んで、入力欄に質問を書きます。",
+        "特定のファイルについて聞きたいときは、「＋」からファイルを追加します。",
+        "WordやExcelを開いているときは、画面上部のCopilotボタンからも頼めます。"
+      ],
+      "cautions": [
+        "会社の情報を入力する前に、社内のルールでAIの利用が認められているか確認しましょう。",
+        "社内のファイルやメールを使った回答には、有料のMicrosoft 365 Copilotライセンスが必要です。"
+      ],
+      "sources": [
+        {
+          "label": "Microsoft 365 Copilot ビジネス向けプランと価格（Microsoft 公式）",
+          "url": "https://www.microsoft.com/ja-jp/microsoft-365/business/with-copilot-plans-and-pricing"
+        },
+        {
+          "label": "Microsoft 365 の新機能と価格改定（Windows ブログ）",
+          "url": "https://blogs.windows.com/japan/2025/12/05/advancing-microsoft-365-new-capabilities-and-pricing-update/"
+        }
+      ]
+    },
+    "Lovable": {
+      "summary": "話しかけるだけでWebアプリやWebサイトを作れるAIです。見た目のきれいな画面づくりが得意で、ログイン機能やデータベースも組み込めます。",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "個人の試作から、チームや会社での開発まで使えます。"
+      },
+      "unique": [
+        {
+          "title": "会話だけで本格的なWebアプリ",
+          "text": "「予約受付アプリを作って」と書くと、画面・ボタン・データの保存までそろったアプリを作ります。プログラミングの知識はいりません。"
+        },
+        {
+          "title": "Plan Mode（作る前に相談）",
+          "text": "いきなり作らずに、まずAIと「どんな画面にするか」を相談できるモードです。"
+        },
+        {
+          "title": "Lovable Cloud（公開まで1か所で）",
+          "text": "ログイン機能・データベース・公開用のサーバーまで、Lovableの中で用意できます。"
+        },
+        {
+          "title": "GitHubに保存できる",
+          "text": "作ったプログラムをGitHubに保存して、他の道具で続きを開発することもできます。"
+        }
+      ],
+      "models": [
+        {
+          "name": "非公開",
+          "plan": "全プラン",
+          "text": "どのAIモデルを使うかはLovableが自動で選びます。"
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "0ドル",
+          "who": "個人",
+          "text": "お試し向け。公開は招待した人（1プロジェクト10人まで）のみ。"
+        },
+        {
+          "name": "Pro",
+          "price": "月25ドル",
+          "who": "個人・チーム",
+          "text": "毎月100クレジット、独自ドメイン、Lovableのロゴを消せる。"
+        },
+        {
+          "name": "Business",
+          "price": "月50ドル",
+          "who": "法人",
+          "text": "チーム用ワークスペース、シングルサインオン、セキュリティセンター。"
+        },
+        {
+          "name": "Enterprise",
+          "price": "要問い合わせ",
+          "who": "法人",
+          "text": "大企業向けの管理・セキュリティ機能。"
+        }
+      ],
+      "priceNote": "公式ページのドル表示（2026年12月確認）。年払いだと2か月分お得です。料金は人数ではなくクレジット制で、メンバーは何人でも追加できます。学生はProが最大50%オフ。",
+      "pricingUrl": "https://lovable.dev/pricing",
+      "marks": [
+        {
+          "at": "top",
+          "label": "プロジェクト名：作っているアプリ（右側にプレビューが出る）"
+        },
+        {
+          "at": "plus",
+          "label": "＋：画像や資料を添付（手書きの画面の絵も読める）"
+        },
+        {
+          "at": "input",
+          "label": "入力欄：作りたいもの・直したいところを書く"
+        },
+        {
+          "at": "toggle",
+          "label": "Plan：作る前に計画を相談するモード"
+        }
+      ],
+      "steps": [
+        "lovable.dev を開き、アカウントを作ります。",
+        "トップページの入力欄に、作りたいアプリを書きます（例：「町内会のイベント出欠表を作って」）。",
+        "右側にでき上がった画面が表示されるので、触って確かめます。",
+        "直したいところを「ボタンを大きく」「色を緑に」など会話で頼みます。",
+        "完成したら「Publish」で公開します。"
+      ],
+      "cautions": [
+        "操作の重さによってクレジットの減り方が変わります。",
+        "個人情報を扱うアプリは、公開する前にセキュリティを確認しましょう。"
+      ],
+      "sources": [
+        {
+          "label": "Lovable 公式料金ページ",
+          "url": "https://lovable.dev/pricing"
+        }
+      ]
+    },
+    "Duck.ai": {
+      "summary": "検索エンジンDuckDuckGoのAIチャットです。登録なしで、ChatGPT・Claudeなど複数の会社のAIを、プライバシーを守りながら使えます。",
+      "for": {
+        "personal": true,
+        "business": false,
+        "text": "個人向けのサービスです。"
+      },
+      "unique": [
+        {
+          "title": "登録不要・匿名で使える",
+          "text": "アカウントを作らずに使えます。会話はDuckDuckGoが匿名化してから、各AI会社に送ります。"
+        },
+        {
+          "title": "会話をAIの学習に使わない",
+          "text": "会話の記録をとったり、AIの学習に使ったりしない設計です。"
+        },
+        {
+          "title": "履歴は自分の端末だけに保存",
+          "text": "最近の会話は、DuckDuckGoのサーバーではなく、使っている端末の中だけに保存されます。"
+        },
+        {
+          "title": "複数社のAIを選べる",
+          "text": "Claude・GPT・Mistral・Gemmaなど、複数の会社のモデルから選んで会話できます。"
+        }
+      ],
+      "models": [
+        {
+          "name": "Claude Haiku 5.5 / GPT-6 Luna / GPT-5.4 mini / Mistral Small 4 / gpt-oss-120b / Gemma 4 31B",
+          "plan": "無料",
+          "text": "無料で使えるモデルです。"
+        },
+        {
+          "name": "GPT-5.6 Terra / Claude Sonnet 5.5",
+          "plan": "Plus",
+          "text": "より高性能なモデルが加わります。"
+        },
+        {
+          "name": "Claude Opus 5.5 / GPT-5.6 Sol",
+          "plan": "Pro",
+          "text": "最上位のモデル。Plusより深く考え、使える量も2倍です。"
+        }
+      ],
+      "modelNote": "画面上部のモデル名から切り替えます。",
+      "plans": [
+        {
+          "name": "無料",
+          "price": "0円",
+          "who": "個人",
+          "text": "登録不要で、無料のモデルを使えます。"
+        },
+        {
+          "name": "Plus（DuckDuckGoサブスクリプション）",
+          "price": "公式で確認",
+          "who": "個人",
+          "text": "高性能モデルが加わります。"
+        },
+        {
+          "name": "Pro（DuckDuckGoサブスクリプション）",
+          "price": "公式で確認",
+          "who": "個人",
+          "text": "最上位モデル、Plusの2倍の利用量。"
+        }
+      ],
+      "priceNote": "有料プランの料金は公式のヘルプページに書かれていないため、申し込み画面で確認してください。",
+      "pricingUrl": "https://duckduckgo.com/duckduckgo-help-pages/duckai/",
+      "marks": [
+        {
+          "at": "top",
+          "label": "モデル名：使うAIを選ぶ"
+        },
+        {
+          "at": "plus",
+          "label": "＋：ファイルや画像を追加"
+        },
+        {
+          "at": "input",
+          "label": "入力欄：質問を書く"
+        },
+        {
+          "at": "mic",
+          "label": "マイク：声で入力・会話"
+        }
+      ],
+      "steps": [
+        "duck.ai を開きます（登録は不要です）。",
+        "画面上部で、使いたいAIモデルを選びます。",
+        "入力欄に質問を書いて送信します。"
+      ],
+      "cautions": [
+        "履歴は端末にだけ保存されるため、別の端末では見られません。ブラウザのデータを消すと履歴も消えます。",
+        "残しておきたい会話は「ピン留め」（5件まで）しておきましょう。"
+      ],
+      "sources": [
+        {
+          "label": "Duck.ai ヘルプページ（DuckDuckGo 公式）",
+          "url": "https://duckduckgo.com/duckduckgo-help-pages/duckai/"
+        }
+      ]
+    },
+    "Cursor": {
+      "summary": "AIが中心のプログラム編集ソフト（コードエディタ）です。プロジェクト全体を理解したAIが、複数のファイルをまとめて書き換えたり、任された作業を自分で進めたりします。",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "プログラミングをする個人から、会社の開発チームまで使われています。"
+      },
+      "unique": [
+        {
+          "title": "プロジェクト全体を理解して直す",
+          "text": "1つのファイルだけでなく、プロジェクト全体の構造を読み取ったうえで、関係する複数のファイルをまとめて修正します。"
+        },
+        {
+          "title": "エージェントに作業を任せる",
+          "text": "「ログイン機能を追加して」と頼むと、AIが自分でファイルを読み、書き換え、動作を確かめながら作業を進めます。"
+        },
+        {
+          "title": "次の編集を予測するTab",
+          "text": "書いている途中で、次に書きそうな内容を先回りして提案し、Tabキーで受け入れられます。"
+        },
+        {
+          "title": "VS Codeと同じ操作感",
+          "text": "人気のエディタ「VS Code」をもとに作られていて、設定や拡張機能をそのまま使えます。"
+        }
+      ],
+      "models": [
+        {
+          "name": "Cursor独自のモデル・Grokなど",
+          "plan": "無料〜",
+          "text": "プランに含まれるモデルです。"
+        },
+        {
+          "name": "他社のモデル（GPT・Claudeなど）",
+          "plan": "有料プラン",
+          "text": "新しいプランでは、使った分だけ払うAPI料金での利用になります。"
+        }
+      ],
+      "modelNote": "2026年8月にSpaceX（Grokを運営）がCursorを買収しました。「Grok Build」に名前が変わったという報道もあります。",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "0ドル",
+          "who": "個人",
+          "text": "回数制限つきで試せます。"
+        },
+        {
+          "name": "Plus / Premium / Super / Ultra",
+          "price": "月8ドル／30ドル／100ドル／200ドル",
+          "who": "個人",
+          "text": "2026年10月から、Grok・X Premiumとまとめた「The X Subscription」の料金になりました。"
+        },
+        {
+          "name": "法人向け",
+          "price": "公式で確認",
+          "who": "法人",
+          "text": "チームでの管理機能など。"
+        }
+      ],
+      "priceNote": "cursor.com の料金ページは、Grokの料金ページに転送されるようになっています（2026年12月確認）。以前からの契約者の扱いは公式で確認してください。",
+      "pricingUrl": "https://grok.com/plans",
+      "marks": [
+        {
+          "at": "top",
+          "label": "モード：Agent（任せる）・Ask（質問だけ）などを選ぶ"
+        },
+        {
+          "at": "plus",
+          "label": "＠：相談したいファイルやフォルダを指定"
+        },
+        {
+          "at": "input",
+          "label": "チャット欄：やりたい変更を書く"
+        },
+        {
+          "at": "toggle",
+          "label": "モデル名：使うAIモデルを選ぶ"
+        }
+      ],
+      "steps": [
+        "cursor.com からソフトをダウンロードして、パソコンにインストールします。",
+        "作業したいフォルダを開きます。",
+        "右側のAIのパネルに、やりたいことを書きます（例：「このページにお問い合わせフォームを追加して」）。",
+        "AIが変更した内容を確認して、問題なければ受け入れます。"
+      ],
+      "cautions": [
+        "AIが書いたプログラムは、必ず動作を確かめてから使いましょう。",
+        "買収にともなって、名前・料金・使えるモデルが変わっている途中です。最新情報は公式で確認してください。"
+      ],
+      "sources": [
+        {
+          "label": "SpaceXがGrok・Cursor・Xを1つのサブスクにまとめた（Yahoo Finance）",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/spacex-just-rolled-grok-cursor-111541462.html"
+        },
+        {
+          "label": "Cursor（Wikipedia）",
+          "url": "https://en.wikipedia.org/wiki/Cursor_(code_editor)"
+        }
+      ]
+    },
+    "Gamma": {
+      "summary": "テーマを伝えるだけで、デザインの整ったスライド・資料・Webページを作ってくれるAIです。",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "学校の発表から仕事の提案資料まで使えます。チームでの利用にも対応しています。"
+      },
+      "unique": [
+        {
+          "title": "1行の指示でスライド一式",
+          "text": "「新人研修のビジネスマナー、10枚」のように書くだけで、見出し・本文・画像・デザインまでそろったスライドを作ります。"
+        },
+        {
+          "title": "スライド・文書・Webページを同じ操作で",
+          "text": "同じ内容を、スライドにも、縦に読む文書にも、Webページにもできます。"
+        },
+        {
+          "title": "Gamma Agent（作った後の手直し）",
+          "text": "「全体をもっとカジュアルに」「グラフを追加して」など、でき上がった後の修正もAIに頼めます。"
+        },
+        {
+          "title": "PowerPoint・Googleスライドに書き出し",
+          "text": "作ったスライドはPowerPoint・Googleスライド・PDFに書き出せます。"
+        }
+      ],
+      "models": [
+        {
+          "name": "非公開（自動で選択）",
+          "plan": "全プラン",
+          "text": "上位のプランほど、高性能な文章・画像・動画のモデルが使えます。"
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "0ドル",
+          "who": "個人",
+          "text": "登録時に400クレジット（補充なし）。"
+        },
+        {
+          "name": "Plus",
+          "price": "月9ドル前後",
+          "who": "個人",
+          "text": "Gammaのロゴを消せる、高性能な画像モデル。"
+        },
+        {
+          "name": "Pro",
+          "price": "月18ドル前後",
+          "who": "個人・チーム",
+          "text": "1回で最大60枚、独自ブランド、分析、API。"
+        },
+        {
+          "name": "Ultra",
+          "price": "月90ドル前後",
+          "who": "個人・チーム",
+          "text": "最先端の文章・画像・動画モデル、新機能の先行利用。"
+        }
+      ],
+      "priceNote": "公式の料金ページを読み込めなかったため、解説記事をもとにした目安です（1人あたり、年払いで割引あり）。",
+      "pricingUrl": "https://gamma.app/pricing",
+      "marks": [
+        {
+          "at": "top",
+          "label": "作るもの：プレゼン・文書・Webページを選ぶ"
+        },
+        {
+          "at": "input",
+          "label": "入力欄：テーマや内容を書く"
+        },
+        {
+          "at": "toggle",
+          "label": "設定：枚数・言語・文章の量を選ぶ"
+        },
+        {
+          "at": "plus",
+          "label": "＋：手持ちの資料や文章を読み込ませる"
+        }
+      ],
+      "steps": [
+        "gamma.app を開き、アカウントを作ります。",
+        "「新規作成」から「生成」を選び、作るもの（プレゼンなど）を選びます。",
+        "テーマ・枚数・言語を入れると、まず目次（アウトライン）が表示されるので確認・修正します。",
+        "デザイン（テーマ）を選ぶと、スライドができ上がります。",
+        "「エクスポート」からPowerPointやPDFに書き出せます。"
+      ],
+      "cautions": [
+        "無料版のクレジットは補充されないので、使い切ったら有料プランが必要です。",
+        "AIが書いた数字や事実は、発表の前に確認しましょう。"
+      ],
+      "sources": [
+        {
+          "label": "Gamma 公式料金ページ",
+          "url": "https://gamma.app/pricing"
+        },
+        {
+          "label": "Gammaの料金解説（eesel AI）",
+          "url": "https://www.eesel.ai/en/blog/gamma-pricing"
+        }
+      ]
+    },
+    "Base44": {
+      "summary": "Wix傘下のサービスで、文章で頼むだけで、ログイン・データベース付きのWebアプリを作れます。社内の業務ツール作りに向いています。",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "個人の小さなアプリから、会社のメインのサービスまで想定したプランがあります。"
+      },
+      "unique": [
+        {
+          "title": "ログイン・データベースが最初から付く",
+          "text": "アプリを作ると、ログイン機能・データの保存・アクセス分析が最初から組み込まれます。"
+        },
+        {
+          "title": "すぐ公開・ドメインも1年無料",
+          "text": "作ったアプリはすぐ公開でき、有料プランなら独自ドメインが1年間無料です。"
+        },
+        {
+          "title": "GitHubと双方向に同期",
+          "text": "作ったプログラムをGitHubに保存し、手で直した内容をBase44に戻すこともできます（Builder以上）。"
+        }
+      ],
+      "models": [
+        {
+          "name": "AIモデルを選べる",
+          "plan": "Builder〜",
+          "text": "Builder以上のプランでは、使うAIモデルを選べます。モデルによってクレジットの減り方が変わります。"
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "0ドル",
+          "who": "個人",
+          "text": "月25メッセージ、アプリ5個まで。"
+        },
+        {
+          "name": "Starter",
+          "price": "月16ドル",
+          "who": "個人",
+          "text": "月100メッセージ、アプリ無制限、独自ドメイン。"
+        },
+        {
+          "name": "Builder",
+          "price": "月40ドル",
+          "who": "個人・チーム",
+          "text": "月250メッセージ、AIモデルの選択、GitHub連携。"
+        },
+        {
+          "name": "Pro",
+          "price": "月80ドル",
+          "who": "チーム",
+          "text": "月500メッセージ、新機能の先行利用。"
+        },
+        {
+          "name": "Elite",
+          "price": "月160ドル",
+          "who": "法人",
+          "text": "月1,200メッセージ、優先サポート。"
+        },
+        {
+          "name": "Enterprise",
+          "price": "要問い合わせ",
+          "who": "法人",
+          "text": "シングルサインオン、専任の担当者など。"
+        }
+      ],
+      "priceNote": "公式ページのドル表示で、年払いのときの月あたりの金額です（月払いは約20%高くなります。2026年12月確認）。",
+      "pricingUrl": "https://base44.com/pricing",
+      "marks": [
+        {
+          "at": "input",
+          "label": "入力欄：作りたいアプリを書く"
+        },
+        {
+          "at": "plus",
+          "label": "＋：画像や資料を添付"
+        },
+        {
+          "at": "top",
+          "label": "アプリ名：プレビュー・編集・公開を切り替え"
+        }
+      ],
+      "steps": [
+        "base44.com を開き、アカウントを作ります。",
+        "入力欄に作りたいアプリを書きます（例：「備品の貸し出し管理アプリ」）。",
+        "でき上がったアプリを触って、直したいところを会話で頼みます。",
+        "「Publish」で公開します。"
+      ],
+      "cautions": [
+        "メール送信や決済など外部サービスの料金は、別にかかります。"
+      ],
+      "sources": [
+        {
+          "label": "Base44 公式料金ページ",
+          "url": "https://base44.com/pricing"
+        }
+      ]
+    },
+    "OpenRouter": {
+      "summary": "数百のAIモデルを、1つのアカウント・1つのAPIで使い分けられる開発者向けのサービスです。料金や速さを比べてモデルを選べます。",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "主に、自分のアプリにAIを組み込みたい開発者向けです。ブラウザで試せるチャット画面もあります。"
+      },
+      "unique": [
+        {
+          "title": "700以上のモデルを1つのAPIで",
+          "text": "100以上の提供元の700以上のモデルを、同じ書き方で呼び出せます。モデルを変えたいときも1行変えるだけです。"
+        },
+        {
+          "title": "止まったら自動で切り替え",
+          "text": "ある提供元が止まったり混雑したりしても、自動で別の提供元に切り替えて答えを返します。"
+        },
+        {
+          "title": "無料のモデルがある",
+          "text": "25以上の無料モデルを、1日50回まで（10ドル以上購入すると1日1,000回まで）使えます。"
+        },
+        {
+          "title": "使いすぎを防ぐ予算設定",
+          "text": "使える金額の上限を決めて、思わぬ高額請求を防げます。"
+        }
+      ],
+      "models": [
+        {
+          "name": "各社の有料モデル",
+          "plan": "Standard〜",
+          "text": "GPT・Claude・Gemini・DeepSeek・Qwenなど。料金は各社の定価のままです。"
+        },
+        {
+          "name": "無料モデル（:free）",
+          "plan": "Free〜",
+          "text": "名前の最後に「:free」が付いたモデルは無料で使えます。"
+        }
+      ],
+      "modelNote": "モデルの一覧と料金は openrouter.ai/models で確認できます。",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "0ドル",
+          "who": "個人",
+          "text": "無料モデルのみ。1日50回まで。"
+        },
+        {
+          "name": "Standard",
+          "price": "使った分だけ（クレジット購入時に手数料5.5%）",
+          "who": "個人・開発者",
+          "text": "700以上のモデル。手数料は最低0.80ドル。"
+        },
+        {
+          "name": "Business",
+          "price": "使った分だけ（手数料8%）",
+          "who": "法人",
+          "text": "EU・米国内での処理、管理用のワークスペースなど。"
+        },
+        {
+          "name": "Enterprise",
+          "price": "要相談",
+          "who": "法人",
+          "text": "請求書払い、シングルサインオンなど。"
+        }
+      ],
+      "priceNote": "購入したクレジットは1年で失効します（2026年12月確認）。",
+      "pricingUrl": "https://openrouter.ai/pricing",
+      "marks": [
+        {
+          "at": "top",
+          "label": "モデル選択：使いたいモデルを選ぶ（複数選ぶと答えを並べて比べられる）"
+        },
+        {
+          "at": "input",
+          "label": "入力欄：質問を書く"
+        },
+        {
+          "at": "plus",
+          "label": "＋：ファイルや画像を追加"
+        }
+      ],
+      "steps": [
+        "openrouter.ai を開き、アカウントを作ります。",
+        "「Chat」で、モデルを選んで試しに質問してみます。",
+        "自分のアプリで使うときは、クレジットを購入して「APIキー」を作ります。"
+      ],
+      "cautions": [
+        "画面は英語のみです。",
+        "モデルごとに料金が大きく違うので、使う前に確認しましょう。"
+      ],
+      "sources": [
+        {
+          "label": "OpenRouter 公式料金ページ",
+          "url": "https://openrouter.ai/pricing"
+        },
+        {
+          "label": "OpenRouter よくある質問",
+          "url": "https://openrouter.ai/docs/faq"
+        }
+      ]
+    },
+    "Kimi": {
+      "summary": "中国のMoonshot AIが開発したAIです。とても長い文書を一度に読める力と、調査・資料作り・プログラミングを任せられるエージェント機能が特徴です。",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "個人は無料から使えます。開発者はAPIや公開モデルを利用できます。"
+      },
+      "unique": [
+        {
+          "title": "とても長い文書を一度に読める",
+          "text": "最大100万トークン（本数冊分）の文章・資料を一度に読み込んで、まとめや質問に答えられます。"
+        },
+        {
+          "title": "世界最大級の公開モデル",
+          "text": "2026年7月に公開した「Kimi K3」は、誰でもダウンロードできるモデルとして世界最大級です。"
+        },
+        {
+          "title": "作業を任せるKimi Work・Kimi Code",
+          "text": "調べもの・資料作り・プログラミングなど、何段階もある作業をAIに任せられます。"
+        }
+      ],
+      "models": [
+        {
+          "name": "Kimi K3.1 Pro",
+          "plan": "無料〜",
+          "text": "2026年10月に公開された最新モデル。推論・プログラミング・エージェント作業が得意で、画像や動画も読み取れます。"
+        },
+        {
+          "name": "Kimi K3.1 Pro Highspeed",
+          "plan": "有料会員",
+          "text": "同じ性能で2〜3倍速く答えるモデルです。"
+        },
+        {
+          "name": "Kimi K3",
+          "plan": "無料〜",
+          "text": "2026年7月に公開された、1つ前の主力モデルです。"
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "無料（Adagio）",
+          "price": "0ドル",
+          "who": "個人",
+          "text": "基本の機能を使えます。"
+        },
+        {
+          "name": "有料会員",
+          "price": "月19ドル／39ドル／99ドルなど",
+          "who": "個人",
+          "text": "利用量や使える機能が増えます（2026年7月時点の情報）。"
+        },
+        {
+          "name": "API",
+          "price": "使った分だけ（従量課金）",
+          "who": "開発者・法人",
+          "text": "自分のサービスに組み込むための料金です。"
+        }
+      ],
+      "priceNote": "公式ページを読み込めなかったため、2026年7月時点の報道をもとにした目安です。",
+      "pricingUrl": "https://www.kimi.com",
+      "marks": [
+        {
+          "at": "top",
+          "label": "モデル名：K3.1 Proなどを選ぶ"
+        },
+        {
+          "at": "plus",
+          "label": "＋：ファイル（複数可）を追加"
+        },
+        {
+          "at": "input",
+          "label": "入力欄：質問や頼みごとを書く"
+        },
+        {
+          "at": "toggle",
+          "label": "機能ボタン：エージェント・スライド作成などを選ぶ"
+        }
+      ],
+      "steps": [
+        "kimi.com を開き、アカウントを作ります。",
+        "読ませたい資料があれば「＋」から追加して、質問を書きます。",
+        "資料作りなど大きな作業は、機能ボタンからエージェントを選んで頼みます。"
+      ],
+      "cautions": [
+        "中国の企業のサービスです。個人情報や会社の情報は入力しないようにしましょう。",
+        "日本語の答えが少し不自然なことがあります。"
+      ],
+      "sources": [
+        {
+          "label": "Kimi K3.1 Proの発表（Unite.AI）",
+          "url": "https://unite.ai/moonshot-ai-releases-kimi-k3-1-pro-first-model-in-new-k3-1-series"
+        },
+        {
+          "label": "Kimi 公式サイト",
+          "url": "https://www.kimi.com"
+        }
+      ]
+    },
+    "Manus": {
+      "summary": "指示を出すと、AIが自分で調べ、資料やWebサイトを作るところまで作業を進めてくれる「AIエージェント」です。",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "個人向けプランと、チーム向けプランがあります。"
+      },
+      "unique": [
+        {
+          "title": "調べる→まとめる→作るを自動で",
+          "text": "「大阪の子連れ向けホテルを比べて表にして」と頼むと、自分で検索し、比べて、表やレポートを作るところまで進めます。"
+        },
+        {
+          "title": "作業の様子が見える",
+          "text": "AIが今どのページを見て、何をしているかを画面で確認できます。途中で指示を足すこともできます。"
+        },
+        {
+          "title": "レポート・スライド・Webサイトを作成",
+          "text": "調べた結果を、読みやすいレポートやスライド、Webサイトの形にして渡してくれます。"
+        }
+      ],
+      "models": [
+        {
+          "name": "非公開",
+          "plan": "全プラン",
+          "text": "無料プランは軽いモデル（Lite）のみ使えます。"
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "0ドル",
+          "who": "個人",
+          "text": "毎日300クレジット、軽いモデルのみ。"
+        },
+        {
+          "name": "有料プラン",
+          "price": "月20ドル前後〜200ドル前後",
+          "who": "個人",
+          "text": "毎月のクレジットの量でプランが分かれます。"
+        },
+        {
+          "name": "Team",
+          "price": "公式で確認",
+          "who": "法人",
+          "text": "チームでの利用向け。"
+        }
+      ],
+      "priceNote": "公式の料金ページを読み込めなかったため、解説記事をもとにした目安です。年払いで約17%割引。",
+      "pricingUrl": "https://manus.im/pricing",
+      "marks": [
+        {
+          "at": "input",
+          "label": "入力欄：任せたい作業を書く"
+        },
+        {
+          "at": "plus",
+          "label": "＋：資料を添付"
+        },
+        {
+          "at": "top",
+          "label": "作業画面：AIが見ているページや進み具合を表示"
+        }
+      ],
+      "steps": [
+        "manus.im を開き、アカウントを作ります。",
+        "入力欄に任せたい作業を具体的に書きます。",
+        "作業の様子を見ながら、必要なら途中で指示を足します。",
+        "でき上がったレポートやファイルを確認してダウンロードします。"
+      ],
+      "cautions": [
+        "大きな作業ほどクレジットを多く使います。",
+        "2025年12月にMetaが買収を発表しましたが、2026年4月に中国当局が認めず、その後の扱いは報道によって分かれています。"
+      ],
+      "sources": [
+        {
+          "label": "Manus 公式料金ページ",
+          "url": "https://manus.im/pricing"
+        },
+        {
+          "label": "Manusの料金解説（Enrich Labs）",
+          "url": "https://www.enrichlabs.ai/blog/manus-pricing"
+        },
+        {
+          "label": "Manusの企業情報（Sacra）",
+          "url": "https://sacra.com/research/manus"
+        }
+      ]
+    },
+    "SeaArt": {
+      "summary": "アニメ・イラスト系に強い画像生成サイトです。たくさんの画風から選んで画像を作れ、画像から動画を作ったり、キャラクターと会話したりもできます。",
+      "for": {
+        "personal": true,
+        "business": false,
+        "text": "主に個人の創作向けです。"
+      },
+      "unique": [
+        {
+          "title": "画風のモデルがとても多い",
+          "text": "利用者が作って公開した画風のモデルが大量にあり、選ぶだけで好みのタッチの絵を作れます。"
+        },
+        {
+          "title": "画像から動画・ムービー",
+          "text": "作った画像を動かして短い動画にしたり、複数の場面をつないだムービーを作ったりできます。"
+        },
+        {
+          "title": "AIアプリ",
+          "text": "他の人が作った「似顔絵変換」などの生成ツールを、そのまま使えます。"
+        },
+        {
+          "title": "キャラクターチャット",
+          "text": "作ったキャラクターと会話できます。"
+        }
+      ],
+      "models": [
+        {
+          "name": "多数の画像・動画モデル",
+          "plan": "無料〜",
+          "text": "利用者が公開したモデルも含め、たくさんのモデルから選べます。"
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "無料",
+          "price": "0円",
+          "who": "個人",
+          "text": "毎日もらえる「スタミナ」の範囲で生成できます。"
+        },
+        {
+          "name": "VIP",
+          "price": "月数ドル〜（地域で違う）",
+          "who": "個人",
+          "text": "毎日のスタミナが増える、同時に作れる数が増える、速く作れる。"
+        }
+      ],
+      "priceNote": "料金は地域や時期で違い、公式サイトの「ストア（Mall）」でのみ確認できます。スタミナがなくなるとクレジットが使われます。",
+      "pricingUrl": "https://www.seaart.ai/mall",
+      "marks": [
+        {
+          "at": "top",
+          "label": "モデル：画風を選ぶ"
+        },
+        {
+          "at": "input",
+          "label": "入力欄：作りたい絵の説明を書く"
+        },
+        {
+          "at": "toggle",
+          "label": "設定：画像の大きさ・枚数など"
+        },
+        {
+          "at": "plus",
+          "label": "＋：参考にする画像を追加"
+        }
+      ],
+      "steps": [
+        "seaart.ai を開き、アカウントを作ります。",
+        "「画像を作成」を開き、好きな画風（モデル）を選びます。",
+        "作りたい絵の説明を書いて「生成」を押します。",
+        "気に入った絵は「動画を作る」で動かすこともできます。"
+      ],
+      "cautions": [
+        "既存のアニメ・ゲームのキャラクターに似せた絵は、著作権の問題になることがあります。",
+        "成人向けの作品も投稿されているため、表示の設定を確認しましょう。",
+        "スタミナとクレジットの仕組みが分かりにくいので、課金の前に確認しましょう。"
+      ],
+      "sources": [
+        {
+          "label": "SeaArt 公式ストア",
+          "url": "https://www.seaart.ai/mall"
+        },
+        {
+          "label": "SeaArtの料金解説（Flowith）",
+          "url": "https://flowith.io/blog/seaart-pricing-2026-free-vs-standard-vs-pro"
+        }
+      ]
+    },
+    "Genspark": {
+      "summary": "検索・資料作り・電話の代行までこなす「スーパーエージェント」型のAIです。調べた結果をまとめたページやスライド・表を自動で作ります。",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "個人向けプランと、チーム向けプランがあります。"
+      },
+      "unique": [
+        {
+          "title": "Super Agent（何でも任せる）",
+          "text": "「来月の出張の候補ホテルを比べて、旅程表も作って」のように、複数の作業をまとめて任せられます。"
+        },
+        {
+          "title": "AI Slides・Sheets・Docs",
+          "text": "スライド・表・文書を、調べた内容をもとに自動で作ります。"
+        },
+        {
+          "title": "Call for Me（電話の代行）",
+          "text": "AIが代わりにお店などに電話して、予約や問い合わせをしてくれます。"
+        },
+        {
+          "title": "ファクトチェック",
+          "text": "文章の内容が正しいかを、調べて確かめる機能があります。"
+        }
+      ],
+      "models": [
+        {
+          "name": "複数社のモデルを組み合わせ",
+          "plan": "全プラン",
+          "text": "作業に合わせて、各社の最新モデルを使い分けます。"
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "0ドル",
+          "who": "個人",
+          "text": "毎日約100クレジット。"
+        },
+        {
+          "name": "Plus",
+          "price": "月24.99ドル（年払いなら19.99ドル）",
+          "who": "個人",
+          "text": "毎月10,000クレジット〜。"
+        },
+        {
+          "name": "Pro",
+          "price": "月249.99ドル（年払いなら199.99ドル）",
+          "who": "個人",
+          "text": "毎月125,000クレジット。"
+        },
+        {
+          "name": "Team",
+          "price": "公式で確認",
+          "who": "法人",
+          "text": "チームでの利用向け。"
+        }
+      ],
+      "priceNote": "解説記事をもとにした目安です。2026年12月31日までは、有料プランならチャットと画像生成をクレジットを使わずに利用できます。",
+      "pricingUrl": "https://www.genspark.ai/pricing",
+      "marks": [
+        {
+          "at": "top",
+          "label": "エージェント：スライド・表・電話など、使う機能を選ぶ"
+        },
+        {
+          "at": "input",
+          "label": "入力欄：任せたい作業を書く"
+        },
+        {
+          "at": "plus",
+          "label": "＋：資料を添付"
+        },
+        {
+          "at": "mic",
+          "label": "マイク：声で頼む"
+        }
+      ],
+      "steps": [
+        "genspark.ai を開き、アカウントを作ります。",
+        "作りたいもの（スライドなど）に合ったエージェントを選びます。",
+        "入力欄に作業内容を書き、でき上がったものを確認・修正します。"
+      ],
+      "cautions": [
+        "電話の代行や動画づくりはクレジットを多く使います。",
+        "電話代行が日本の番号に対応しているかは、公式で確認してください。"
+      ],
+      "sources": [
+        {
+          "label": "Gensparkの料金解説（eesel AI）",
+          "url": "https://www.eesel.ai/ja/blog/genspark-ai-pricing"
+        }
+      ]
+    },
+    "Replit": {
+      "summary": "ブラウザだけでプログラムを書いて動かし、公開まででき、AI（Replit Agent）に頼むとアプリを作ってくれるサービスです。",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "個人の学習・趣味から、仕事のアプリ開発、企業まで使えます。"
+      },
+      "unique": [
+        {
+          "title": "インストール不要の開発環境",
+          "text": "ブラウザを開くだけで、プログラムを書いて、すぐに動かせます。パソコンの準備はいりません。"
+        },
+        {
+          "title": "Replit Agent（アプリを作るAI）",
+          "text": "作りたいアプリを文章で伝えると、AIがプログラムを書き、動かして確かめながら完成させます。"
+        },
+        {
+          "title": "ワンクリックで公開",
+          "text": "作ったアプリは、ボタン1つでインターネットに公開できます。"
+        },
+        {
+          "title": "データベースを巻き戻せる",
+          "text": "Proプランでは、データベースを最大28日前の状態に戻せます。"
+        }
+      ],
+      "models": [
+        {
+          "name": "非公開（自動で選択）",
+          "plan": "全プラン",
+          "text": "有料プランには、高性能モデルを使うための毎月の利用枠が付いています。"
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "Core",
+          "price": "月20ドル（年払いなら18ドル）",
+          "who": "個人",
+          "text": "個人の作品や簡単なアプリ向け。高性能モデル用に毎月20ドル分。"
+        },
+        {
+          "name": "Pro",
+          "price": "月100ドル〜（年払いなら90ドル〜）",
+          "who": "仕事・チーム",
+          "text": "高性能モデル用に毎月100ドル分、15人まで共同作業、優先サポート。"
+        },
+        {
+          "name": "Enterprise",
+          "price": "要問い合わせ",
+          "who": "法人",
+          "text": "シングルサインオン、監査ログ、高度なセキュリティ。"
+        }
+      ],
+      "priceNote": "公式ページのドル表示です（税別、2026年12月確認）。無料で試せる範囲は公式サイトで確認してください。",
+      "pricingUrl": "https://replit.com/pricing",
+      "marks": [
+        {
+          "at": "input",
+          "label": "入力欄：作りたいアプリを書く"
+        },
+        {
+          "at": "plus",
+          "label": "＋：画像や資料を添付"
+        },
+        {
+          "at": "top",
+          "label": "プレビュー：作ったアプリをその場で試す・公開する"
+        }
+      ],
+      "steps": [
+        "replit.com を開き、アカウントを作ります。",
+        "トップの入力欄に、作りたいアプリを書きます。",
+        "AIが作ったアプリをプレビューで試し、直したいところを伝えます。",
+        "「Deploy（公開）」でインターネットに公開します。"
+      ],
+      "cautions": [
+        "公開したアプリの利用が増えると、別に料金がかかることがあります。"
+      ],
+      "sources": [
+        {
+          "label": "Replit 公式料金ページ",
+          "url": "https://replit.com/pricing"
+        }
+      ]
+    },
+    "Civitai": {
+      "summary": "画像生成AIのモデル（チェックポイント・LoRA）や作例を共有するコミュニティサイトです。ブラウザ上で、そのモデルを使って画像も作れます。",
+      "for": {
+        "personal": true,
+        "business": false,
+        "text": "主に個人のクリエイター向けです。"
+      },
+      "unique": [
+        {
+          "title": "世界最大級のモデル共有",
+          "text": "利用者が作った画像生成モデルやLoRA（画風・キャラを足す追加データ）が大量に公開されています。"
+        },
+        {
+          "title": "作例のプロンプトが見られる",
+          "text": "投稿された画像に使われた指示文（プロンプト）や設定を見て、まねして作れます。"
+        },
+        {
+          "title": "サイト内通貨「Buzz」",
+          "text": "画像生成にBuzzを使います。モデルを公開して他の人に使われると、作者がBuzzを受け取れます。"
+        }
+      ],
+      "models": [
+        {
+          "name": "Stable Diffusion・FLUXなど多数",
+          "plan": "無料〜",
+          "text": "公開されたさまざまなモデルと、利用者が作ったLoRAを組み合わせて使えます。"
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "無料",
+          "price": "0ドル",
+          "who": "個人",
+          "text": "モデルの閲覧・ダウンロード、Buzzを使った生成。"
+        },
+        {
+          "name": "Bronze",
+          "price": "月10ドル",
+          "who": "個人",
+          "text": "毎月10,000 Buzz。"
+        },
+        {
+          "name": "Silver",
+          "price": "月25ドル",
+          "who": "個人",
+          "text": "毎月25,000 Buzz。"
+        },
+        {
+          "name": "Gold",
+          "price": "月50ドル",
+          "who": "個人",
+          "text": "毎月50,000 Buzz、Buzz購入時のボーナス。"
+        }
+      ],
+      "priceNote": "解説サイトの情報をもとにした目安です（2026年11月時点）。",
+      "pricingUrl": "https://civitai.com/pricing",
+      "marks": [
+        {
+          "at": "top",
+          "label": "検索：モデルや画像を探す"
+        },
+        {
+          "at": "input",
+          "label": "入力欄：作りたい画像の説明（プロンプト）を書く"
+        },
+        {
+          "at": "toggle",
+          "label": "設定：モデル・LoRA・サイズを選ぶ"
+        }
+      ],
+      "steps": [
+        "civitai.com を開き、アカウントを作ります。",
+        "気に入った画像やモデルを探して、使われたプロンプトを確認します。",
+        "「Create」から、モデルを選んでプロンプトを書き、画像を作ります。"
+      ],
+      "cautions": [
+        "成人向けの内容が多く含まれるため、表示の設定を確認しましょう。",
+        "モデルごとに使ってよい範囲（商用利用など）が違います。説明をよく読みましょう。",
+        "実在の人物に似せた画像は作らないようにしましょう。"
+      ],
+      "sources": [
+        {
+          "label": "Civitaiの料金（Toolradar）",
+          "url": "https://toolradar.com/tools/civitai/pricing"
+        },
+        {
+          "label": "Civitai メンバーシップの案内（Civitai 公式）",
+          "url": "https://education.civitai.com/civitais-guide-to-membership-tiers/"
+        }
+      ]
+    },
+    "Liner": {
+      "summary": "信頼できる出典を優先して答える、調べもの・論文向けのAI検索です。論文探しや引用、仮説づくりなど、研究を手伝う機能がそろっています。",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "学生・研究者などの個人向けプランと、チーム・組織向けプランがあります。"
+      },
+      "unique": [
+        {
+          "title": "信頼できる出典を優先",
+          "text": "論文や公的な情報など、信頼できる情報源を優先して答え、出典を示します。"
+        },
+        {
+          "title": "Liner Scholar（研究エージェント）",
+          "text": "仮説づくり、文献レビュー、引用の候補探し、アンケートの作成など、研究の各段階を手伝うエージェントがあります。"
+        },
+        {
+          "title": "350以上のAIモデルを選べる",
+          "text": "GPT・Claude・Gemini・Grok・DeepSeekなど、各社のモデルから選んで使えます（Pro以上）。"
+        }
+      ],
+      "models": [
+        {
+          "name": "GPT-6.2 Sol / Claude Fable 5.2 / Gemini 4 Neon / Grok 4.7 など",
+          "plan": "Pro〜",
+          "text": "各社の最新モデルを選べます。"
+        },
+        {
+          "name": "画像モデル（Nano Banana 2.1 など）",
+          "plan": "無料〜",
+          "text": "画像生成にも対応しています。"
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "0ドル",
+          "who": "個人",
+          "text": "検索・画像生成・Deep Research。広告あり、ファイルは1日1件まで。"
+        },
+        {
+          "name": "Pro",
+          "price": "月17.99ドル（年払いなら14.99ドル）",
+          "who": "個人",
+          "text": "広告なし、ファイル1日20件、350以上のモデル。"
+        },
+        {
+          "name": "Max",
+          "price": "月35.99ドル（年払いなら29.99ドル）",
+          "who": "個人",
+          "text": "ファイル無制限、Linerのすべての製品。"
+        },
+        {
+          "name": "Team",
+          "price": "1人 月26.99ドル",
+          "who": "法人",
+          "text": "2〜20人。チームのデータをAIの学習に使わない。"
+        },
+        {
+          "name": "Enterprise",
+          "price": "要問い合わせ",
+          "who": "法人",
+          "text": "専任の担当者、監査ログなど。"
+        }
+      ],
+      "priceNote": "公式ページのドル表示です（2026年12月確認）。",
+      "pricingUrl": "https://liner.com/pricing",
+      "marks": [
+        {
+          "at": "top",
+          "label": "製品：検索・Scholar（研究）・Write（文章）を切り替え"
+        },
+        {
+          "at": "input",
+          "label": "入力欄：調べたいことを書く"
+        },
+        {
+          "at": "plus",
+          "label": "＋：論文やファイルを追加"
+        },
+        {
+          "at": "toggle",
+          "label": "モデル名：使うAIを選ぶ"
+        }
+      ],
+      "steps": [
+        "liner.com を開き、アカウントを作ります。",
+        "入力欄に調べたいことを書いて送信します。",
+        "答えの出典を開いて、内容を確かめます。",
+        "論文を探すときは「Scholar」に切り替えます。"
+      ],
+      "cautions": [
+        "無料版は広告が表示されます。"
+      ],
+      "sources": [
+        {
+          "label": "Liner 公式料金ページ",
+          "url": "https://liner.com/pricing"
+        }
+      ]
+    },
+    "Poe": {
+      "summary": "Quoraが運営する、ChatGPT・Claude・Geminiなど多くのAIを1つの画面で使い分けられるサービスです。自分専用のボットも作れます。",
+      "for": {
+        "personal": true,
+        "business": false,
+        "text": "主に個人向けです。開発者向けのAPIもあります。"
+      },
+      "unique": [
+        {
+          "title": "たくさんのAIを1か所で",
+          "text": "各社の最新モデルや、画像・動画・音声を作るボットなど、数百のAIを切り替えて使えます。"
+        },
+        {
+          "title": "同じ質問を別のAIに聞き直せる",
+          "text": "答えに納得できないとき、同じ質問を別のAIにそのまま聞き直して比べられます。"
+        },
+        {
+          "title": "自分専用のボットを作れる",
+          "text": "「英語の添削係」のように、指示を書くだけで自分用のボットを作り、公開もできます。"
+        }
+      ],
+      "models": [
+        {
+          "name": "各社の最新モデルと数百のボット",
+          "plan": "無料〜",
+          "text": "GPT・Claude・Gemini・Grok・Veoなど。高性能なモデルほどポイントを多く使います。"
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "無料",
+          "price": "0ドル",
+          "who": "個人",
+          "text": "毎日もらえるポイントの範囲で使えます。"
+        },
+        {
+          "name": "有料プラン",
+          "price": "月5ドル〜／月19.99ドル〜",
+          "who": "個人",
+          "text": "毎月もらえるポイントの量でプランが分かれます。"
+        }
+      ],
+      "priceNote": "公式ページを読み込めなかったため、解説記事をもとにした目安です。使うモデルによってポイントの減り方が大きく違います。",
+      "pricingUrl": "https://poe.com/subscribe",
+      "marks": [
+        {
+          "at": "top",
+          "label": "ボット名：使うAIを選ぶ"
+        },
+        {
+          "at": "plus",
+          "label": "＋：ファイルや画像を追加"
+        },
+        {
+          "at": "input",
+          "label": "入力欄：質問を書く"
+        },
+        {
+          "at": "toggle",
+          "label": "@：別のAIを呼び出して聞き直す"
+        }
+      ],
+      "steps": [
+        "poe.com を開くか、アプリを入れてアカウントを作ります。",
+        "左側の一覧から、使いたいAI（ボット）を選びます。",
+        "入力欄に質問を書きます。別のAIにも聞きたいときは「@ボット名」で呼び出します。"
+      ],
+      "cautions": [
+        "高性能なモデルや動画のボットは、ポイントをすぐ使い切ることがあります。"
+      ],
+      "sources": [
+        {
+          "label": "Poeの料金解説（Activepieces）",
+          "url": "https://www.activepieces.com/blog/poe-subscription-pricing-2026-plans-and-point-costs.md"
+        }
+      ]
+    },
+    "Le Chat": {
+      "summary": "フランスのMistral AIのAIチャットです。とても速い応答と、ヨーロッパのプライバシー基準を重視した設計が特徴です。",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "個人向けのFree・Proと、会社向けのTeam・Enterpriseがあります。"
+      },
+      "unique": [
+        {
+          "title": "答えがとても速い",
+          "text": "高速な回答（Flash answers）で、ほかのAIより待ち時間が短いのが特徴です。"
+        },
+        {
+          "title": "ヨーロッパ発のプライバシー重視",
+          "text": "データの扱いが厳しいヨーロッパの基準に合わせて作られています。"
+        },
+        {
+          "title": "決まった時間に自動で作業",
+          "text": "「毎朝ニュースをまとめて」などの作業を予約できます（無料版は5件まで）。"
+        },
+        {
+          "title": "確認済みニュースの表示",
+          "text": "信頼できる報道機関のニュースを区別して表示する機能があります。"
+        }
+      ],
+      "models": [
+        {
+          "name": "Mistral Large 4",
+          "plan": "無料〜",
+          "text": "主力のモデル。普段の質問からプログラミングまで。"
+        },
+        {
+          "name": "Mistral Small 4",
+          "plan": "無料〜",
+          "text": "軽くて速いモデルです。"
+        },
+        {
+          "name": "Devstral / Voxtral / OCR 4.1",
+          "plan": "用途別",
+          "text": "Devstralはプログラミング、Voxtralは音声、OCRは書類の読み取り用のモデルです。"
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "0ドル",
+          "who": "個人",
+          "text": "回数制限つきで、会話・Web検索・画像生成・100以上の外部サービス連携。"
+        },
+        {
+          "name": "Pro",
+          "price": "月14.99ドル",
+          "who": "個人",
+          "text": "利用量の拡大、より速い応答、表やスライドの作成。学生は月5.99ドル。"
+        },
+        {
+          "name": "Team",
+          "price": "1人 月24.99ドル",
+          "who": "法人",
+          "text": "さらに多い利用量、1人30GBの保存容量。"
+        },
+        {
+          "name": "Enterprise",
+          "price": "要問い合わせ",
+          "who": "法人",
+          "text": "専用環境での導入、独自のモデルやエージェント。"
+        }
+      ],
+      "priceNote": "公式ページのドル表示（税別）です。ユーロ表示にも切り替えられます（2026年12月確認）。",
+      "pricingUrl": "https://mistral.ai/pricing",
+      "marks": [
+        {
+          "at": "plus",
+          "label": "＋：ファイルの追加・外部サービスとの連携"
+        },
+        {
+          "at": "input",
+          "label": "入力欄：質問を書く"
+        },
+        {
+          "at": "toggle",
+          "label": "ツール：Web検索・画像生成・Canvasなどを選ぶ"
+        },
+        {
+          "at": "mic",
+          "label": "マイク：声で会話"
+        }
+      ],
+      "steps": [
+        "chat.mistral.ai を開き、アカウントを作ります。",
+        "入力欄に質問を書いて送信します。",
+        "画像を作るときや調べものをするときは、ツールから機能を選びます。"
+      ],
+      "cautions": [
+        "日本語の答えは、英語やフランス語に比べると少し不自然なことがあります。"
+      ],
+      "sources": [
+        {
+          "label": "Mistral AI 公式料金ページ",
+          "url": "https://mistral.ai/pricing"
+        }
+      ]
+    },
+    "AI Hay": {
+      "summary": "ベトナムで人気の質問回答AIアプリです。宿題の解き方を手順つきで説明したり、出典をもとに答えたりします。画面はベトナム語と英語です。",
+      "for": {
+        "personal": true,
+        "business": false,
+        "text": "主にベトナムの学生や一般の人向けです。"
+      },
+      "unique": [
+        {
+          "title": "ベトナムの学校・生活に特化",
+          "text": "ベトナムの入試問題の解説、点数からの進学先の見込み、進路相談など、現地の生活に合わせた機能があります。"
+        },
+        {
+          "title": "性格を選べるチャットボット",
+          "text": "ユーモアのあるものから真面目なものまで、話し相手の性格を選べます。"
+        },
+        {
+          "title": "出典つきの回答",
+          "text": "確かめられた情報源をもとに答えます。"
+        }
+      ],
+      "models": [
+        {
+          "name": "非公開",
+          "plan": "全プラン",
+          "text": "使っているAIモデルは公開されていません。"
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "無料",
+          "price": "0ドル",
+          "who": "個人",
+          "text": "基本の機能を使えます。"
+        },
+        {
+          "name": "AI Hay Pro",
+          "price": "月2.99ドル／年29.99ドル",
+          "who": "個人",
+          "text": "追加機能。学生向けに無料で提供されたこともあります。"
+        }
+      ],
+      "priceNote": "App Storeの表示をもとにした料金です。",
+      "pricingUrl": "https://ai-hay.vn",
+      "marks": [
+        {
+          "at": "input",
+          "label": "入力欄：質問を書く（ベトナム語・英語）"
+        },
+        {
+          "at": "plus",
+          "label": "カメラ：問題の写真を撮って質問"
+        },
+        {
+          "at": "top",
+          "label": "キャラクター：話し相手の性格を選ぶ"
+        }
+      ],
+      "steps": [
+        "ai-hay.vn を開くか、アプリを入れます。",
+        "質問を書くか、問題の写真を撮って送ります。"
+      ],
+      "cautions": [
+        "日本語には対応していません。"
+      ],
+      "sources": [
+        {
+          "label": "AI Hay（App Store）",
+          "url": "https://apps.apple.com/app/id1567885193"
+        },
+        {
+          "label": "ベトナムのAIアプリの利用状況（VnExpress）",
+          "url": "https://e.vnexpress.net/news/business/vietnamese-ai-app-outpaces-global-rivals-as-local-user-engagement-climbs-5105558.html"
+        }
+      ]
+    },
+    "Bolt.new": {
+      "summary": "指示文だけで、ブラウザの中でWebアプリを作ってすぐ動かせるAIです。作ったものはそのまま公開できます。",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "個人・チーム・企業向けのプランがあります。"
+      },
+      "unique": [
+        {
+          "title": "ブラウザの中ですぐ動く",
+          "text": "パソコンに何も入れずに、ブラウザの中でアプリが組み立てられ、その場で動かして確かめられます。"
+        },
+        {
+          "title": "公開・ホスティングまで",
+          "text": "作ったWebサイトやアプリをそのまま公開できます。データベースも用意できます。"
+        },
+        {
+          "title": "プログラムを直接直せる",
+          "text": "AIに頼むだけでなく、画面に表示されたプログラムを自分で書き換えることもできます。"
+        },
+        {
+          "title": "使い残しを繰り越せる",
+          "text": "有料プランでは、使い切れなかったトークン（利用枠）を翌月に繰り越せます。"
+        }
+      ],
+      "models": [
+        {
+          "name": "非公開",
+          "plan": "全プラン",
+          "text": "トークン（利用枠）で使う量が決まります。"
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "0ドル",
+          "who": "個人",
+          "text": "1日30万トークン・月100万トークン。サイトにBoltのロゴが入ります。"
+        },
+        {
+          "name": "Pro",
+          "price": "月25ドル",
+          "who": "個人",
+          "text": "月1,000万トークン〜、ロゴなし、独自ドメイン。"
+        },
+        {
+          "name": "Teams",
+          "price": "1人 月30ドル",
+          "who": "チーム",
+          "text": "まとめて請求、メンバー管理。"
+        },
+        {
+          "name": "Enterprise",
+          "price": "要問い合わせ",
+          "who": "法人",
+          "text": "シングルサインオン、監査ログ、24時間サポート。"
+        }
+      ],
+      "priceNote": "公式ページのドル表示（月払い）です。年払いだと最大28%割引（2026年12月確認）。",
+      "pricingUrl": "https://bolt.new/pricing",
+      "marks": [
+        {
+          "at": "input",
+          "label": "入力欄：作りたいアプリを書く"
+        },
+        {
+          "at": "plus",
+          "label": "＋：画像やデザインの資料を添付"
+        },
+        {
+          "at": "top",
+          "label": "プレビュー：作ったアプリを試す・公開する"
+        }
+      ],
+      "steps": [
+        "bolt.new を開き、アカウントを作ります。",
+        "入力欄に作りたいアプリを書きます。",
+        "右側のプレビューで動きを確かめ、直したいところを伝えます。",
+        "「Deploy（公開）」でインターネットに公開します。"
+      ],
+      "cautions": [
+        "無料版のトークンは翌月に繰り越せません。"
+      ],
+      "sources": [
+        {
+          "label": "Bolt.new 公式料金ページ",
+          "url": "https://bolt.new/pricing"
+        }
+      ]
+    },
+    "Chatbot App": {
+      "summary": "GPT・Claude・Gemini・DeepSeekなど35種類以上のAIを、1つの画面で使えるAIチャットです。",
+      "for": {
+        "personal": true,
+        "business": false,
+        "text": "個人向けのサービスです（チーム向けの機能は準備中）。"
+      },
+      "unique": [
+        {
+          "title": "35種類以上のAIを1か所で",
+          "text": "各社のチャット用のAIと、10種類以上の画像生成AIを切り替えて使えます。"
+        },
+        {
+          "title": "同じ質問を複数のAIで比べる",
+          "text": "同じ質問を複数のAIに答えさせて比べ、間違いを見つけやすくできます。"
+        },
+        {
+          "title": "Deep Research・Agent Mode",
+          "text": "調査レポートの作成や、作業の代行にも対応しています（Pro）。"
+        }
+      ],
+      "models": [
+        {
+          "name": "GPT-5.6 Luna",
+          "plan": "無料",
+          "text": "回数制限つきで使えます。"
+        },
+        {
+          "name": "GPT-5.6 Sol / Claude Opus 5 / Gemini 3.1 Pro / DeepSeek V4 Pro など",
+          "plan": "Pro",
+          "text": "各社の高性能モデルを選べます。"
+        },
+        {
+          "name": "FLUX 1.1 Pro / GPT Image 2.0 など",
+          "plan": "Pro",
+          "text": "画像生成のモデルです。"
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "0ドル",
+          "who": "個人",
+          "text": "GPT-5.6 Lunaを回数制限つきで。基本のWeb検索。"
+        },
+        {
+          "name": "Pro",
+          "price": "月29.99ドル",
+          "who": "個人",
+          "text": "高性能モデル、画像生成、PDF・Excelの読み込み、Deep Researchなど。最初の1週間は1.99ドルのお試し。"
+        }
+      ],
+      "priceNote": "公式サイトのドル表示です（2026年12月確認）。",
+      "pricingUrl": "https://chatbotapp.ai",
+      "marks": [
+        {
+          "at": "top",
+          "label": "モデル名：使うAIを選ぶ"
+        },
+        {
+          "at": "plus",
+          "label": "＋：ファイルや画像を追加"
+        },
+        {
+          "at": "input",
+          "label": "入力欄：質問を書く"
+        },
+        {
+          "at": "toggle",
+          "label": "比較：複数のAIの答えを並べる"
+        }
+      ],
+      "steps": [
+        "chatbotapp.ai を開きます。",
+        "画面上部で使いたいAIを選び、質問を書きます。"
+      ],
+      "cautions": [
+        "1.99ドルのお試し期間が終わると、自動で月29.99ドルの契約に切り替わります。続けない場合は期間内に解約しましょう。",
+        "OpenAIなど各社の公式サービスではありません。"
+      ],
+      "sources": [
+        {
+          "label": "Chatbot App 公式サイト",
+          "url": "https://chatbotapp.ai"
+        }
+      ]
+    },
+    "ChatPDF": {
+      "summary": "PDFをアップロードするだけで、その内容についてAIに質問できるサービスです。答えには、もとになったPDFのページ番号が付きます。",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "学生の論文読みから、仕事の資料確認まで使えます。"
+      },
+      "unique": [
+        {
+          "title": "答えにページ番号が付く",
+          "text": "答えのもとになったページが示され、押すとその場所へ移動して確かめられます。"
+        },
+        {
+          "title": "すぐ使えるシンプルさ",
+          "text": "PDFを画面に置くだけで、すぐに質問を始められます。"
+        },
+        {
+          "title": "日本語のPDFにも対応",
+          "text": "日本語のPDFを読み込んで、日本語で質問できます。英語の論文を日本語で要約させることもできます。"
+        }
+      ],
+      "models": [
+        {
+          "name": "非公開",
+          "plan": "全プラン",
+          "text": "使っているAIモデルは公開されていません。"
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "0ドル",
+          "who": "個人",
+          "text": "1日2つまでのPDF、1つ120ページまで（目安）。"
+        },
+        {
+          "name": "Plus",
+          "price": "公式で確認",
+          "who": "個人",
+          "text": "1日の回数制限なし、1つ2,000ページまで（目安）。"
+        }
+      ],
+      "priceNote": "公式の料金ページを読み込めず、解説サイトの金額も大きく食い違っていたため、料金は公式サイトで確認してください。",
+      "pricingUrl": "https://www.chatpdf.com",
+      "marks": [
+        {
+          "at": "plus",
+          "label": "アップロード：PDFをここに置く"
+        },
+        {
+          "at": "input",
+          "label": "入力欄：PDFについて質問する"
+        },
+        {
+          "at": "top",
+          "label": "PDFの表示：答えのページ番号を押すとその場所へ移動"
+        }
+      ],
+      "steps": [
+        "chatpdf.com を開き、PDFをアップロードします。",
+        "PDFの要約が表示されたら、入力欄に質問を書きます。",
+        "答えのページ番号を押して、もとの文章を確かめます。"
+      ],
+      "cautions": [
+        "会社の秘密の資料や、個人情報を含むPDFはアップロードしないようにしましょう。"
+      ],
+      "sources": [
+        {
+          "label": "ChatPDFの料金（Toolradar）",
+          "url": "https://toolradar.com/tools/chatpdf/pricing"
+        }
       ]
     }
   }
