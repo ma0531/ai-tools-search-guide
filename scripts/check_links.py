@@ -20,15 +20,21 @@ IGNORE_FILE = ROOT / "scripts" / "link_check_ignore.txt"
 
 
 def load_ignore():
-    """確認済みリスト（link_check_ignore.txt）を読み込む"""
+    """確認済みリスト（link_check_ignore.txt）を読み込む
+    戻り値：(確認済みのAI名, 404などでも報告しないAI名)
+    ・先頭に「!」が付いた名前は、404やドメインなしでも報告しない"""
+    names, always = set(), set()
     if not IGNORE_FILE.exists():
-        return set()
-    names = set()
+        return names, always
     for line in IGNORE_FILE.read_text(encoding="utf-8").splitlines():
         line = line.strip()
-        if line and not line.startswith("#"):
-            names.add(line)
-    return names
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("!"):
+            line = line[1:].strip()
+            always.add(line)
+        names.add(line)
+    return names, always
 
 HEADERS = {
     "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -82,17 +88,21 @@ def main():
     with ThreadPoolExecutor(max_workers=12) as ex:
         results = list(ex.map(check, tools))
 
-    ignore = load_ignore()
+    ignore, ignore_always = load_ignore()
     unknown = sorted(ignore - {t["name"] for t in tools})
 
     # 確認済みのAIは 🟡・🔵 から外す（🔴 は念のため報告する）
     def listed(r):
         return r["tool"]["name"] in ignore
 
-    broken = [r for r in results if r["kind"] == "broken"]
+    def always(r):
+        return r["tool"]["name"] in ignore_always
+
+    broken = [r for r in results if r["kind"] == "broken" and not always(r)]
     suspicious = [r for r in results if r["kind"] == "check" and not listed(r)]
     moved = [r for r in results if r["kind"] == "moved" and not listed(r)]
-    skipped = [r for r in results if r["kind"] in ("check", "moved") and listed(r)]
+    skipped = [r for r in results if (r["kind"] in ("check", "moved") and listed(r))
+               or (r["kind"] == "broken" and always(r))]
     ok = [r for r in results if r["kind"] == "ok"]
 
     jst = timezone(timedelta(hours=9))
