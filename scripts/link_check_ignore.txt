@@ -72,6 +72,11 @@ Padlet
 DeepLearning.AI
 MagicSlides
 
+# （2026年12月7日に確認：ai-tool.userlocal.jp は GitHub のサーバーからだと 403）
+ユーザーローカルAIライター
+ユーザーローカル文章要約AI
+ユーザーローカル生成AIチェッカー
+
 # --- 自動チェックにだけ 404（ページなし）を返すが、ブラウザでは正常なサイト ---
 !天秤AI
 
