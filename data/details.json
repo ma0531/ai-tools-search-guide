@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-12-05",
+  "lastChecked": "2026-12-18",
   "tools": {
     "ChatGPT": {
       "summary": "OpenAIが開発した、世界でいちばん使われている対話型AIです。文章・画像・音声会話・調べもの・プログラム作成までを1つでこなす「万能型」で、つながる外部アプリの多さが強みです。",
@@ -37,19 +37,19 @@
           "text": "速くて軽いモデル。日常の質問や文章作成に向いています。"
         },
         {
-          "name": "GPT-6 Sol / GPT-6.1 Sol",
+          "name": "GPT-6.2 Sol",
           "plan": "Plus〜",
-          "text": "じっくり考える高性能モデル。難しい分析や長い文章に向いています。"
+          "text": "2026年11月に登場した高性能モデル。ふだんの会話向けに調整され、写真の細かい部分の読み取りやWeb検索の指示に従う力が上がっています。"
         },
         {
-          "name": "GPT-6 Astra",
+          "name": "GPT-6.2 Astra",
           "plan": "Plus〜（Proで最大限）",
           "text": "最上位の推論モデル。専門的な調査や難しい問題に向いています。"
         },
         {
           "name": "GPT-5.6 シリーズ",
           "plan": "有料プラン",
-          "text": "1つ前の世代のモデル。以前の答え方に慣れている人向けです。"
+          "text": "1つ前の世代のモデル。GPT-5.6 Solは2026年12月23日にChatGPTから外れる予定です。"
         }
       ],
       "modelNote": "モデルは画面上部のモデル名の部分で切り替えます。名前や使えるプランはよく変わります。",
@@ -70,7 +70,7 @@
           "name": "Plus",
           "price": "月3,000円",
           "who": "個人",
-          "text": "高性能モデル、Deep Researchの拡大、プロジェクト、カスタムGPT、Dotsなど。"
+          "text": "高性能モデル、Deep Researchの拡大、プロジェクト、プラグイン、Dotsなど。"
         },
         {
           "name": "Pro",
@@ -119,6 +119,7 @@
         "よく使う作業は「プロジェクト」にまとめると、資料や指示を毎回入れずに済みます。"
       ],
       "cautions": [
+        "自分専用のChatGPTを作れた「カスタムGPT」は、2026年12月11日に終了しました。今後は「プラグイン」や「プロジェクト」を使います。",
         "無料版は、混雑時や使いすぎたときに回数制限がかかります。",
         "Goプランは広告が表示される場合があります。",
         "大事な情報は、出典や公式サイトで確認しましょう。"
@@ -131,6 +132,14 @@
         {
           "label": "ChatGPT料金プランの日本円比較（Zenken AI）",
           "url": "https://ai.zenken.co.jp/post/chatgpt-plan-comparison/"
+        },
+        {
+          "label": "カスタムGPTの終了と移行（OpenAI ヘルプ）",
+          "url": "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq"
+        },
+        {
+          "label": "GPT-6.2 Solの提供とGPT-5.6 Solの終了予定（9to5Mac）",
+          "url": "https://9to5mac.com/2026/11/23/chatgpt-expands-gpt-6-2-sol-as-openai-sets-retirement-date-for-two-models/"
         }
       ]
     },
