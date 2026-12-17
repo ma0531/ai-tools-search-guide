@@ -1186,7 +1186,7 @@ const EN_TEXT = {
         <p><strong>Price:</strong> ✅ Completely free (main features are free to use) / 🟢 Free tier (free to use, with limits on usage or features) / ⚠️ Trial only (only a trial period or trial credits are free; paid afterwards)</p>
         <p><strong>Devices:</strong> 💻 works in a PC browser or PC software / 📱 has an official app or works in a phone browser (approximate)</p>
         <p><strong>Japanese support:</strong> ◯ Japanese interface / △ interface in English etc., but works with Japanese input and output / × mainly English (approximate)</p>
-        <p>* The "Most-Used AI Sites" rankings (Top 10 and #11–30) are based on Similarweb's global traffic ranking for AI chatbots and tools as of October 2026. Multiple sites of the same service are counted once, and company pages, enterprise-only services and sites with adult content are excluded.</p>
+        <p>* The "Most-Used AI Sites" rankings (Top 10 and #11–30) are based on Similarweb's global traffic ranking for AI chatbots and tools as of November 2026. Multiple sites of the same service are counted once, and company pages, enterprise-only services and sites with adult content are excluded.</p>
         <p>* Free usage and pricing can change at any time. Please check each official site before using it.</p>`,
     safety: `
         <h2>⚠️ Things to keep in mind when using AI</h2>
