@@ -6,6 +6,8 @@ on:
   push:
     paths:
       - "data/ai-tools.xlsx"
+      - "data/summaries.json"
+      - "data/summaries-en.json"
       - "data/details.json"
       - "data/details-en.json"
       - "js/detail.js"

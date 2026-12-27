@@ -885,3 +885,15 @@ body.view-pc .site-notes { display: flex; flex-wrap: wrap; gap: 0 20px; }
 .hero-title { white-space: nowrap; }
 body.view-mobile .hero { padding-left: 6px; padding-right: 6px; }
 body.view-mobile .hero-title { font-size: min(7.2vw, 2.4rem); letter-spacing: 0.02em; }
+
+/* 「どんなAIか」の一言は、PCの表だけに出す */
+.tool-intro { display: none; }
+body.view-pc .tool-intro { display: block; margin: 0 0 4px; color: #1f4d38; font-weight: 700; line-height: 1.5; }
+/* スマホ・タブレットの詳細画面では、「公式サイトを開く」をいつも画面の下に出しておく */
+body.view-mobile .modal-box, body.view-tablet .modal-box { padding-bottom: 0; max-height: 88dvh; scroll-padding-bottom: 84px; }
+body.view-mobile #modalBody, body.view-tablet #modalBody { padding-bottom: 14px; }
+body.view-mobile #modalBody:has(.modal-actions), body.view-tablet #modalBody:has(.modal-actions) { padding-bottom: 0; }
+body.view-mobile .modal-actions, body.view-tablet .modal-actions {
+    position: sticky; bottom: 0; z-index: 1; margin: 14px -24px 0; padding: 10px 24px 14px;
+    background: #fff; border-top: 1px solid #d5ebe0; box-shadow: 0 -4px 12px rgba(20, 60, 40, 0.08);
+}
