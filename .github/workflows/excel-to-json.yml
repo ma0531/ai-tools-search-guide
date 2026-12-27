@@ -1,10 +1,16 @@
 # data/ai-tools.xlsx をアップロードすると、自動で data/ai-tools.json に変換します。
+# そのあと、AIごとの詳細ページ（ai/・en/ai/）と sitemap.xml も作り直します。
 name: ExcelからJSONに変換
 
 on:
   push:
     paths:
       - "data/ai-tools.xlsx"
+      - "data/details.json"
+      - "data/details-en.json"
+      - "js/detail.js"
+      - "detail.html"
+      - "scripts/build_pages.mjs"
   workflow_dispatch:
 
 permissions:
@@ -22,15 +28,17 @@ jobs:
       - run: pip install openpyxl
       - name: ExcelをJSONに変換（入力ミスがあればここで止まります）
         run: python scripts/excel_to_json.py
-      - name: 変換したJSONを保存
+      - name: AIごとの詳細ページとサイトマップを作成
+        run: node scripts/build_pages.mjs
+      - name: 変換したJSONとページを保存
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ai-tools.json data/top10.json
+          git add data/ai-tools.json data/top10.json ai en sitemap.xml
           if git diff --cached --quiet; then
-            echo "JSONに変更はありませんでした"
+            echo "変更はありませんでした"
           else
-            git commit -m "ExcelからJSONを自動更新"
+            git commit -m "ExcelからJSONと詳細ページを自動更新"
             git push
           fi
       - name: サイトの再公開を依頼

@@ -1,5 +1,6 @@
 // ==========================================
 // AIの詳細ページ（detail.html?ai=AI名）
+//  ・検索サイト向けの ai/〇〇.html も、このファイルの render() を使って作る（scripts/build_pages.mjs）
 //  ・data/details.json：詳しい情報（モデル・料金・独自機能・使い方など）、英語は data/details-en.json
 //  ・data/top10.json → 見つからなければ data/ai-tools.json：基本情報（URL・会社など）
 // ==========================================
@@ -48,6 +49,11 @@ const COUNTRY_EN = {
 function companyLine(tool) {
     if (!isEn) return `${tool.company}（${tool.country}）`;
     return `${tool.company.replace(/（旧(.+?)）/, ' (formerly $1)')} (${COUNTRY_EN[tool.country] || tool.country})`;
+}
+
+// 詳細ページのファイル名（例：「Grok Build（旧Cursor）」→ grok-build）。js/main.js にも同じものがある
+function pageSlug(name) {
+    return name.replace(/（.*?）/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
 function esc(s) {
@@ -117,6 +123,11 @@ document.addEventListener('DOMContentLoaded', function () {
         .then(([detail, tool]) => {
             if (!detail || !tool) throw new Error('not found: ' + name);
             render(main, tool, detail.d, detail.checked, detail.untranslated);
+            // 検索サイトには、AIごとのページ（ai/〇〇.html）を正式なページとして伝える
+            const link = document.createElement('link');
+            link.rel = 'canonical';
+            link.href = new URL(`${isEn ? 'en/' : ''}ai/${pageSlug(name)}.html`, location.href).href;
+            document.head.appendChild(link);
         })
         .catch(err => {
             console.error(err);
@@ -126,8 +137,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
 function render(main, tool, d, lastChecked, untranslated) {
     const displayName = isEn && tool.nameEn ? tool.nameEn : tool.name;
-    document.title = `${displayName}の詳しい情報｜AIサイト検索ガイド`;
-    if (isEn) document.title = `${displayName} in detail | AI Site Finder`;
+    document.title = `${displayName}の料金・使い方・特徴｜AIサイト検索ガイド`;
+    if (isEn) document.title = `${displayName}: pricing, models and how to use it | AI Site Finder`;
 
     const rank = tool.rank ? `<span class="rank-badge"><span aria-hidden="true">👑 </span>${isEn ? `#${tool.rank} most used` : `よく使われる順位 ${tool.rank}位`}</span>` : '';
 
