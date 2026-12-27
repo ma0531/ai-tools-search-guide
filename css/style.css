@@ -45,25 +45,6 @@ body {
     border-radius: 999px;
 }
 body.view-mobile .ai-disclaimer { font-size: 0.8rem; padding: 5px 9px; }
-.device-switcher {
-    display: flex;
-    gap: 4px;
-    background: rgba(255,255,255,0.9);
-    border-radius: 12px;
-    padding: 4px 6px;
-}
-.device-btn {
-    background: none;
-    border: 2px solid transparent;
-    border-radius: 8px;
-    padding: 4px 8px;
-    font-size: 1.2rem;
-    cursor: pointer;
-    line-height: 1;
-}
-.device-btn:hover  { background: #e8f8f0; border-color: #56c596; }
-.device-btn.active { background: #56c596; border-color: #38b27a; }
-.device-label { font-size: 0.62rem; color: #333; display: block; margin-top: 2px; }
 
 /* ========== タイトル ========== */
 .hero {
@@ -267,7 +248,6 @@ body.view-mobile .hero-title    { font-size: 1.7rem; }
 body.view-mobile .hero-sub      { font-size: 0.9rem; margin-top: 12px; }
 body.view-mobile .sp-br         { display: inline; }
 body.view-mobile .last-updated  { font-size: 0.75rem; padding: 6px 10px; }
-body.view-mobile .device-btn    { padding: 3px 5px; font-size: 1rem; }
 body.view-mobile .search-area   { padding: 14px; margin-bottom: 12px; border-radius: 8px; }
 body.view-mobile #searchInput   { padding: 10px 12px; font-size: 14px; }
 body.view-mobile .pricing-filters { flex-direction: column; gap: 6px; }
@@ -755,12 +735,11 @@ header h1, .hero-title { color: #1f6f4a; }
 .hero-sub strong { color: #1f7a4f; }
 thead { background: linear-gradient(135deg, #237a52 0%, #1f6f4a 100%); }
 .reset-button, .tool-link a, .open-btn, .feedback-button, .guide-pick,
-.device-btn.active, .howto-back a, .howto-steps li::before {
+.howto-back a, .howto-steps li::before {
     background: #237a52 !important;
 }
 .reset-button:hover, .tool-link a:hover, .open-btn:hover, .feedback-button:hover,
 .guide-pick:hover, .howto-back a:hover { background: #1b5e40 !important; }
-.device-btn.active .device-label { color: #fff; }
 .detail-btn, .share-button, .guide-btn { color: #1f6f4a; border-color: #237a52; }
 .name-link { color: #1f6f4a; text-decoration-color: #7cc4a0; }
 .fav-btn { color: #8a8a8a; min-width: 32px; min-height: 32px; }
@@ -901,3 +880,8 @@ body.view-pc .site-notes { display: flex; flex-wrap: wrap; gap: 0 20px; }
 @media (min-width: 1000px) {
     body.view-tablet .cat-group { grid-template-columns: 11.5em 1fr; }
 }
+
+/* 題名は、どの幅のスマホでも1行に収める（画面の幅に合わせて文字の大きさを変える） */
+.hero-title { white-space: nowrap; }
+body.view-mobile .hero { padding-left: 6px; padding-right: 6px; }
+body.view-mobile .hero-title { font-size: min(7.2vw, 2.4rem); letter-spacing: 0.02em; }
