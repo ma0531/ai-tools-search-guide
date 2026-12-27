@@ -64,7 +64,7 @@
 
 - **サイト**：HTML / CSS / JavaScript のみ（フレームワークなし）、GitHub Pagesで公開
 - **データ管理**：`data/ai-tools.xlsx` を更新すると、GitHub Actionsが自動で `data/ai-tools.json` に変換（入力ミスがあれば変換を止めて場所を表示）
-- **AIの説明文**：`data/summaries.json`・`data/summaries-en.json`（ポップアップの説明、日本語と英語）と `data/details.json`（TOP30の専用ページ）を直接編集します。Excelからは作られません。**AI名を変えたときは、これらのファイルの名前も同じように変えてください**
+- **AIの説明文**：`data/summaries.json`・`data/summaries-en.json`（ポップアップの説明、日本語と英語）と `data/details.json`・`data/details-en.json`（TOP30の専用ページ、日本語と英語）を直接編集します。Excelからは作られません。**料金などを直すときは、日本語と英語の両方を直してください。AI名を変えたときは、これらのファイルの名前も同じように変えてください**
 - **リンク切れチェック**：GitHub Actionsが毎週すべてのURLを確認し、結果をIssuesに報告
 - **ランキング更新チェック**：GitHub Actionsが毎日Similarwebのランキングを確認し、新しい月に更新されたらIssuesでお知らせ（反映済みの月は `scripts/ranking_month.txt`）
 
@@ -96,7 +96,7 @@ A search site for finding **free AI tools by what you want to do** — create im
 | 🔗 Share filters | Share your current filters as a URL |
 | 📘 Categories explained | Explanations of each category and commonly confused pairs |
 | 💡 AI summaries | Click any AI's name to see what it is, who it is good for and an example of how to use it |
-| 📖 AI details | For the Top 30 most-used AI tools, a dedicated page with models, pricing, unique features and how to use them (Japanese only) |
+| 📖 AI details | For the Top 30 most-used AI tools, a dedicated page with models, pricing, unique features and how to use them (in Japanese and English) |
 | 🌐 日本語 / English | Switch languages with one click |
 | 📱 Mobile-friendly | Card layout on phones |
 | ♿ Accessibility | Works with screen readers, keyboard and voice control |

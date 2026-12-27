@@ -120,7 +120,7 @@ function showIntro(name) {
     });
 }
 function detailUrl(name) {
-    return `detail.html?ai=${encodeURIComponent(name)}`;
+    return `detail.html?ai=${encodeURIComponent(name)}&lang=${LANG}`;
 }
 
 // ==========================================

@@ -1,6 +1,6 @@
 // ==========================================
 // AIの詳細ページ（detail.html?ai=AI名）
-//  ・data/details.json：詳しい情報（モデル・料金・独自機能・使い方など）
+//  ・data/details.json：詳しい情報（モデル・料金・独自機能・使い方など）、英語は data/details-en.json
 //  ・data/top10.json → 見つからなければ data/ai-tools.json：基本情報（URL・会社など）
 // ==========================================
 
@@ -13,10 +13,10 @@ const LANG = (function () {
 })();
 const isEn = LANG === 'en';
 
-// 画面の見出しなど（中身の説明文は今のところ日本語のみ）
+// 画面の見出しなど（enNote は、英訳がないAIを日本語で表示するときだけ出す）
 const L = isEn ? {
     back: '← Back to search', loading: 'Loading…', notFound: 'Details for this AI are not available yet.',
-    enNote: 'The detailed information on this page is currently available in Japanese only.',
+    enNote: 'The details for this AI are currently available in Japanese only.',
     forTitle: 'Who it is for', personal: 'Personal', business: 'Business',
     uniqueTitle: 'What makes it special', modelsTitle: 'Models', plansTitle: 'Plans and pricing',
     colModel: 'Model', colPlan: 'Plan', colText: 'Features', colPrice: 'Price', colWho: 'For',
@@ -39,6 +39,17 @@ const L = isEn ? {
 // 名前が変わったAI（以前の名前のURLでも開けるように）
 const RENAMED = { 'Cursor': 'Grok Build（旧Cursor）', 'Le Chat': 'Mistral Vibe（旧Le Chat）' };
 
+// 英語表示のときの国名・会社名（ai-tools.json は日本語のため）
+const COUNTRY_EN = {
+    'アメリカ': 'USA', '中国': 'China', 'フランス': 'France', 'シンガポール': 'Singapore', '韓国': 'South Korea',
+    'スウェーデン': 'Sweden', 'ドイツ': 'Germany', 'イスラエル': 'Israel', 'トルコ': 'Turkey', 'ベトナム': 'Vietnam',
+    '日本': 'Japan', 'イギリス': 'UK', 'カナダ': 'Canada', 'インド': 'India'
+};
+function companyLine(tool) {
+    if (!isEn) return `${tool.company}（${tool.country}）`;
+    return `${tool.company.replace(/（旧(.+?)）/, ' (formerly $1)')} (${COUNTRY_EN[tool.country] || tool.country})`;
+}
+
 function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
@@ -48,7 +59,8 @@ function getJSON(url) {
 function formatDate(s) {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
     if (!m) return s || '';
-    return isEn ? `${m[1]}-${m[2]}-${m[3]}` : `${m[1]}年${Number(m[2])}月${Number(m[3])}日`;
+    if (isEn) return new Date(Date.UTC(m[1], m[2] - 1, m[3])).toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' });
+    return `${m[1]}年${Number(m[2])}月${Number(m[3])}日`;
 }
 function extLink(url, text, cls = '') {
     return `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(text)}<span class="sr-only">${L.newTab}</span></a>`;
@@ -61,9 +73,32 @@ function findTool(name) {
         .catch(() => getJSON('data/ai-tools.json').then(d => d.tools.find(t => t.name === name)));
 }
 
+// 詳しい情報を読む：英語表示では英訳を使い、英訳がなければ日本語で表示する
+function loadDetail(name) {
+    const pick = data => {
+        const d = data.tools[name];
+        return d ? { d, checked: d.checked || data.lastChecked } : null;
+    };
+    const ja = () => getJSON('data/details.json').then(pick);
+    if (!isEn) return ja();
+    return getJSON('data/details-en.json').then(pick).catch(() => null)
+        .then(r => r || ja().then(j => j && { ...j, untranslated: true }));
+}
+
+// ページの上下にある決まった文章（detail.html に日本語で書いてあるもの）を英語にする
+function translateFrame() {
+    document.documentElement.lang = 'en';
+    document.title = 'AI details | AI Site Finder';
+    document.querySelector('.ai-disclaimer').textContent = '⚠️This site was created with generative AI and may contain inaccurate information.⚠️';
+    const foot = document.querySelectorAll('footer p');
+    foot[0].textContent = '© 2026 AI Site Finder';
+    foot[1].textContent = 'AI Site Finder by まーくん';
+}
+
 document.addEventListener('DOMContentLoaded', function () {
     const back = document.getElementById('backLink');
     back.textContent = L.back;
+    back.href = `index.html?lang=${LANG}`;
     // 検索画面から来たときは、絞り込みの状態を保ったまま戻る
     back.addEventListener('click', function (e) {
         if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) {
@@ -71,18 +106,17 @@ document.addEventListener('DOMContentLoaded', function () {
             history.back();
         }
     });
-    if (isEn) document.documentElement.lang = 'en';
+    if (isEn) translateFrame();
 
     const main = document.getElementById('detail');
     main.innerHTML = `<p class="detail-loading">${L.loading}</p>`;
     const asked = new URLSearchParams(location.search).get('ai') || '';
     const name = RENAMED[asked] || asked;
 
-    Promise.all([getJSON('data/details.json'), findTool(name)])
-        .then(([data, tool]) => {
-            const d = data.tools[name];
-            if (!d || !tool) throw new Error('not found: ' + name);
-            render(main, tool, d, d.checked || data.lastChecked);
+    Promise.all([loadDetail(name), findTool(name)])
+        .then(([detail, tool]) => {
+            if (!detail || !tool) throw new Error('not found: ' + name);
+            render(main, tool, detail.d, detail.checked, detail.untranslated);
         })
         .catch(err => {
             console.error(err);
@@ -90,7 +124,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 });
 
-function render(main, tool, d, lastChecked) {
+function render(main, tool, d, lastChecked, untranslated) {
     const displayName = isEn && tool.nameEn ? tool.nameEn : tool.name;
     document.title = `${displayName}の詳しい情報｜AIサイト検索ガイド`;
     if (isEn) document.title = `${displayName} in detail | AI Site Finder`;
@@ -98,11 +132,11 @@ function render(main, tool, d, lastChecked) {
     const rank = tool.rank ? `<span class="rank-badge"><span aria-hidden="true">👑 </span>${isEn ? `#${tool.rank} most used` : `よく使われる順位 ${tool.rank}位`}</span>` : '';
 
     main.innerHTML = `
-        ${L.enNote ? `<p class="detail-en-note">${L.enNote}</p>` : ''}
+        ${untranslated ? `<p class="detail-en-note">${L.enNote}</p>` : ''}
         <header class="detail-hero">
             ${rank}
             <h1>${esc(displayName)}</h1>
-            <p class="detail-company">${esc(tool.company)}（${esc(tool.country)}）</p>
+            <p class="detail-company">${esc(companyLine(tool))}</p>
             <p class="detail-summary">${esc(d.summary)}</p>
             <div class="detail-hero-actions">
                 ${extLink(tool.url, L.official + ' →', 'open-btn')}
@@ -159,7 +193,7 @@ function render(main, tool, d, lastChecked) {
                         ${d.plans.map(p => `<tr>
                             <th scope="row">${esc(p.name)}</th>
                             <td class="price">${esc(p.price)}</td>
-                            <td><span class="who-badge ${/法人|開発/.test(p.who) ? 'biz' : 'personal'}">${esc(p.who)}</span></td>
+                            <td><span class="who-badge ${/法人|開発|Business|Developers/.test(p.who) ? 'biz' : 'personal'}">${esc(p.who)}</span></td>
                             <td>${esc(p.text)}</td></tr>`).join('')}
                     </tbody>
                 </table>
@@ -202,7 +236,7 @@ function render(main, tool, d, lastChecked) {
 function mockScreen(name, marks) {
     const no = {};
     const text = {};
-    marks.forEach((m, i) => { no[m.at] = i + 1; text[m.at] = String(m.label).split('：')[0]; });
+    marks.forEach((m, i) => { no[m.at] = i + 1; text[m.at] = String(m.label).split(/：|: /)[0]; });
     const pin = at => no[at] ? `<span class="mark-no pin" aria-hidden="true">${no[at]}</span>` : '';
     return `
         <div class="mock" role="img" aria-label="${esc(name)} ${esc(L.diagramCap)}">
