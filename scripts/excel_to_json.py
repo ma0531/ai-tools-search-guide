@@ -25,11 +25,30 @@ SHEET = "AIツール一覧"
 # 新しい目的を増やすときは、ここと index.html の両方に追加してください
 CATEGORIES = [
     "よく使われるAIのTOP10", "よく使われるAIのTOP11〜30", "パーソナルアシスタント", "情報検索・リサーチ", "ノーコードでアプリ作成",
-    "開発者向けツール", "コード補完", "Android開発", "ゲーム開発", "画像作成", "画像編集", "3Dモデル生成",
+    "開発者向けツール", "Android開発", "ゲーム開発", "画像作成", "画像編集", "3Dモデル生成",
     "動画作成", "音楽・音声生成", "音声認識", "テキスト生成・AI執筆", "デザイン・UI/UX", "言語・翻訳",
     "要約と構造化", "データ分析・予測", "Excel・事務作業", "タスクの自動化（RPA連携）", "学習・教育",
     "悩み相談", "論文・リサーチ分析", "医療・ヘルスケア", "製造・ロボティクス", "日本語特化",
 ]
+# サイトでの表示名や以前の名前で入力されても、上の名前に直して読み込む
+CATEGORY_ALIASES = {
+    "コード補完": "開発者向けツール",
+    "AIチャット・何でも相談": "パーソナルアシスタント",
+    "調べもの・情報検索": "情報検索・リサーチ",
+    "論文さがし・分析": "論文・リサーチ分析",
+    "悩み相談・話し相手": "悩み相談",
+    "デザイン・画面づくり": "デザイン・UI/UX",
+    "文章作成": "テキスト生成・AI執筆",
+    "要約・整理": "要約と構造化",
+    "翻訳": "言語・翻訳",
+    "文字起こし・音声認識": "音声認識",
+    "作業の自動化（RPA）": "タスクの自動化（RPA連携）",
+    "プログラミング・開発者向け": "開発者向けツール",
+    "製造・ロボット": "製造・ロボティクス",
+    "日本語に強いAI": "日本語特化",
+    "よく使われるAIサイトTOP10": "よく使われるAIのTOP10",
+    "よく使われるAIサイトTOP11〜30": "よく使われるAIのTOP11〜30",
+}
 TOP10 = "よく使われるAIのTOP10"
 # 「よく使われる順位」の数字から、自動で付けるランキングのカテゴリ
 RANK_BUCKETS = [(1, 10, TOP10), (11, 30, "よく使われるAIのTOP11〜30")]
@@ -51,7 +70,8 @@ HEADERS = {
 }
 PLATFORM = {"PC＋スマホ": "both", "PCのみ": "pc", "スマホのみ": "mobile"}
 # 英語版の列（なくても動きます）
-OPTIONAL_HEADERS = {"AI名（英語）": "nameEn", "強み（英語）": "strengthsEn", "無料利用範囲（英語）": "freeLimitEn"}
+OPTIONAL_HEADERS = {"AI名（英語）": "nameEn", "強み（英語）": "strengthsEn", "無料利用範囲（英語）": "freeLimitEn",
+                    "検索用の言葉": "keywords"}
 REQUIRED = ["AI名", "URL", "国", "開発企業", "カテゴリ", "強み", "料金タイプ", "日本語対応", "対応端末"]
 
 
@@ -74,6 +94,37 @@ def normalize_japanese(s):
 
 def to_bool(s):
     return text(s) in {"◯", "○", "〇", "はい", "TRUE", "True", "true", "1", "Yes", "yes"}
+
+
+def load_summaries(*files):
+    """AIの説明文を読み込む（後に書いたファイルを優先する。なくても変換は止めない）"""
+    result = {}
+    for f in files:
+        path = ROOT / "data" / f
+        if path.exists():
+            data = json.loads(path.read_text(encoding="utf-8")).get("tools", {})
+            result.update({k: v.get("summary", "") for k, v in data.items()})
+    return result
+
+
+MAKER_ONLY = re.compile(r"^[^。]*(が開発した|が提供する|が運営する|を運営する.*の|社の|の)(AI|対話AI|対話型AI|AIチャット)です。$"
+                        r"|^[^.]*\b(AI|assistant|chat AI|AI chat)( \w+)? (developed|made|provided|offered|run|released) by [^.]*\.$"
+                        r"|^[^.]*'s (chat |conversational )?AI\.$", re.I)
+
+
+def one_line(summary, lang):
+    """説明文の最初の文を「どんなAIか」の一言にする（短すぎるときは次の文もつなげる）"""
+    if lang == "ja":
+        parts, joint, enough = re.findall(r"[^。]+。?", summary), "", 14
+    else:
+        parts, joint, enough = re.split(r"(?<=[.!?])\s+(?=[A-Z\"“])", summary), " ", 32
+    line = ""
+    for part in parts:
+        line = (line + joint + part).strip()
+        # 「〇〇が開発したAIです。」のように作った会社だけの文なら、もう1文つなげる
+        if len(line) >= enough and not MAKER_ONLY.search(line):
+            break
+    return line
 
 
 def main():
@@ -102,6 +153,8 @@ def main():
             col[h] = header_row.index(h)
 
     errors, warnings, tools, seen = [], [], [], {}
+    intro_ja = load_summaries("summaries.json", "details.json")
+    intro_en = load_summaries("summaries-en.json")
 
     for r, row in enumerate(ws.iter_rows(min_row=2, values_only=True), start=2):
         values = {h: text(row[i]) if i < len(row) else "" for h, i in col.items()}
@@ -138,6 +191,7 @@ def main():
             errors.append(f"{where}：対応端末は「PC＋スマホ」「PCのみ」「スマホのみ」のどれかにしてください（今：{values['対応端末']}）")
 
         cats = split_list(values["カテゴリ"], r"[、,，\n]")
+        cats = list(dict.fromkeys(CATEGORY_ALIASES.get(c, c) for c in cats))  # 名前をそろえ、重なりを消す
         for c in cats:
             if c not in CATEGORIES:
                 errors.append(f"{where}：カテゴリ「{c}」はサイトにありません（「カテゴリ一覧」シートの名前を使ってください）")
@@ -186,6 +240,12 @@ def main():
             warnings.append(f"{where}：強み（英語）が空です（英語表示では日本語の強みが出ます）")
         if values["無料利用範囲（英語）"]:
             tool["freeLimitEn"] = values["無料利用範囲（英語）"]
+        if values["検索用の言葉"]:
+            tool["keywords"] = values["検索用の言葉"]
+        for key, table, lang in (("intro", intro_ja, "ja"), ("introEn", intro_en, "en")):
+            line = one_line(table.get(name, ""), lang)
+            if line:
+                tool[key] = line
         if rank:
             tool["rank"] = rank
         tools.append(tool)

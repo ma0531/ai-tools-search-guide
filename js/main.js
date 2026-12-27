@@ -404,7 +404,8 @@ function getFilteredAndSortedTools() {
         const text = [tool.name, tool.nameEn || '', tool.company, companyOf(tool), tool.country, COUNTRY_EN[tool.country] || '',
                       tool.pricing, PRICING_EN[tool.pricing] || '', tool.freeLimit, tool.freeLimitEn || '',
                       ...tool.strengths, ...(tool.strengthsEn || []),
-                      ...tool.category, ...tool.category.map(c => CATEGORY_EN[c] || '')].join(' ').toLowerCase();
+                      ...tool.category, ...tool.category.map(c => CATEGORY_EN[c] || ''),
+                      ...tool.category.map(c => CATEGORY_JA_LABEL[c] || ''), tool.keywords || ''].join(' ').toLowerCase();
         if (term && !text.includes(term)) return false;
         // 目的は「チェックしたすべてに当てはまる」AIだけを表示する
         // ただしランキング（TOP10・TOP11〜30）どうしは、どちらかに入っていればよい
@@ -605,6 +606,13 @@ function applyStateFromUrl() {
     const p = new URLSearchParams(location.search);
     if (p.get('q')) document.getElementById('searchInput').value = p.get('q');
     let cats = (p.get('cat') || '').split(',').filter(Boolean);
+    // 「コード補完」は「開発者向けツール」にまとめた。以前の共有URLでは、検索の言葉に置きかえて同じAIを出す
+    if (cats.includes('コード補完')) {
+        cats = cats.filter(c => c !== 'コード補完');
+        const box = document.getElementById('searchInput');
+        if (!box.value) box.value = 'コード補完';
+        else if (!cats.includes('開発者向けツール')) cats.push('開発者向けツール');
+    }
     // 条件を指定していないURL（ふつうにトップページを開いたとき）は、TOP10にチェックを入れた状態で始める
     const hasCondition = ['q', 'cat', 'price', 'jp', 'device', 'nosign', 'all'].some(k => p.get(k));
     if (!hasCondition) cats = [TOP10_CAT];
@@ -672,7 +680,7 @@ const CATEGORY_GUIDE = [
           ex: 'Perplexity、Felo、Genspark' },
         { cat: '要約と構造化', icon: '📝',
           short: '長い文章・PDF・動画を短くまとめたり、見出しや図に整理したりするAIです。',
-          long: '「構造化」とは、バラバラな情報を見出し・箇条書き・マインドマップなどに整理することです。資料を読む時間を減らせます。',
+          long: 'バラバラな情報を、見出し・箇条書き・マインドマップなどに整理できます。資料を読む時間を減らせます。',
           ex: 'Gemini Notebook、Mapify、ChatPDF' },
         { cat: '論文・リサーチ分析', icon: '🔬',
           short: '学術論文を探したり、内容を分析したりする専門的なAIです。',
@@ -689,14 +697,10 @@ const CATEGORY_GUIDE = [
           long: '「こういうアプリを作って」と頼むと、AIが画面や動作を作ってくれます。アプリ作りが初めての方はここから。',
           ex: 'Bolt.new、Lovable、Dify、Replit' },
         { cat: '開発者向けツール', icon: '🛠️',
-          short: 'プログラムを書ける人が、AIを使ったシステムを作るための部品や道具です。',
+          short: 'プログラムを書く人のためのAIです。コードを書くのを手伝うAIと、AIを使ったシステムを作るための部品や道具があります。\nコードを書くのを手伝うAIだけを見たいときは、検索欄に「コード補完」と入れてください。',
           long: 'ライブラリ（プログラムの部品集）、データベース、AIモデル本体などです。プログラミングの知識が必要です。',
-          ex: 'LangChain、PyTorch、Hugging Face、Ollama',
+          ex: 'GitHub Copilot、Grok Build、LangChain、Hugging Face',
           hint: 'プログラミングが初めてなら「ノーコードでアプリ作成」がおすすめです。', hintCat: 'ノーコードでアプリ作成' },
-        { cat: 'コード補完', icon: '⌨️',
-          short: 'プログラムを書いている途中で、AIが続きを予測して提案してくれます。',
-          long: 'スマホの予測変換のプログラム版です。エラーの修正やコードの説明もしてくれます。',
-          ex: 'GitHub Copilot、Grok Build、Google Antigravity' },
         { cat: 'Android開発', icon: '📱',
           short: 'Androidアプリ作りに役立つAIです。Android StudioやKotlinに対応しています。',
           long: 'Android Studioに組み込まれたAIや、ノーコードでスマホアプリを作れるツールを集めています。',
@@ -729,7 +733,7 @@ const CATEGORY_GUIDE = [
           short: '作曲、BGM作り、文章の読み上げ、声づくりなど、音を作るAIです。',
           long: '歌やBGMを作るもの、文章を読み上げるもの、曲からボーカルだけを取り出すものがあります。',
           ex: 'Suno、SOUNDRAW、VOICEVOX、ElevenLabs',
-          hint: '話した声を文字にしたいなら「音声認識」です。', hintCat: '音声認識' },
+          hint: '話した声を文字にしたいなら「文字起こし・音声認識」です。', hintCat: '音声認識' },
         { cat: '音声認識', icon: '🎙️',
           short: '話した声を文字にするAIです（文字起こし）。議事録や字幕づくりに使えます。',
           long: '会議の録音から議事録を作ったり、動画に字幕を付けたりできます。音声生成（文字→声）とは逆の方向です。',
@@ -737,7 +741,7 @@ const CATEGORY_GUIDE = [
           hint: '文章を声で読み上げたいなら「音楽・音声生成」です。', hintCat: '音楽・音声生成' },
         { cat: 'デザイン・UI/UX', icon: '🖌️',
           short: 'ロゴ、スライド、チラシ、アプリ画面など、見た目を整えるAIです。',
-          long: 'UIは「画面の見た目やボタンの配置」、UXは「使いやすさや体験」のことです。',
+          long: 'アプリやWebサイトの画面の見た目や、使いやすさ（UI/UX）を考えるAIも含みます。',
           ex: 'Canva、Gamma、Figma、Looka' }
     ]},
     { group: '✍️ 文章・言葉', items: [
@@ -763,7 +767,7 @@ const CATEGORY_GUIDE = [
           short: 'Excel関数づくり、表の整理、議事録作成など、事務作業を楽にするAIです。',
           long: '会社のデータを入れる前に、社内ルールでAIの利用が認められているか確認しましょう。',
           ex: 'Better Analyst、Power Automate Desktop、Notta',
-          hint: '複数の作業をつないで自動化したいなら「RPA・自動化」です。', hintCat: 'タスクの自動化（RPA連携）' },
+          hint: '複数の作業をつないで自動化したいなら「作業の自動化（RPA）」です。', hintCat: 'タスクの自動化（RPA連携）' },
         { cat: 'タスクの自動化（RPA連携）', icon: '⚙️',
           short: 'パソコンの繰り返し作業を、ロボットのように自動で代わりにやらせる仕組みです。',
           long: '「メールが届いたら内容をExcelに記録する」のように、アプリ同士をつないで作業を自動化します。',
@@ -783,12 +787,11 @@ const CATEGORY_GUIDE = [
 
 const CONFUSING_PAIRS = [
     ['画像作成 ／ 画像編集', 'ゼロから作る ／ 手元の画像を加工する'],
-    ['音楽・音声生成 ／ 音声認識', '文字から音を作る ／ 声を文字にする'],
-    ['パーソナルアシスタント ／ 情報検索', 'なんでも会話 ／ Webを調べて出典付きで答える'],
-    ['情報検索 ／ 論文・リサーチ分析', 'Web全般を調べる ／ 学術論文に絞って調べる'],
-    ['ノーコードでアプリ作成 ／ 開発者向けツール', '文章の指示だけで作れる ／ プログラミングが必要'],
-    ['コード補完 ／ 開発者向けツール', 'コードを書くのを手伝う ／ AIシステムを作る部品'],
-    ['Excel・事務作業 ／ RPA・自動化', '1つの作業を楽にする ／ 複数の作業をつないで自動化']
+    ['音楽・音声生成 ／ 文字起こし・音声認識', '文字から音を作る ／ 声を文字にする'],
+    ['AIチャット・何でも相談 ／ 調べもの・情報検索', 'なんでも会話 ／ Webを調べて出典付きで答える'],
+    ['調べもの・情報検索 ／ 論文さがし・分析', 'Web全般を調べる ／ 学術論文に絞って調べる'],
+    ['ノーコードでアプリ作成 ／ プログラミング・開発者向け', '文章の指示だけで作れる ／ プログラミングが必要'],
+    ['Excel・事務作業 ／ 作業の自動化（RPA）', '1つの作業を楽にする ／ 複数の作業をつないで自動化']
 ];
 
 const CATEGORY_MAP = {};
@@ -962,13 +965,13 @@ document.addEventListener('DOMContentLoaded', setupAccessibility);
 // 日本語 / English の切り替え
 // ==========================================
 const CATEGORY_EN = {
-    'よく使われるAIのTOP10': 'Top 10 Most-Used AI Sites', 'よく使われるAIのTOP11〜30': 'Most-Used AI Sites #11–30','パーソナルアシスタント': 'Personal Assistant',
+    'よく使われるAIのTOP10': 'Top 10 Most-Used AI Sites', 'よく使われるAIのTOP11〜30': 'Most-Used AI Sites #11–30','パーソナルアシスタント': 'AI Chat & Assistants',
     '情報検索・リサーチ': 'Search & Research', 'ノーコードでアプリ作成': 'No-Code App Building',
-    '開発者向けツール': 'Developer Tools', 'コード補完': 'Code Completion', 'Android開発': 'Android Development',
+    '開発者向けツール': 'Programming & Developer Tools', 'Android開発': 'Android Development',
     'ゲーム開発': 'Game Development', '画像作成': 'Image Generation', '画像編集': 'Image Editing',
     '3Dモデル生成': '3D Model Generation', '動画作成': 'Video Creation', '音楽・音声生成': 'Music & Voice Generation',
-    '音声認識': 'Speech Recognition', 'テキスト生成・AI執筆': 'Text Generation & Writing', 'デザイン・UI/UX': 'Design & UI/UX',
-    '言語・翻訳': 'Language & Translation', '要約と構造化': 'Summarizing & Organizing', 'データ分析・予測': 'Data Analysis & Forecasting',
+    '音声認識': 'Transcription & Speech Recognition', 'テキスト生成・AI執筆': 'Writing', 'デザイン・UI/UX': 'Design & App Screens',
+    '言語・翻訳': 'Translation', '要約と構造化': 'Summarizing & Organizing', 'データ分析・予測': 'Data Analysis & Forecasting',
     'Excel・事務作業': 'Excel & Office Work', 'タスクの自動化（RPA連携）': 'Task Automation (RPA)', '学習・教育': 'Learning & Education',
     '悩み相談': 'Someone to Talk To', '論文・リサーチ分析': 'Academic Research', '医療・ヘルスケア': 'Medical & Healthcare',
     '製造・ロボティクス': 'Manufacturing & Robotics', '日本語特化': 'Japanese-Focused'
@@ -1061,7 +1064,21 @@ function companyOf(t) { return isEn() ? (COMPANY_EN[t.company] || t.company) : t
 // 日本語の画面でだけ表示名を変えるカテゴリ（データ上の値やURLの値はそのまま使う）
 const CATEGORY_JA_LABEL = {
     [TOP10_CAT]: 'よく使われるAIサイトTOP10',
-    [TOP30_CAT]: 'よく使われるAIサイトTOP11〜30',};
+    [TOP30_CAT]: 'よく使われるAIサイトTOP11〜30',
+    'パーソナルアシスタント': 'AIチャット・何でも相談',
+    '情報検索・リサーチ': '調べもの・情報検索',
+    '論文・リサーチ分析': '論文さがし・分析',
+    '悩み相談': '悩み相談・話し相手',
+    'デザイン・UI/UX': 'デザイン・画面づくり',
+    'テキスト生成・AI執筆': '文章作成',
+    '要約と構造化': '要約・整理',
+    '言語・翻訳': '翻訳',
+    '音声認識': '文字起こし・音声認識',
+    'タスクの自動化（RPA連携）': '作業の自動化（RPA）',
+    '開発者向けツール': 'プログラミング・開発者向け',
+    '製造・ロボティクス': '製造・ロボット',
+    '日本語特化': '日本語に強いAI'
+};
 function catOf(c) { return isEn() ? (CATEGORY_EN[c] || c) : (CATEGORY_JA_LABEL[c] || c); }
 function strengthsOf(t) { return isEn() && t.strengthsEn && t.strengthsEn.length ? t.strengthsEn : t.strengths; }
 function limitOf(t) {
@@ -1107,6 +1124,11 @@ function favButton(tool) {
 function strengthList(tool, extraClass = '') {
     return `<span class="sr-only">${T().strengthsSr}</span><ul class="strength-list ${extraClass}">${strengthsOf(tool).map(s => `<li>${esc(s)}</li>`).join('')}</ul>`;
 }
+// 「どんなAIか」の一言（PCの表だけに出す。元の文は data/summaries.json の最初の文）
+function introLine(tool) {
+    const s = isEn() ? tool.introEn : tool.intro;
+    return s ? `<p class="tool-intro">${esc(s)}</p>` : '';
+}
 function openLink(tool, cls = '') {
     return `<a ${cls ? `class="${cls}"` : ''} href="${esc(tool.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(T().openLabel(nameOf(tool)))}">${T().open} <span aria-hidden="true">→</span></a>`;
 }
@@ -1124,7 +1146,7 @@ function createRow(tool) {
         <td class="tool-country">${esc(countryOf(tool))}</td>
         <td class="tool-jp col-jp">${jpBadge(tool)}</td>
         <td class="tool-category col-category"><div class="cat-tags">${tool.category.map(c => `<span class="cat-tag">${esc(catOf(c))}</span>`).join('')}</div></td>
-        <td class="tool-strengths">${strengthList(tool)}</td>
+        <td class="tool-strengths">${introLine(tool)}${strengthList(tool)}</td>
         <td class="tool-free-limit">${pricingBadge(tool)} ${extraBadges(tool)}<br>${esc(limitOf(tool))}</td>
         <td class="tool-link">${openLink(tool)}</td>
     </tr>`;
@@ -1227,9 +1249,8 @@ const GUIDE_EN = {
     '論文・リサーチ分析': { short: 'Specialized AI for finding and analyzing academic papers.', long: 'Focuses more on research evidence than general search AI. For students, researchers and healthcare professionals.' },
     '悩み相談': { short: 'AI that listens or helps you sort out your feelings. Not a substitute for a professional.', long: 'Talk casually or keep a mood diary. If you are struggling, please also reach out to people and support services.' },
     'ノーコードでアプリ作成': { short: 'Build apps and websites just by describing them, with no programming.', long: 'Ask "make an app like this" and the AI builds the screens and behavior. Start here if you are new to app building.' },
-    '開発者向けツール': { short: 'Components and tools for programmers building AI systems.', long: 'Libraries, databases and AI models. Programming knowledge is required.',
+    '開発者向けツール': { short: 'AI for people who write programs: assistants that help you write code, and components and tools for building AI systems.\nTo see only the coding assistants, type "code completion" in the search box.', long: 'Libraries, databases and AI models. Programming knowledge is required.',
         hint: 'New to programming? Try "No-Code App Building".' },
-    'コード補完': { short: 'AI predicts and suggests the next code as you write.', long: 'Like predictive text for programming. It also fixes errors and explains code.' },
     'Android開発': { short: 'AI that helps build Android apps, with support for Android Studio and Kotlin.', long: 'AI built into Android Studio and no-code tools for making phone apps.' },
     'ゲーム開発': { short: 'AI for making characters, 3D assets, or whole games.', long: 'Asset generation, conversations with in-game characters, and tools that build games from chat.' },
     '画像作成': { short: 'AI that creates illustrations or photo-like images from scratch based on text.', long: 'So-called image generation AI. If you use images for work, check whether commercial use is allowed.',
@@ -1239,7 +1260,7 @@ const GUIDE_EN = {
     '3Dモデル生成': { short: 'AI that creates 3D data from text or images.', long: 'Useful for game assets, 3D printing and 3D on the web.' },
     '動画作成': { short: 'AI for generating footage, avatar videos where people speak, and editing your own videos.', long: 'Three types: generate footage from text or images, create talking-avatar videos, and make editing (like captions) easier.' },
     '音楽・音声生成': { short: 'AI that makes sound: songs, background music, reading text aloud and creating voices.', long: 'Some make songs or music, some read text aloud, and some extract vocals from a song.',
-        hint: 'Want to turn speech into text? Try "Speech Recognition".' },
+        hint: 'Want to turn speech into text? Try "Transcription & Speech Recognition".' },
     '音声認識': { short: 'AI that turns speech into text (transcription). Useful for meeting notes and subtitles.', long: 'Create minutes from meeting recordings or add subtitles to videos. The opposite of speech generation.',
         hint: 'Want text read aloud? Try "Music & Voice Generation".' },
     'デザイン・UI/UX': { short: 'AI for logos, slides, flyers, app screens and other visual design.', long: 'UI is the look of screens and buttons; UX is ease of use and experience.' },
@@ -1255,15 +1276,14 @@ const GUIDE_EN = {
 };
 const CONFUSING_PAIRS_EN = [
     ['Image Generation / Image Editing', 'Create from scratch / Edit your own images'],
-    ['Music & Voice Generation / Speech Recognition', 'Make sound from text / Turn speech into text'],
-    ['Personal Assistant / Search & Research', 'Chat about anything / Search the web and answer with sources'],
+    ['Music & Voice Generation / Transcription & Speech Recognition', 'Make sound from text / Turn speech into text'],
+    ['AI Chat & Assistants / Search & Research', 'Chat about anything / Search the web and answer with sources'],
     ['Search & Research / Academic Research', 'Search the whole web / Search academic papers only'],
-    ['No-Code App Building / Developer Tools', 'Build just by describing / Requires programming'],
-    ['Code Completion / Developer Tools', 'Helps you write code / Components for building AI systems'],
+    ['No-Code App Building / Programming & Developer Tools', 'Build just by describing / Requires programming'],
     ['Excel & Office Work / Task Automation (RPA)', 'Makes one task easier / Connects several tasks into automation']
 ];
 function guideItem(i) {
-    if (!isEn()) return i;
+    if (!isEn()) return { ...i, label: catOf(i.cat) };
     const e = GUIDE_EN[i.cat] || {};
     return { ...i, short: e.short || i.short, long: e.long || i.long, hint: e.hint, label: CATEGORY_EN[i.cat] || i.cat,
              hintCatLabel: i.hintCat ? (CATEGORY_EN[i.hintCat] || i.hintCat) : '' };
@@ -1373,7 +1393,7 @@ const EN_TEXT = {
         <ol class="howto-steps">
             <li><h3>Search by keyword</h3><p>Type in the search box at the top and results are filtered instantly. Besides AI names, you can search by country, company or what it does, such as "China", "Google", "subtitles" or "free". When you type, the "Top 10" box checked at the start is cleared automatically so that all AI tools are searched.</p></li>
             <li><h3>Narrow down with filters</h3><p>On phones and tablets, tap "Filter by price, Japanese support and device" to open these filters. <strong>Price</strong> lets you choose completely free tools, tools usable within a free tier (with limits), or tools usable only during a free trial. <strong>Japanese support</strong> lets you choose ◯ (Japanese interface), △ (English interface, but works in Japanese) or × (mainly English). <strong>Devices</strong> lets you choose tools that work on PC or on phones (tools that work on both appear in either); on a phone or tablet, "Works on phones" is selected at the start. <strong>Other</strong> shows tools you can try without signing up, or only your favorites.</p></li>
-            <li><h3>Choose by purpose</h3><p>Purposes are grouped under five headings (in phone view, tap a heading to open it). Check what you want to do, such as "Image Generation", "Video Creation" or "Excel & Office Work". If you check several, only tools that match all of them are shown (for example, "Speech Recognition" + "Japanese-Focused" shows transcription tools that are strong in Japanese). The rankings are the exception: checking both "Top 10" and "#11–30" shows the tools in either ranking. The page opens with "👑 Top 10 Most-Used AI Sites" checked. Change the checkboxes to look for other purposes, or uncheck everything to see all tools. The number next to each item is how many tools match.</p></li>
+            <li><h3>Choose by purpose</h3><p>Purposes are grouped under five headings (in phone view, tap a heading to open it). Check what you want to do, such as "Image Generation", "Video Creation" or "Excel & Office Work". If you check several, only tools that match all of them are shown (for example, "Transcription & Speech Recognition" + "Japanese-Focused" shows transcription tools that are strong in Japanese). The rankings are the exception: checking both "Top 10" and "#11–30" shows the tools in either ranking. The page opens with "👑 Top 10 Most-Used AI Sites" checked. Change the checkboxes to look for other purposes, or uncheck everything to see all tools. The number next to each item is how many tools match.</p></li>
             <li><h3>Sort</h3><p>Click the "AI", "Developer" or "Country" headings in the table to sort. Click again to reverse the order. On phones, use the "Sort" menu above the results. Results appear 50 at a time; press "Show more" for the rest.</p></li>
             <li><h3>See details and try it</h3><p>Click an AI's name to see what it can do and tips for using it. "Open →" opens the official site in a new tab.</p></li>
             <li><h3>Save favorites</h3><p>Click ☆ next to an AI's name to turn it into ★ and save it as a favorite. Favorites are stored in this browser, so they will still be there next time (they are not shared with other browsers or phones).</p></li>
