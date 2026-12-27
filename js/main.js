@@ -66,8 +66,7 @@ const TOOL_NOTES = {
 // 初期化
 // ==========================================
 document.addEventListener('DOMContentLoaded', function () {
-    setupDeviceButtons();
-    detectDevice();
+    setupView();
     showLastUpdated();
     setupFeedbackLink();
     setupEventListeners();
@@ -141,31 +140,28 @@ function detailUrl(name) {
 // ==========================================
 // 表示サイズ
 // ==========================================
-function setupDeviceButtons() {
-    ['mobile', 'tablet', 'pc'].forEach(d => {
-        document.getElementById('btn-' + d).addEventListener('click', () => setView(d));
+// 画面の幅に合わせて、スマホ・タブレット・PC向けの表示を自動で選ぶ
+function detectDevice() {
+    const w = window.innerWidth;
+    if (IS_TABLET) return w <= 600 ? 'mobile' : 'tablet';
+    if (IS_HANDHELD) return w <= 820 ? 'mobile' : 'tablet';   // スマホを横向きにしたときはタブレット向け
+    return w <= 700 ? 'mobile' : w <= 1000 ? 'tablet' : 'pc';
+}
+function setupView() {
+    // 以前の切り替えボタンで保存された設定は、もう使わないので消す
+    try { localStorage.removeItem('preferredView'); } catch (e) {}
+    setView(detectDevice());
+    // 向きや画面の幅が変わったら、合う表示に切り替える
+    window.addEventListener('resize', () => {
+        const d = detectDevice();
+        if (d !== currentView) setView(d);
     });
 }
 
-function detectDevice() {
-    try {
-        const saved = localStorage.getItem('preferredView');
-        if (saved) { setView(saved, false); return; }
-    } catch (e) {}
-    const ua = navigator.userAgent;
-    let device = 'pc';
-    if (/Mobi|Android|iPhone|iPod/i.test(ua) && window.innerWidth <= 820) device = 'mobile';
-    else if (IS_TABLET) device = 'tablet';
-    setView(device, false);
-}
-
-function setView(device, save = true) {
+function setView(device) {
     currentView = device;
     document.body.classList.remove('view-mobile', 'view-tablet', 'view-pc');
     document.body.classList.add('view-' + device);
-    ['mobile', 'tablet', 'pc'].forEach(d =>
-        document.getElementById('btn-' + d).classList.toggle('active', d === device));
-    if (save) { try { localStorage.setItem('preferredView', device); } catch (e) {} }
     // スマホでは「目的で絞り込む」を最初は閉じておく
     const det = document.getElementById('catDetails');
     if (det) det.open = device !== 'mobile' || [...document.querySelectorAll('.category-filter:checked')].length > 0;
@@ -896,22 +892,6 @@ function setupAccessibility() {
     const container = document.querySelector('.container');
     if (container) container.setAttribute('role', 'main');
 
-    // 4. 表示サイズのボタン
-    [['mobile', 'スマホ表示'], ['tablet', 'タブレット表示'], ['pc', 'PC表示']].forEach(([d, label]) => {
-        const b = document.getElementById('btn-' + d);
-        if (!b) return;
-        b.setAttribute('aria-label', label);
-        b.firstChild && b.firstChild.nodeType === 3 && hideLeadingEmoji(b);
-    });
-    const sw = document.querySelector('.device-switcher');
-    if (sw) sw.setAttribute('aria-label', '表示サイズの切り替え');
-    const syncPressed = () => ['mobile', 'tablet', 'pc'].forEach(d => {
-        const b = document.getElementById('btn-' + d);
-        if (b) b.setAttribute('aria-pressed', b.classList.contains('active'));
-    });
-    syncPressed();
-    new MutationObserver(syncPressed).observe(document.body, { attributes: true, attributeFilter: ['class'] });
-
     // 5. 絞り込みのグループに名前を付ける
     document.querySelectorAll('.filter-group').forEach((g, i) => {
         const h = g.querySelector('.filter-title');
@@ -1369,7 +1349,7 @@ function labelOf(sel) { const i = document.querySelector(sel); return i ? i.clos
 
 const EN_TEXT = {
     title: 'AI Site Finder | Compare 1,000 AI tools by purpose',
-    heroTitle: 'AI Site<br class="sp-br"> Finder',
+    heroTitle: 'AI Site Finder',
     heroSub: n => `Just pick your goals and wishes.<br class="sp-br"> Find your AI partner among <strong id="toolTotal">${n}</strong> AI sites!`,
     notices: {
         medical: '🏥 Medical and healthcare AI is for reference only. <strong>It is not a substitute for a doctor\'s diagnosis.</strong> Please see a medical professional if you are concerned about your health.',
@@ -1398,7 +1378,6 @@ const EN_TEXT = {
             <li><h3>See details and try it</h3><p>Click an AI's name to see what it can do and tips for using it. "Open →" opens the official site in a new tab.</p></li>
             <li><h3>Save favorites</h3><p>Click ☆ next to an AI's name to turn it into ★ and save it as a favorite. Favorites are stored in this browser, so they will still be there next time (they are not shared with other browsers or phones).</p></li>
             <li><h3>Save or share your filters</h3><p>"🔗 Copy link to these filters" copies your current filters as a URL. Bookmark it or send it to others. "Reset filters and sorting" returns everything to the start.</p></li>
-            <li><h3>Switch the display size</h3><p>Use 📱 Phone, 📟 Tablet or 🖥️ PC at the top right to choose the easiest view. Your choice is remembered. In phone view, each AI is shown as a card.</p></li>
         </ol>
         <p class="howto-back"><a href="#top">▲ Back to top</a></p>`
 };
@@ -1414,14 +1393,6 @@ function applyStaticText() {
     if (window._lastDate) document.getElementById('lastUpdated').textContent = T().date(window._lastDate);
     swapTextNodes(document.querySelector('.ai-disclaimer'), ['⚠️ This site was created with generative AI and may contain inaccurate information.']);
     swapTextNodes(document.querySelector('.howto-link'), [' How to use this site']);
-    [['mobile', 'Phone'], ['tablet', 'Tablet'], ['pc', 'PC']].forEach(([d, label]) => {
-        const b = document.getElementById('btn-' + d);
-        if (!b) return;
-        const l = b.querySelector('.device-label');
-        swapTextNodes(l, [label]);
-        swapAttr(b, 'aria-label', `${label} view`);
-    });
-    swapAttr(document.querySelector('.device-switcher'), 'aria-label', 'Display size');
 
     // タイトル
     swapHTML(document.querySelector('.hero-title .marker'), EN_TEXT.heroTitle);
