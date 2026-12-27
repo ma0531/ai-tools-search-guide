@@ -46,6 +46,9 @@ HEADERS = {
 # 404・410 は「ページがない」ので、リンク切れの可能性が高い
 BROKEN_STATUS = {404, 410}
 
+# 掲載数はこの件数以上を保つ（下回りそうなときは結果に書いて知らせる）
+MIN_TOOLS = 1000
+
 
 def check(tool):
     url = tool["url"]
@@ -114,6 +117,13 @@ def main():
               f"- 🔵 別のサイトに転送された：**{len(moved)}件**",
               f"- 🟢 正常：{len(ok)}件",
               f"- ⚪ 確認済みのため省略：{len(skipped)}件（link_check_ignore.txt に登録済み）", ""]
+    # リンク切れのAIを外したときに、掲載数が足りなくなるかどうか
+    remaining = len(tools) - len(broken)
+    shortage = remaining < MIN_TOOLS
+    if shortage:
+        report += [f"## 📉 掲載数が{MIN_TOOLS}件を下回りそうです",
+                   f"リンク切れのAIを外すと **{remaining}件** になります。"
+                   f"あと **{MIN_TOOLS - remaining}件以上** のAIを追加してください。", ""]
     if broken:
         report += ["## 🔴 リンク切れの可能性が高い",
                    "ページが見つからない（404など）か、サイトのドメインがなくなっています。URLの修正か、掲載の取りやめを検討してください。", "",
@@ -131,7 +141,7 @@ def main():
         report += ["## ⚠️ 確認済みリストの名前がデータに見つかりません",
                    "AI名を変えたか、削除した可能性があります。link_check_ignore.txt の名前を直してください。", "",
                    *[f"- {n}" for n in unknown], ""]
-    if not (broken or suspicious or moved or unknown):
+    if not (broken or suspicious or moved or unknown or shortage):
         report += ["✅ 新しく確認が必要なリンクはありませんでした。"]
     text = "\n".join(report)
 
@@ -141,7 +151,7 @@ def main():
             f.write("# リンク切れチェック\n\n" + text)
     print(text)
 
-    report_issue(text, needs_attention=bool(broken or suspicious or moved or unknown))
+    report_issue(text, needs_attention=bool(broken or suspicious or moved or unknown or shortage))
 
 
 def report_issue(body, needs_attention):
