@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', function () {
     loadDetailNames();
 });
 
-// 詳しい情報のページ（detail.html）があるAIの名前一覧
+// 詳しい情報のページ（ai/〇〇.html）があるAIの名前一覧
 let detailNames = new Set();
 function loadDetailNames() {
     fetch('data/details.json', { cache: 'no-cache' })
@@ -119,8 +119,12 @@ function showIntro(name) {
         if (box.isConnected) box.innerHTML = introHTML(name);
     });
 }
+// 詳細ページのファイル名（例：「Grok Build（旧Cursor）」→ grok-build）。js/detail.js にも同じものがある
+function pageSlug(name) {
+    return name.replace(/（.*?）/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
 function detailUrl(name) {
-    return `detail.html?ai=${encodeURIComponent(name)}&lang=${LANG}`;
+    return `${isEn() ? 'en/' : ''}ai/${pageSlug(name)}.html`;
 }
 
 // ==========================================
@@ -1373,7 +1377,9 @@ function applyStaticText() {
         swapHTML(fb.querySelector('a'), 'Send a report or request');
     }
     swapHTML(document.getElementById('howto'), EN_TEXT.howto);
-    swapHTML(document.querySelector('footer p'), '© 2026 AI Site Finder');
+    const list = document.getElementById('aiPagesLink');
+    if (list) { swapHTML(list, '📖 Pricing and how-to guides for popular AIs'); list.href = en ? 'en/ai/' : 'ai/'; }
+    swapHTML(document.getElementById('copyright'), '© 2026 AI Site Finder');
     const skip = document.querySelector('.skip-link');
     if (skip) { if (!ORIG.has(skip)) ORIG.set(skip, skip.textContent); skip.textContent = en ? 'Skip to results' : ORIG.get(skip); }
     swapAttr(document.querySelector('.modal-close'), 'aria-label', 'Close');

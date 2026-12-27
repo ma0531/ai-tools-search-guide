@@ -160,3 +160,8 @@
     .detail-table { font-size: 0.85rem; }
     .detail-table tbody th { white-space: normal; }
 }
+
+/* ---------- 他のAIへのリンク ---------- */
+.more-list { display: flex; flex-wrap: wrap; gap: 8px 16px; list-style: none; padding: 0; margin: 0 0 12px; }
+.more-list a { color: #1f6f4a; }
+.detail-card h2 a { color: inherit; }

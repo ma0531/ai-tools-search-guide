@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<!-- このファイルは scripts/build_pages.mjs が自動で作ります。直接編集しないでください -->
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claudeの料金・使い方・特徴｜AIサイト検索ガイド</title>
+    <meta name="description" content="Claudeの料金プラン、モデルの種類、使い方、注意点を分かりやすく解説。Anthropicが開発したAIです。長い資料の読み込み、自然で丁寧な文章、プログラム作成に強く、会話の横に動くアプリや図をその場で作る「アーティファクト」が特徴で…">
+    <link rel="canonical" href="https://ma0531.github.io/ai-tools-search-guide/ai/claude.html">
+    <link rel="alternate" hreflang="ja" href="https://ma0531.github.io/ai-tools-search-guide/ai/claude.html">
+    <link rel="alternate" hreflang="en" href="https://ma0531.github.io/ai-tools-search-guide/en/ai/claude.html">
+    <link rel="alternate" hreflang="x-default" href="https://ma0531.github.io/ai-tools-search-guide/ai/claude.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Claudeの料金・使い方・特徴｜AIサイト検索ガイド">
+    <meta property="og:description" content="Claudeの料金プラン、モデルの種類、使い方、注意点を分かりやすく解説。Anthropicが開発したAIです。長い資料の読み込み、自然で丁寧な文章、プログラム作成に強く、会話の横に動くアプリや図をその場で作る「アーティファクト」が特徴で…">
+    <meta property="og:url" content="https://ma0531.github.io/ai-tools-search-guide/ai/claude.html">
+    <meta property="og:image" content="https://ma0531.github.io/ai-tools-search-guide/images/ogp.png">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔍</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/detail.css">
+    <!-- 自分のアクセスをGA4から除外するスイッチ（index.html と同じしくみ） -->
+    <script>
+      (function () {
+        var KEY = 'ga-optout';
+        var optout = false;
+        try {
+          var v = new URLSearchParams(location.search).get('notrack');
+          if (v === '1') localStorage.setItem(KEY, '1');
+          if (v === '0') localStorage.removeItem(KEY);
+          optout = localStorage.getItem(KEY) === '1';
+        } catch (e) { /* 保存できない環境では何もしない */ }
+        window.gaOptOut = optout;
+        if (optout || location.hostname !== 'ma0531.github.io') {
+          window['ga-disable-G-54THXGKFR8'] = true;
+        }
+      })();
+    </script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-54THXGKFR8"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-54THXGKFR8');
+    </script>
+</head>
+<body id="top">
+    <div class="container detail-container">
+        <div class="top-bar">
+            <div class="top-left">
+                <a class="back-link" id="backLink" href="../index.html?lang=ja">← 検索に戻る</a>
+                <a class="back-link" href="../en/ai/claude.html" lang="en" hreflang="en">🌐 English</a>
+                <p class="ai-disclaimer">⚠️このサイトは生成AIで作成してますので、誤情報が含まれてる可能性があります。⚠️</p>
+            </div>
+        </div>
+
+        <main id="detail" class="detail-main">
+
+        <header class="detail-hero">
+            <span class="rank-badge"><span aria-hidden="true">👑 </span>よく使われる順位 3位</span>
+            <h1>Claude</h1>
+            <p class="detail-company">Anthropic（アメリカ）</p>
+            <p class="detail-summary">Anthropicが開発したAIです。長い資料の読み込み、自然で丁寧な文章、プログラム作成に強く、会話の横に動くアプリや図をその場で作る「アーティファクト」が特徴です。</p>
+            <div class="detail-hero-actions">
+                <a class="open-btn" href="https://claude.ai" target="_blank" rel="noopener noreferrer">公式サイトを開く →<span class="sr-only">（新しいタブ）</span></a>
+                <a class="detail-btn" href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer">公式の料金ページ<span class="sr-only">（新しいタブ）</span></a>
+            </div>
+        </header>
+
+        <nav class="detail-toc" aria-label="このページの目次">
+            <a href="#sec-unique">ここが他にない！</a>
+            <a href="#sec-models">モデルの種類と特徴</a>
+            <a href="#sec-plans">料金プラン</a>
+            <a href="#sec-howto">かんたんな使い方</a>
+        </nav>
+
+        <section class="detail-card" aria-labelledby="sec-for">
+            <h2 id="sec-for"><span aria-hidden="true">👥 </span>個人向け？法人向け？</h2>
+            <p class="for-badges">
+                <span class="for-badge on">✅ 個人向け</span>
+                <span class="for-badge on">✅ 法人向け</span>
+            </p>
+            <p>個人向けの「Free・Pro・Max・Ultra」と、会社向けの「Team・Enterprise」があります。</p>
+        </section>
+
+        <section class="detail-card" aria-labelledby="sec-unique">
+            <h2 id="sec-unique"><span aria-hidden="true">🌟 </span>ここが他にない！</h2>
+            <div class="unique-grid">
+
+                    <div class="unique-item">
+                        <h3><span class="unique-no" aria-hidden="true">1</span>アーティファクト（作ったものがその場で動く）</h3>
+                        <p>「家計簿アプリを作って」「この表をグラフにして」と頼むと、会話の横に、実際に動くアプリや図が表示されます。リンクで人に共有することもできます。</p>
+                    </div>
+                    <div class="unique-item">
+                        <h3><span class="unique-no" aria-hidden="true">2</span>Claude Code（プログラミングをまるごと任せる）</h3>
+                        <p>プログラムの作成・修正からテストまでを任せられるAIエージェントです（Pro以上）。</p>
+                    </div>
+                    <div class="unique-item">
+                        <h3><span class="unique-no" aria-hidden="true">3</span>ChromeやExcel・Wordの中で使える</h3>
+                        <p>Claude in Chromeはブラウザの操作を手伝い、Microsoft 365版はExcel・Word・PowerPointの中で使えます（Pro以上）。</p>
+                    </div>
+                    <div class="unique-item">
+                        <h3><span class="unique-no" aria-hidden="true">4</span>スライド・文書・デザインを作る</h3>
+                        <p>Claude Slides・Docs・Designで、発表スライドや文書、デザインを作れます。無料版でも使えます。</p>
+                    </div>
+                    <div class="unique-item">
+                        <h3><span class="unique-no" aria-hidden="true">5</span>プロジェクトで資料と指示をまとめる</h3>
+                        <p>よく使う資料や「こう答えて」という指示をプロジェクトに入れておくと、毎回説明しなくて済みます。</p>
+                    </div>
+            </div>
+        </section>
+
+        <section class="detail-card" aria-labelledby="sec-models">
+            <h2 id="sec-models"><span aria-hidden="true">🧠 </span>モデルの種類と特徴</h2>
+            <div class="table-scroll">
+                <table class="detail-table">
+                    <thead><tr><th scope="col">モデル</th><th scope="col">使えるプラン</th><th scope="col">特徴</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Haiku</th><td class="nowrap">無料〜</td><td>いちばん速くて軽いモデル。簡単な質問や短い文章に向いています。</td></tr><tr><th scope="row">Sonnet</th><td class="nowrap">無料〜</td><td>性能と速さのバランスが良い、普段使いの中心になるモデルです。2026年12月21日に新しいSonnet 5.6になりました。</td></tr><tr><th scope="row">Opus</th><td class="nowrap">Pro〜</td><td>高性能モデル。難しい分析や長い文章、複雑なプログラムに向いています。2026年12月21日に新しいOpus 5.6になりました。</td></tr><tr><th scope="row">Fable（Mythosシリーズ）</th><td class="nowrap">Pro〜（Proは利用クレジットで）</td><td>最上位モデル。Max以上では週の利用上限の半分まで使えます。</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="detail-note">💡 公式サイトでは、モデルはバージョン番号を付けずに紹介されています。入力欄のモデル名から切り替えます。</p>
+        </section>
+
+        <section class="detail-card" aria-labelledby="sec-plans">
+            <h2 id="sec-plans"><span aria-hidden="true">💴 </span>料金プラン</h2>
+            <div class="table-scroll">
+                <table class="detail-table">
+                    <thead><tr><th scope="col">使えるプラン</th><th scope="col">料金</th><th scope="col">対象</th><th scope="col">特徴</th></tr></thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Free</th>
+                            <td class="price">0ドル</td>
+                            <td><span class="who-badge personal">個人</span></td>
+                            <td>Sonnet・Haikuが使えます。Web検索、ファイル作成、アーティファクト、メモリーなど。5時間ごと・週ごとの上限あり。</td></tr><tr>
+                            <th scope="row">Pro</th>
+                            <td class="price">月20ドル（年払いなら月17ドル）</td>
+                            <td><span class="who-badge personal">個人</span></td>
+                            <td>Opus・Fableも利用可能。Claude Code、Research、プロジェクト、Claude in Chromeなど。</td></tr><tr>
+                            <th scope="row">Max</th>
+                            <td class="price">月100ドル</td>
+                            <td><span class="who-badge personal">個人</span></td>
+                            <td>Proの5倍の利用量。毎月100ドル分のAPIクレジット付き。</td></tr><tr>
+                            <th scope="row">Ultra</th>
+                            <td class="price">月200ドル</td>
+                            <td><span class="who-badge personal">個人</span></td>
+                            <td>Proの10倍の利用量（週あたり）。毎月200ドル分のAPIクレジット付き。本人確認済みなら5時間ごとの上限なし。</td></tr><tr>
+                            <th scope="row">Team</th>
+                            <td class="price">1人 月25ドル（年払い20ドル）、プレミアム席 月125ドル（年払い100ドル）</td>
+                            <td><span class="who-badge biz">法人</span></td>
+                            <td>2〜150人向け。管理機能、シングルサインオン、入力内容を学習に使わない設定が標準。</td></tr><tr>
+                            <th scope="row">Enterprise</th>
+                            <td class="price">1人 月20ドル＋利用量（年払い・20人〜）</td>
+                            <td><span class="who-badge biz">法人</span></td>
+                            <td>大企業向けのセキュリティ・管理機能。</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="detail-note">💡 公式ページはドル表示（税別）です（2026年12月確認）。</p>
+        </section>
+
+        <section class="detail-card" aria-labelledby="sec-howto">
+            <h2 id="sec-howto"><span aria-hidden="true">🛠️ </span>かんたんな使い方</h2>
+            <div class="howto-wrap">
+                <figure class="mock-figure">
+
+        <div class="mock" role="img" aria-label="Claude 画面のつくり（実際の画面を簡単にした図です）">
+            <div class="mock-top">
+                <span class="mock-title">Claude</span>
+
+            </div>
+            <div class="mock-body">
+                <div class="bubble user">このPDFを3行でまとめて</div>
+                <div class="bubble ai">はい、ポイントは次の3つです…</div>
+            </div>
+            <div class="mock-input">
+                <span class="mock-btn"><span class="mark-no pin" aria-hidden="true">1</span>＋</span>
+                <span class="mock-field"><span class="mark-no pin" aria-hidden="true">2</span>メッセージを入力…</span>
+                <span class="mock-chip small"><span class="mark-no pin" aria-hidden="true">3</span>モデル名</span>
+                <span class="mock-btn"><span class="mark-no pin" aria-hidden="true">4</span>🎤</span>
+                <span class="mock-btn send">↑</span>
+            </div>
+        </div>
+                    <figcaption>画面のつくり（実際の画面を簡単にした図です）</figcaption>
+                </figure>
+                <ol class="mock-legend">
+                    <li><span class="mark-no" aria-hidden="true">1</span>＋：ファイルの追加、プロジェクト、外部サービスとの連携</li><li><span class="mark-no" aria-hidden="true">2</span>入力欄：頼みごとを書く</li><li><span class="mark-no" aria-hidden="true">3</span>モデル名：押すとSonnet・Opusなどに切り替え</li><li><span class="mark-no" aria-hidden="true">4</span>マイク：音声モードで会話</li>
+                </ol>
+            </div>
+            <h3 class="steps-title">使う手順</h3>
+            <ol class="detail-steps">
+                <li>claude.ai を開き、メールアドレスかGoogleアカウントで登録します。</li><li>入力欄に頼みごとを書いて送信します（例：「この契約書の注意点を3つ教えて」とPDFを添付）。</li><li>「〇〇のアプリを作って」「グラフにして」と頼むと、右側にアーティファクトが表示されます。</li><li>よく使う資料や指示は「プロジェクト」に入れておきます。</li><li>上限に達したら、表示された時間まで待つか、有料プランを検討します。</li>
+            </ol>
+        </section>
+
+
+        <section class="detail-card caution" aria-labelledby="sec-caution">
+            <h2 id="sec-caution"><span aria-hidden="true">⚠️ </span>使うときの注意</h2>
+            <ul><li>利用にはアカウント登録が必要です。</li><li>無料版は5時間ごと・週ごとに使える量の上限があります。</li><li>長い会話ほど上限に早く達するので、話題が変わったら新しいチャットを始めるのがおすすめです。</li></ul>
+        </section>
+
+        <section class="detail-card sources" aria-labelledby="sec-sources">
+            <h2 id="sec-sources"><span aria-hidden="true">📚 </span>情報の出典</h2>
+            <ul><li><a class="" href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer">Claude 公式料金ページ<span class="sr-only">（新しいタブ）</span></a></li><li><a class="" href="https://claude.com/product/overview" target="_blank" rel="noopener noreferrer">Claude 公式サイト<span class="sr-only">（新しいタブ）</span></a></li></ul>
+            <p class="detail-checked">情報の確認日：2026年12月27日。料金や機能はよく変わるため、契約する前に必ず公式サイトで確認してください。</p>
+        </section>
+        <section class="detail-card" aria-labelledby="sec-more">
+            <h2 id="sec-more">他のAIの料金・使い方</h2>
+            <ul class="more-list">
+                <li><a href="chatgpt.html">ChatGPT</a></li>
+                <li><a href="google-gemini.html">Google Gemini</a></li>
+                <li><a href="deepseek.html">DeepSeek</a></li>
+                <li><a href="grok.html">Grok</a></li>
+                <li><a href="character-ai.html">Character.AI</a></li>
+                <li><a href="microsoft-365-copilot.html">Microsoft 365 Copilot</a></li>
+                <li><a href="perplexity.html">Perplexity</a></li>
+                <li><a href="muse.html">Muse</a></li>
+                <li><a href="meta-ai.html">Meta AI</a></li>
+                <li><a href="microsoft-copilot.html">Microsoft Copilot</a></li>
+                <li><a href="qwen-chat.html">Qwen Chat（通义千问）</a></li>
+                <li><a href="lovable.html">Lovable</a></li>
+                <li><a href="duck-ai.html">Duck.ai</a></li>
+                <li><a href="grok-build.html">Grok Build（旧Cursor）</a></li>
+                <li><a href="base44.html">Base44</a></li>
+                <li><a href="gamma.html">Gamma</a></li>
+                <li><a href="openrouter.html">OpenRouter</a></li>
+                <li><a href="manus.html">Manus</a></li>
+                <li><a href="kimi.html">Kimi</a></li>
+                <li><a href="seaart.html">SeaArt</a></li>
+                <li><a href="genspark.html">Genspark</a></li>
+                <li><a href="replit.html">Replit</a></li>
+                <li><a href="liner.html">Liner</a></li>
+                <li><a href="civitai.html">Civitai</a></li>
+                <li><a href="poe.html">Poe</a></li>
+                <li><a href="mistral-vibe.html">Mistral Vibe（旧Le Chat）</a></li>
+                <li><a href="ai-hay.html">AI Hay</a></li>
+                <li><a href="bolt-new.html">Bolt.new</a></li>
+                <li><a href="chatbot-app.html">Chatbot App</a></li>
+                <li><a href="chatpdf.html">ChatPDF</a></li>
+            </ul>
+            <p><a href="./">📖 一覧を見る</a></p>
+        </section>
+        </main>
+
+        <footer>
+            <p>© 2026 AIサイト検索ガイド</p>
+            <p>AI検索ガイド by まーくん</p>
+        </footer>
+    </div>
+    <script src="../js/back-link.js"></script>
+</body>
+</html>
