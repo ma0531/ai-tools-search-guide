@@ -47,9 +47,9 @@
           "text": "最上位の推論モデル。専門的な調査や難しい問題に向いています。"
         },
         {
-          "name": "GPT-5.6 シリーズ",
-          "plan": "有料プラン",
-          "text": "1つ前の世代のモデル。GPT-5.6 Solは2026年12月23日にChatGPTから外れる予定です。"
+          "name": "GPT-5.6 Luna",
+          "plan": "Work・Codex",
+          "text": "1つ前の世代のモデル。GPT-5.6 SolとTerraは2026年12月23日に終了し、LunaだけがWorkとCodexで使えます。"
         }
       ],
       "modelNote": "モデルは画面上部のモデル名の部分で切り替えます。名前や使えるプランはよく変わります。",
@@ -126,6 +126,10 @@
       ],
       "sources": [
         {
+          "label": "モデルの変更履歴（OpenAI ヘルプ）",
+          "url": "https://help.openai.com/en/articles/9624314-model-release-notes"
+        },
+        {
           "label": "ChatGPT 公式料金ページ",
           "url": "https://chatgpt.com/pricing"
         },
@@ -141,7 +145,8 @@
           "label": "GPT-6.2 Solの提供とGPT-5.6 Solの終了予定（9to5Mac）",
           "url": "https://9to5mac.com/2026/11/23/chatgpt-expands-gpt-6-2-sol-as-openai-sets-retirement-date-for-two-models/"
         }
-      ]
+      ],
+      "checked": "2026-12-27"
     },
     "Google Gemini": {
       "summary": "Googleが開発したAIです。Gmail・Googleドライブ・カレンダー・マップ・YouTubeなどGoogleのサービスとつながるのが最大の特徴で、画像の編集や動画づくりも得意です。",
@@ -174,19 +179,19 @@
       ],
       "models": [
         {
-          "name": "Gemini 4 Hydrogen",
-          "plan": "無料〜",
-          "text": "速くて軽いモデル。普段の会話や調べものに向いています。"
+          "name": "Gemini Helium",
+          "plan": "Google AI Plus〜",
+          "text": "Plusプランで使えるモデル。普段の会話や調べものに向いています。"
         },
         {
-          "name": "Gemini 4 Neon",
-          "plan": "Google AI Plus〜",
+          "name": "Gemini Neon",
+          "plan": "Google AI Pro〜",
           "text": "性能と速さのバランスが良いモデルです。"
         },
         {
-          "name": "Gemini 4 Carbon",
-          "plan": "Google AI Pro〜",
-          "text": "最上位モデル。難しい分析や長い資料の読み込みに向いています。"
+          "name": "Gemini Carbon",
+          "plan": "Google AI Ultra",
+          "text": "最上位モデル。難しい分析や長い資料の読み込みに向いています。Proでは、Google検索のAIモードで使えます。"
         },
         {
           "name": "Nano Banana / Veo",
@@ -194,7 +199,7 @@
           "text": "Nano Bananaは画像の生成・編集、Veoは動画の生成に使われるモデルです。"
         }
       ],
-      "modelNote": "普段は「自動」でモデルが選ばれます。名前や使えるプランはよく変わります。",
+      "modelNote": "無料版では、モデルが自動で選ばれます。名前や使えるプランはよく変わります。",
       "plans": [
         {
           "name": "無料",
@@ -274,7 +279,8 @@
           "label": "Gemini 公式サイト（機能の紹介）",
           "url": "https://gemini.google/overview/"
         }
-      ]
+      ],
+      "checked": "2026-12-27"
     },
     "Claude": {
       "summary": "Anthropicが開発したAIです。長い資料の読み込み、自然で丁寧な文章、プログラム作成に強く、会話の横に動くアプリや図をその場で作る「アーティファクト」が特徴です。",
@@ -314,12 +320,12 @@
         {
           "name": "Sonnet",
           "plan": "無料〜",
-          "text": "性能と速さのバランスが良い、普段使いの中心になるモデルです。"
+          "text": "性能と速さのバランスが良い、普段使いの中心になるモデルです。2026年12月21日に新しいSonnet 5.6になりました。"
         },
         {
           "name": "Opus",
           "plan": "Pro〜",
-          "text": "高性能モデル。難しい分析や長い文章、複雑なプログラムに向いています。"
+          "text": "高性能モデル。難しい分析や長い文章、複雑なプログラムに向いています。2026年12月21日に新しいOpus 5.6になりました。"
         },
         {
           "name": "Fable（Mythosシリーズ）",
@@ -351,7 +357,7 @@
           "name": "Ultra",
           "price": "月200ドル",
           "who": "個人",
-          "text": "Proの10倍の利用量（週あたり）。5時間ごとの上限なし（本人確認済みの場合）。"
+          "text": "Proの10倍の利用量（週あたり）。毎月200ドル分のAPIクレジット付き。本人確認済みなら5時間ごとの上限なし。"
         },
         {
           "name": "Team",
@@ -407,7 +413,8 @@
           "label": "Claude 公式サイト",
           "url": "https://claude.com/product/overview"
         }
-      ]
+      ],
+      "checked": "2026-12-27"
     },
     "DeepSeek": {
       "summary": "中国のDeepSeek社が開発したAIです。高い推論力を持ちながら、Web版もアプリも無料で使えるのが最大の特徴です。モデルも公開されていて、誰でもダウンロードできます。",
@@ -529,8 +536,8 @@
           "text": "上位プランでは、複数のAIが協力して難しい問題に取り組むモードを使えます。"
         },
         {
-          "title": "プログラミングAIのCursorもセット",
-          "text": "Grokを運営するSpaceXが2026年8月にCursorを買収し、有料プランでCursorも使えるようになりました。"
+          "title": "プログラミングAI「Grok Build」もセット",
+          "text": "2026年8月に買収したCursorが「Grok Build」に名前を変え、Grokの契約1つで会話もプログラミングも使えるようになりました。"
         }
       ],
       "models": [
@@ -557,19 +564,19 @@
           "name": "Plus",
           "price": "月8ドル",
           "who": "個人",
-          "text": "Grok・X Premium・Cursorをまとめた「The X Subscription」の入門プラン。"
+          "text": "Grok Chat・Grok Build・Xの特典をまとめた入門プラン。"
         },
         {
           "name": "Premium",
           "price": "月30ドル",
           "who": "個人",
-          "text": "利用量の拡大。"
+          "text": "Plusの4倍の利用量。最新モデル、画像・動画の生成、Grok Botなど。"
         },
         {
           "name": "Super",
           "price": "月100ドル",
           "who": "個人",
-          "text": "さらに多い利用量。"
+          "text": "Plusの15倍の利用量。混雑時の速い応答、新機能の早期利用。"
         },
         {
           "name": "Ultra",
@@ -584,8 +591,8 @@
           "text": "自分のサービスにGrokを組み込むための料金です。"
         }
       ],
-      "priceNote": "2026年10月12日から、Grok・X Premium・Cursor（プログラミング用AI）をまとめた「The X Subscription」の料金になりました。以前からのSuperGrok契約者は、今の料金のまま続けられます。",
-      "pricingUrl": "https://grok.com/plans",
+      "priceNote": "1つの契約で、Grok Chat・Grok Build・Grok Bot・Xの特典が使えます。Grok Buildで他社のモデルを使う分は別料金です（2026年12月確認）。",
+      "pricingUrl": "https://grok.com/pricing",
       "marks": [
         {
           "at": "top",
@@ -616,14 +623,15 @@
       ],
       "sources": [
         {
-          "label": "Grok 公式プランページ",
-          "url": "https://grok.com/plans"
+          "label": "Grok 公式料金ページ",
+          "url": "https://grok.com/pricing"
         },
         {
           "label": "SpaceXがGrok・Cursor・Xを1つのサブスクにまとめた（Yahoo Finance）",
           "url": "https://finance.yahoo.com/markets/stocks/articles/spacex-just-rolled-grok-cursor-111541462.html"
         }
-      ]
+      ],
+      "checked": "2026-12-27"
     },
     "Character.AI": {
       "summary": "アニメや映画の登場人物、歴史上の人物、他のユーザーが作ったオリジナルキャラクターなどと会話を楽しめるAIです。自分でキャラクターを作ることもできます。",
@@ -695,11 +703,16 @@
         "「作成」から、自分だけのキャラクターも作れます。"
       ],
       "cautions": [
+        "運営会社は2026年10月に、米国で破産法（会社の立て直しの手続き）を申請しました。サービスは続いていますが、今後変わる可能性があります。大事な会話は控えを残し、有料プランの契約は慎重に考えましょう。",
         "2025年11月から、18歳未満は自由な会話ができなくなりました（Storiesなど一部の機能は利用可能）。年齢確認が求められることがあります。",
         "キャラクターの発言は作り話です。本物の人物の意見ではありません。",
         "長時間使いすぎないよう、時間を決めて楽しみましょう。"
       ],
       "sources": [
+        {
+          "label": "破産法の申請についての報道（CBS News）",
+          "url": "https://www.cbsnews.com/news/character-ai-files-bankruptcy-disney-license/"
+        },
         {
           "label": "Character.AI 公式サイト",
           "url": "https://character.ai"
@@ -708,7 +721,8 @@
           "label": "18歳未満の利用制限の解説（Dawiso）",
           "url": "https://www.dawiso.com/glossary/character-ai-safety-guide"
         }
-      ]
+      ],
+      "checked": "2026-12-27"
     },
     "Perplexity": {
       "summary": "答えに必ず出典のリンクを付ける「AI検索エンジン」です。たくさんのWebサイトをまとめて調べ、根拠つきで分かりやすく要約してくれます。",
@@ -1373,8 +1387,8 @@
         }
       ]
     },
-    "Cursor": {
-      "summary": "AIが中心のプログラム編集ソフト（コードエディタ）です。プロジェクト全体を理解したAIが、複数のファイルをまとめて書き換えたり、任された作業を自分で進めたりします。",
+    "Grok Build（旧Cursor）": {
+      "summary": "AIが中心のプログラム開発ツールです。2026年11月に「Cursor」から「Grok Build」へ名前が変わりました。プロジェクト全体を理解したAIが、複数のファイルをまとめて書き換えたり、任された作業を自分で進めたりします。",
       "for": {
         "personal": true,
         "business": true,
@@ -1400,29 +1414,29 @@
       ],
       "models": [
         {
-          "name": "Cursor独自のモデル・Grokなど",
+          "name": "Grok",
           "plan": "無料〜",
-          "text": "プランに含まれるモデルです。"
+          "text": "プランに含まれるモデルです。「Auto」にすると、作業に合うモデルが自動で選ばれます。"
         },
         {
           "name": "他社のモデル（GPT・Claudeなど）",
           "plan": "有料プラン",
-          "text": "新しいプランでは、使った分だけ払うAPI料金での利用になります。"
+          "text": "Claude・GPTや公開モデルも選べます。プランの利用量とは別に料金がかかります。"
         }
       ],
-      "modelNote": "2026年8月にSpaceX（Grokを運営）がCursorを買収しました。「Grok Build」に名前が変わったという報道もあります。",
+      "modelNote": "2026年8月に、Grokを運営するSpaceXがCursorを買収しました。",
       "plans": [
         {
           "name": "Free",
           "price": "0ドル",
           "who": "個人",
-          "text": "回数制限つきで試せます。"
+          "text": "回数制限つきで、エージェントへの依頼を試せます。"
         },
         {
           "name": "Plus / Premium / Super / Ultra",
           "price": "月8ドル／30ドル／100ドル／200ドル",
           "who": "個人",
-          "text": "2026年10月から、Grok・X Premiumとまとめた「The X Subscription」の料金になりました。"
+          "text": "Grok Chat・Grok Bot・Xの特典とまとめた料金です。上のプランほど利用量が増えます。"
         },
         {
           "name": "法人向け",
@@ -1431,8 +1445,8 @@
           "text": "チームでの管理機能など。"
         }
       ],
-      "priceNote": "cursor.com の料金ページは、Grokの料金ページに転送されるようになっています（2026年12月確認）。以前からの契約者の扱いは公式で確認してください。",
-      "pricingUrl": "https://grok.com/plans",
+      "priceNote": "Cursorの料金ページは、Grokの料金ページに転送されます。以前からの契約者の扱いは公式で確認してください（2026年12月確認）。",
+      "pricingUrl": "https://grok.com/pricing",
       "marks": [
         {
           "at": "top",
@@ -1452,16 +1466,24 @@
         }
       ],
       "steps": [
-        "cursor.com からソフトをダウンロードして、パソコンにインストールします。",
+        "grok.com/product/build からソフトをダウンロードして、パソコンにインストールします。",
         "作業したいフォルダを開きます。",
         "右側のAIのパネルに、やりたいことを書きます（例：「このページにお問い合わせフォームを追加して」）。",
         "AIが変更した内容を確認して、問題なければ受け入れます。"
       ],
       "cautions": [
         "AIが書いたプログラムは、必ず動作を確かめてから使いましょう。",
-        "買収にともなって、名前・料金・使えるモデルが変わっている途中です。最新情報は公式で確認してください。"
+        "名前が変わったばかりのため、解説記事などでは「Cursor」と書かれていることがあります。"
       ],
       "sources": [
+        {
+          "label": "Grok Build 公式ページ",
+          "url": "https://grok.com/product/build"
+        },
+        {
+          "label": "CursorからGrok Buildへの名前の変更（公式フォーラム）",
+          "url": "https://forum.cursor.com/t/cursor-is-now-grok-build/179623"
+        },
         {
           "label": "SpaceXがGrok・Cursor・Xを1つのサブスクにまとめた（Yahoo Finance）",
           "url": "https://finance.yahoo.com/markets/stocks/articles/spacex-just-rolled-grok-cursor-111541462.html"
@@ -1470,7 +1492,8 @@
           "label": "Cursor（Wikipedia）",
           "url": "https://en.wikipedia.org/wiki/Cursor_(code_editor)"
         }
-      ]
+      ],
+      "checked": "2026-12-27"
     },
     "Gamma": {
       "summary": "テーマを伝えるだけで、デザインの整ったスライド・資料・Webページを作ってくれるAIです。",
@@ -1759,7 +1782,8 @@
       ],
       "cautions": [
         "画面は英語のみです。",
-        "モデルごとに料金が大きく違うので、使う前に確認しましょう。"
+        "モデルごとに料金が大きく違うので、使う前に確認しましょう。",
+        "2026年8月に、決済サービスのStripeに加わることが発表されました。名前とサービスは続いています。"
       ],
       "sources": [
         {
@@ -1770,7 +1794,8 @@
           "label": "OpenRouter よくある質問",
           "url": "https://openrouter.ai/docs/faq"
         }
-      ]
+      ],
+      "checked": "2026-12-27"
     },
     "Kimi": {
       "summary": "中国のMoonshot AIが開発したAIです。とても長い文書を一度に読める力と、調査・資料作り・プログラミングを任せられるエージェント機能が特徴です。",
@@ -1795,9 +1820,14 @@
       ],
       "models": [
         {
+          "name": "Kimi K3.2 Flash",
+          "plan": "公式で確認",
+          "text": "2026年12月22日に公開された新しいモデルです。使えるプランは公式サイトで確認してください。"
+        },
+        {
           "name": "Kimi K3.1 Pro",
           "plan": "無料〜",
-          "text": "2026年10月に公開された最新モデル。推論・プログラミング・エージェント作業が得意で、画像や動画も読み取れます。"
+          "text": "2026年10月に公開されたモデル。推論・プログラミング・エージェント作業が得意で、画像や動画も読み取れます。"
         },
         {
           "name": "Kimi K3.1 Pro Highspeed",
@@ -1862,6 +1892,10 @@
       ],
       "sources": [
         {
+          "label": "Kimi 公式ブログ",
+          "url": "https://www.kimi.com/blog"
+        },
+        {
           "label": "Kimi K3.1 Proの発表（Unite.AI）",
           "url": "https://unite.ai/moonshot-ai-releases-kimi-k3-1-pro-first-model-in-new-k3-1-series"
         },
@@ -1869,7 +1903,8 @@
           "label": "Kimi 公式サイト",
           "url": "https://www.kimi.com"
         }
-      ]
+      ],
+      "checked": "2026-12-27"
     },
     "Manus": {
       "summary": "指示を出すと、AIが自分で調べ、資料やWebサイトを作るところまで作業を進めてくれる「AIエージェント」です。",
@@ -2502,8 +2537,8 @@
         }
       ]
     },
-    "Le Chat": {
-      "summary": "フランスのMistral AIのAIチャットです。とても速い応答と、ヨーロッパのプライバシー基準を重視した設計が特徴です。",
+    "Mistral Vibe（旧Le Chat）": {
+      "summary": "フランスのMistral AIのAIチャットです。「Le Chat」から「Mistral Vibe」に名前が変わりました。とても速い応答と、ヨーロッパのプライバシー基準を重視した設計が特徴です。",
       "for": {
         "personal": true,
         "business": true,
@@ -2601,10 +2636,15 @@
       ],
       "sources": [
         {
+          "label": "Mistral Vibe 公式ページ",
+          "url": "https://mistral.ai/products/vibe"
+        },
+        {
           "label": "Mistral AI 公式料金ページ",
           "url": "https://mistral.ai/pricing"
         }
-      ]
+      ],
+      "checked": "2026-12-27"
     },
     "AI Hay": {
       "summary": "ベトナムで人気の質問回答AIアプリです。宿題の解き方を手順つきで説明したり、出典をもとに答えたりします。画面はベトナム語と英語です。",

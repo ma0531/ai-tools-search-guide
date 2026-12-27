@@ -1,6 +1,6 @@
 # 🔍 AIサイト検索ガイド / AI Site Finder
 
-**目的や希望を選ぶだけ。1000のAIサイトからあなたの相棒が見つかる！！**
+**目的や希望を選ぶだけ。約1000のAIサイトからあなたの相棒が見つかる！！**
 *Just pick what you want to do. Find your AI partner among 1,000 free AI tools.*
 
 ### 👉 [サイトを開く / Open the site](https://ma0531.github.io/ai-tools-search-guide/)
@@ -19,7 +19,7 @@
 
 ### どんなサイト？
 
-「画像を作りたい」「会議の文字起こしをしたい」「Excel作業を楽にしたい」など、**やりたいことから、無料で使えるAIツールを探せる**検索サイトです。世界中の1000のAIについて、強み・無料で使える範囲・開発企業の国・日本語対応などを一覧で比べられます。
+「画像を作りたい」「会議の文字起こしをしたい」「Excel作業を楽にしたい」など、**やりたいことから、無料で使えるAIツールを探せる**検索サイトです。世界中の約1000のAIについて、強み・無料で使える範囲・開発企業の国・日本語対応などを一覧で比べられます。
 
 ### できること
 
@@ -35,7 +35,8 @@
 | ⭐ お気に入り | 気になるAIを保存（登録不要） |
 | 🔗 条件の共有 | 絞り込んだ状態をURLで共有 |
 | 📘 目的の説明 | 各目的の意味や、迷いやすい組み合わせの違いを解説 |
-| 📖 AIの詳しい情報 | よく使われるAIのTOP30について、モデルの種類・料金プラン・他にない機能・使い方（図つき）を専用ページで紹介 |
+| 💡 AIの説明 | AI名を押すと、すべてのAIについて「どんなAIか・向いている人・使い方の例」などを表示 |
+| 📖 AIの詳しい情報 | よく使われるAIのTOP30については、さらにモデルの種類・料金プラン・他にない機能・使い方（図つき）を専用ページで紹介 |
 | 🌐 日本語 / English | ボタン1つで英語表示に切り替え |
 | 📱 スマホ対応 | スマホではカード形式で見やすく表示 |
 | ♿ アクセシビリティ | 読み上げソフト・キーボード操作・音声操作に対応 |
@@ -63,6 +64,7 @@
 
 - **サイト**：HTML / CSS / JavaScript のみ（フレームワークなし）、GitHub Pagesで公開
 - **データ管理**：`data/ai-tools.xlsx` を更新すると、GitHub Actionsが自動で `data/ai-tools.json` に変換（入力ミスがあれば変換を止めて場所を表示）
+- **AIの説明文**：`data/summaries.json`・`data/summaries-en.json`（ポップアップの説明、日本語と英語）と `data/details.json`（TOP30の専用ページ）を直接編集します。Excelからは作られません。**AI名を変えたときは、これらのファイルの名前も同じように変えてください**
 - **リンク切れチェック**：GitHub Actionsが毎週すべてのURLを確認し、結果をIssuesに報告
 - **ランキング更新チェック**：GitHub Actionsが毎日Similarwebのランキングを確認し、新しい月に更新されたらIssuesでお知らせ（反映済みの月は `scripts/ranking_month.txt`）
 
@@ -77,7 +79,7 @@ AIが作成した説明文には、誤りが含まれる可能性があります
 
 ### What is this?
 
-A search site for finding **free AI tools by what you want to do** — create images, transcribe meetings, automate office work, and more. Compare 1,000 AI tools from around the world by strengths, free usage, developer country, Japanese support and supported devices.
+A search site for finding **free AI tools by what you want to do** — create images, transcribe meetings, automate office work, and more. Compare about 1,000 AI tools from around the world by strengths, free usage, developer country, Japanese support and supported devices.
 
 ### Features
 
@@ -93,6 +95,7 @@ A search site for finding **free AI tools by what you want to do** — create im
 | ⭐ Favorites | Save tools you like (no account needed) |
 | 🔗 Share filters | Share your current filters as a URL |
 | 📘 Categories explained | Explanations of each category and commonly confused pairs |
+| 💡 AI summaries | Click any AI's name to see what it is, who it is good for and an example of how to use it |
 | 📖 AI details | For the Top 30 most-used AI tools, a dedicated page with models, pricing, unique features and how to use them (Japanese only) |
 | 🌐 日本語 / English | Switch languages with one click |
 | 📱 Mobile-friendly | Card layout on phones |

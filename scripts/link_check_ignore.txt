@@ -31,7 +31,9 @@ Gauth
 Brainly
 OpenEvidence
 Perplexity
-Le Chat
+Mistral Vibe（旧Le Chat）
+PixAI
+ユーザーローカルAIテキストマイニング
 Poe
 Ideogram
 Civitai
@@ -70,7 +72,6 @@ DataLab
 Todoist
 Padlet
 DeepLearning.AI
-MagicSlides
 
 # （2026年12月7日に確認：ai-tool.userlocal.jp は GitHub のサーバーからだと 403）
 ユーザーローカルAIライター

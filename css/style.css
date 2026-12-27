@@ -198,7 +198,9 @@ body.view-mobile .ai-disclaimer { font-size: 0.8rem; padding: 5px 9px; }
     box-shadow: 0 8px 16px rgba(0,0,0,0.1);
     overflow-x: auto;
 }
-.results-info { margin-bottom: 16px; color: #38b27a; font-weight: 600; font-size: 1.05rem; }
+.results-info { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-bottom: 16px; color: #38b27a; font-weight: 600; font-size: 1.05rem; }
+/* 件数の右に出す案内（狭い画面では下の行に回る） */
+.name-hint { padding: 3px 12px; border-radius: 999px; background: #eaf7f0; color: #1f6f4a; font-size: 0.9rem; }
 
 table { width: 100%; border-collapse: collapse; }
 thead { background: linear-gradient(135deg, #56c596 0%, #38b27a 100%); color: white; }
@@ -411,6 +413,13 @@ body.view-mobile .action-buttons button { width: 100%; }
 .detail-list { display: grid; grid-template-columns: 7em 1fr; gap: 6px 10px; margin-top: 12px; font-size: 0.93rem; }
 .detail-list dt { color: #2e8b62; font-weight: 700; }
 .detail-list dd { color: #333; }
+/* ポップアップの説明文 */
+.modal-intro:empty { display: none; }
+.modal-intro { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: #f3faf6; font-size: 0.95rem; line-height: 1.75; color: #333; }
+.intro-list { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin-top: 8px; font-size: 0.9rem; }
+.intro-list dt { color: #1f6f4a; font-weight: 700; }
+.intro-list dd { margin: 0; }
+.intro-loading { color: #595959; }
 .tips { padding-left: 1.2em; font-size: 0.9rem; line-height: 1.7; color: #444; }
 .modal-actions { display: flex; align-items: center; gap: 10px; margin-top: 18px; }
 /* 詳しい情報のページへのボタン（詳細ページがあるAIだけ表示） */

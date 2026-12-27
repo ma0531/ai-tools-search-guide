@@ -19,6 +19,11 @@ let META = { total: 0, counts: {} };   // 全体の件数と、目的ごとの�
 let fullLoaded = false;                // 全件のデータを読み込み済みか
 let fullLoading = null;                // 全件のデータを読み込んでいる途中のPromise
 let currentSort = { key: null, direction: 'asc' };
+// 名前が変わったAI（以前の名前で保存されたお気に入りを引き継ぐ）
+const RENAMED = {
+    'Cursor': 'Grok Build（旧Cursor）', 'Le Chat': 'Mistral Vibe（旧Le Chat）',
+    'スマート書記': 'Otolio（旧スマート書記）', 'Open Interpreter': 'Interpreter（旧Open Interpreter）'
+};
 let favorites = loadFavorites();
 let currentView = 'pc';
 
@@ -42,7 +47,8 @@ const CATEGORY_TIPS = {
 const TOOL_NOTES = {
     'Character.AI': '未成年の利用には制限があります。詳しくは公式サイトで確認してください。',
     'Midjourney': '現在は有料プランが基本です。無料で試したい場合は他の画像生成AIもおすすめです。',
-    'Digen AI': '開発企業の国は確認中です。'
+    'Digen AI': '開発企業の国は確認中です。',
+    'NeuLume OCR': '開発企業の国は公式サイトで確認できませんでした。有料プランは、まだ購入できない可能性があります（2026年12月時点）。'
 };
 
 // ==========================================
@@ -63,8 +69,55 @@ let detailNames = new Set();
 function loadDetailNames() {
     fetch('data/details.json', { cache: 'no-cache' })
         .then(r => r.ok ? r.json() : Promise.reject())
-        .then(data => { detailNames = new Set(Object.keys(data.tools || {})); })
+        .then(data => {
+            const tools = data.tools || {};
+            detailNames = new Set(Object.keys(tools));
+            // 専用ページがあるAIは、その紹介文をポップアップにも出す
+            for (const name of detailNames) detailIntros[name] = { summary: tools[name].summary, who: tools[name].for && tools[name].for.text };
+        })
         .catch(() => { /* 読めなくても検索はそのまま使える */ });
+}
+
+// ポップアップに出す説明文（どんなAIか・向いている人・使い方の例）
+//  件数が多いので、初めてポップアップを開いたときに、表示中の言語の分だけ読み込む
+//  （英語のファイルには、専用ページがあるAIの紹介文も入っている）
+const detailIntros = {};
+const summaries = { ja: null, en: null };
+const summariesLoading = { ja: null, en: null };
+const SUMMARY_FILES = { ja: 'data/summaries.json', en: 'data/summaries-en.json' };
+function loadSummaries(lang) {
+    if (!summariesLoading[lang]) {
+        summariesLoading[lang] = fetch(SUMMARY_FILES[lang], { cache: 'no-cache' })
+            .then(r => r.ok ? r.json() : Promise.reject())
+            .then(data => { summaries[lang] = data.tools || {}; })
+            .catch(() => { summariesLoading[lang] = null; /* 次に開いたときにもう一度試す */ });
+    }
+    return summariesLoading[lang];
+}
+function introHTML(name) {
+    const s = (!isEn() && detailIntros[name]) || (summaries[LANG] && summaries[LANG][name]);
+    if (!s) return '';
+    const label = isEn()
+        ? { who: detailNames.has(name) ? 'Plans / users' : 'Good for', example: 'Example' }
+        : { who: detailNames.has(name) ? '個人・法人' : 'こんな人に', example: '使い方の例' };
+    return `
+        <p class="intro-summary">${esc(s.summary)}</p>
+        <dl class="intro-list">
+            ${s.who ? `<dt><span aria-hidden="true">👤 </span>${label.who}</dt><dd>${esc(s.who)}</dd>` : ''}
+            ${s.example ? `<dt><span aria-hidden="true">💡 </span>${label.example}</dt><dd>${esc(s.example)}</dd>` : ''}
+        </dl>`;
+}
+// ポップアップの説明文を表示する（読み込みが必要なら、終わってから入れる）
+function showIntro(name) {
+    const box = document.getElementById('modalIntro');
+    if (!box) return;
+    box.innerHTML = introHTML(name);
+    if (box.innerHTML || summaries[LANG]) return;
+    box.innerHTML = `<p class="intro-loading">${isEn() ? 'Loading description…' : '説明を読み込み中…'}</p>`;
+    loadSummaries(LANG).then(() => {
+        // 読み込んでいる間に別のAIを開いた場合は、box が画面から外れているので何も起きない
+        if (box.isConnected) box.innerHTML = introHTML(name);
+    });
 }
 function detailUrl(name) {
     return `detail.html?ai=${encodeURIComponent(name)}`;
@@ -146,7 +199,7 @@ function setupFeedbackLink() {
 // お気に入り（このブラウザに保存）
 // ==========================================
 function loadFavorites() {
-    try { return new Set(JSON.parse(localStorage.getItem('favorites') || '[]')); }
+    try { return new Set(JSON.parse(localStorage.getItem('favorites') || '[]').map(n => RENAMED[n] || n)); }
     catch (e) { return new Set(); }
 }
 function saveFavorites() {
@@ -488,7 +541,7 @@ const CATEGORY_GUIDE = [
         { cat: 'よく使われるAIのTOP11〜30', label: 'よく使われるAIサイトTOP11〜30', icon: '🥈',
           short: 'TOP10に続いて、世界でよく使われているAIです。アプリ作り・資料作成・画像生成など、用途がはっきりしたAIが多く入っています。',
           long: 'TOP10と同じく、Similarwebの世界ランキングをもとに順位を付けています。',
-          ex: 'Lovable、Cursor、Gamma、Manus、Genspark' },        { cat: '日本語特化', icon: '🇯🇵',
+          ex: 'Lovable、Grok Build、Gamma、Manus、Genspark' },        { cat: '日本語特化', icon: '🇯🇵',
           short: '日本の会社が作ったAIや、日本語に特に強いAIです。',
           long: '日本語の文章や音声の自然さを重視したい方向けです。日本語の読み上げ、文字起こし、校正などがそろっています。',
           ex: 'VOICEVOX、Notta、Felo、Shodo' }
@@ -528,7 +581,7 @@ const CATEGORY_GUIDE = [
         { cat: 'コード補完', icon: '⌨️',
           short: 'プログラムを書いている途中で、AIが続きを予測して提案してくれます。',
           long: 'スマホの予測変換のプログラム版です。エラーの修正やコードの説明もしてくれます。',
-          ex: 'GitHub Copilot、Cursor、Google Antigravity' },
+          ex: 'GitHub Copilot、Grok Build、Google Antigravity' },
         { cat: 'Android開発', icon: '📱',
           short: 'Androidアプリ作りに役立つAIです。Android StudioやKotlinに対応しています。',
           long: 'Android Studioに組み込まれたAIや、ノーコードでスマホアプリを作れるツールを集めています。',
@@ -826,7 +879,7 @@ const COUNTRY_EN = {
     'スウェーデン': 'Sweden', 'スペイン': 'Spain', 'スロベニア': 'Slovenia', 'チェコ': 'Czechia', 'デンマーク': 'Denmark',
     'ドイツ': 'Germany', 'ニュージーランド': 'New Zealand', 'ノルウェー': 'Norway', 'フランス': 'France',
     'ブラジル': 'Brazil', 'ポーランド': 'Poland', 'ルクセンブルク': 'Luxembourg', 'ロシア': 'Russia', '中国': 'China',
-    '中国（香港）': 'China (Hong Kong)', '台湾': 'Taiwan', 'アルメニア': 'Armenia', 'イタリア': 'Italy', 'インドネシア': 'Indonesia', 'キプロス': 'Cyprus', 'ジョージア': 'Georgia', 'スロバキア': 'Slovakia', 'ハンガリー': 'Hungary', 'フィリピン': 'Philippines', 'フィンランド': 'Finland', 'ブルガリア': 'Bulgaria', 'ベトナム': 'Vietnam', 'ベルギー': 'Belgium', 'マレーシア': 'Malaysia', 'ラトビア': 'Latvia', 'リトアニア': 'Lithuania', 'ルーマニア': 'Romania', '日本': 'Japan', '要確認': 'Unconfirmed', '韓国': 'South Korea'
+    '中国（香港）': 'China (Hong Kong)', '台湾': 'Taiwan', 'アルメニア': 'Armenia', 'イタリア': 'Italy', 'インドネシア': 'Indonesia', 'キプロス': 'Cyprus', 'ジョージア': 'Georgia', 'スロバキア': 'Slovakia', 'ハンガリー': 'Hungary', 'フィリピン': 'Philippines', 'フィンランド': 'Finland', 'ブルガリア': 'Bulgaria', 'ベトナム': 'Vietnam', 'ベルギー': 'Belgium', 'マレーシア': 'Malaysia', 'ラトビア': 'Latvia', 'リトアニア': 'Lithuania', 'ルーマニア': 'Romania', '日本': 'Japan', '要確認': 'Unconfirmed', '不明': 'Unknown', '韓国': 'South Korea'
 };
 const COMPANY_EN = {
     '秘塔科技': 'Metaso Technology', '東京科学大学': 'Institute of Science Tokyo', '国立情報学研究所': 'National Institute of Informatics',
@@ -999,7 +1052,8 @@ const CATEGORY_TIPS_EN = {
 const TOOL_NOTES_EN = {
     'Character.AI': 'Use by minors is restricted. See the official site for details.',
     'Midjourney': 'Paid plans are now the norm. Other image generators are recommended if you want to try for free.',
-    'Digen AI': 'The developer\'s country is not yet confirmed.'
+    'Digen AI': 'The developer\'s country is not yet confirmed.',
+    'NeuLume OCR': 'The developer\'s country could not be confirmed on the official site. Paid plans may not be available for purchase yet (as of December 2026).'
 };
 
 function openModal(name) {
@@ -1017,6 +1071,7 @@ function openModal(name) {
         ${tool.rank ? `<span class="rank-badge"><span aria-hidden="true">👑 </span>${T().rankModal(tool.rank)}</span>` : ''}
         <h2 id="modalTitle">${esc(nameOf(tool))}</h2>
         <div class="card-badges">${pricingBadge(tool)} ${extraBadges(tool)}</div>
+        <div id="modalIntro" class="modal-intro"></div>
         <dl class="detail-list">
             <dt>${d.company}</dt><dd>${esc(companyOf(tool))} (${esc(countryOf(tool))})</dd>
             <dt>${d.jp}</dt><dd>${jpBadge(tool)} ${T().jp[tool.japanese] || ''}</dd>
@@ -1034,6 +1089,7 @@ function openModal(name) {
             ${favButton(tool)}
             <a class="open-btn" href="${esc(tool.url)}" target="_blank" rel="noopener noreferrer">${T().officialSite} <span aria-hidden="true">→</span><span class="sr-only">${T().newTab}</span></a>
         </div>`;
+    showIntro(tool.name);
     document.getElementById('modal').hidden = false;
     document.body.classList.add('modal-open');
     document.querySelector('.modal-close').focus();
@@ -1274,6 +1330,7 @@ function applyStaticText() {
     swapHTML(document.getElementById('notice-consult'), EN_TEXT.notices.consult +
         (document.querySelector('#notice-consult a') ? '' : ''));
     swapHTML(document.querySelector('.results-info p'), `Results: <span id="resultCount">0</span>`);
+    swapHTML(document.getElementById('nameHint'), '<span aria-hidden="true">💡 </span>Click an AI\'s name to see more details');
     swapAttr(document.querySelector('.results-area'), 'aria-label', 'Search results');
     const heads = { name: 'AI', company: 'Developer', country: 'Country' };
     document.querySelectorAll('.sortable').forEach(th => {
