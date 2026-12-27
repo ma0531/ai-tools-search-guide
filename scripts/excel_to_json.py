@@ -36,6 +36,8 @@ RANK_BUCKETS = [(1, 10, TOP10), (11, 30, "よく使われるAIのTOP11〜30")]
 RANK_CATS = {c for _, _, c in RANK_BUCKETS}
 RANK_HEADER = "よく使われる順位"
 OLD_RANK_HEADER = "TOP10順位"  # 以前の見出し名（古いExcelでも動くように）
+# 掲載数はこの件数以上を保つ（下回ったら注意を表示する。変換は止めない）
+MIN_TOOLS = 1000
 PRICING = {"完全無料", "無料枠あり", "トライアルのみ"}
 DEFAULT_LIMIT = {
     "完全無料": "無料で利用可能",
@@ -192,6 +194,9 @@ def main():
     dup = {x for x in ranks if ranks.count(x) > 1}
     if dup:
         errors.append(f"よく使われる順位が重複しています：{sorted(dup)}")
+
+    if len(tools) < MIN_TOOLS:
+        warnings.append(f"掲載数が{len(tools)}件です（{MIN_TOOLS}件以上を保つため、あと{MIN_TOOLS - len(tools)}件追加してください）")
 
     for w in warnings:
         print(f"⚠️ {w}")

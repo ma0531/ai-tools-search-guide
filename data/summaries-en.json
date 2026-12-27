@@ -4924,6 +4924,486 @@
    "summary": "A service that reads subtitles shown in a video and makes a timed subtitle file. It can also extract text from many images.",
    "who": "People who want video subtitles as text",
    "example": "Make an SRT file from a subtitled video"
+  },
+  "Sakana Chat": {
+   "summary": "A chat AI from Sakana AI, a company based in Tokyo. It helps with everyday research and brainstorming, and the interface is in Japanese.",
+   "who": "People who want to try a chat AI made in Japan",
+   "example": "Ask it to help plan a weekend trip"
+  },
+  "Codex": {
+   "summary": "A coding agent from OpenAI, the maker of ChatGPT. Ask in plain words and it reads your files, writes code and fixes problems.",
+   "who": "People who want AI to handle programming work",
+   "example": "Ask it to find and fix the cause of an error"
+  },
+  "Jules": {
+   "summary": "Google's coding agent. Give it code on GitHub and it works on fixes and other tasks in the background, then shows you the result.",
+   "who": "Developers who want to hand off small fixes",
+   "example": "Ask it to update old dependencies in one go"
+  },
+  "DeepWiki": {
+   "summary": "A site where AI turns public GitHub projects into wiki-style documentation. You can view diagrams and ask questions.",
+   "who": "People who want to understand open-source code",
+   "example": "Ask how a project is structured overall"
+  },
+  "Dyad": {
+   "summary": "A free desktop app that builds apps with AI, similar to Lovable or Bolt, on your own computer. Available for Windows and Mac.",
+   "who": "People who want to build apps locally",
+   "example": "Ask it to make a budget-tracking app"
+  },
+  "Onlook": {
+   "summary": "A free editor that lets you change a real web app the way you would in a design tool. Your edits become code.",
+   "who": "Designers who also work with code",
+   "example": "Adjust button colors and spacing on screen"
+  },
+  "bolt.diy": {
+   "summary": "The open-source version of the app builder Bolt.new. Install it on your computer and connect the AI model you like. Setup takes some technical knowledge.",
+   "who": "People who want to pick their own AI model",
+   "example": "Build a prototype with a local AI model"
+  },
+  "Context7": {
+   "summary": "A service that gives coding AIs the latest documentation for software libraries, so they make fewer mistakes based on old information.",
+   "who": "Developers who write code with AI",
+   "example": "Have your AI look up the latest usage of a library"
+  },
+  "Repomix": {
+   "summary": "A free tool that packs a project's many files into one that AI can read easily. It is made by a developer in Japan.",
+   "who": "People who want AI to see their whole project",
+   "example": "Pack your project and ask an AI to review it"
+  },
+  "Open Notebook": {
+   "summary": "An open-source tool similar to NotebookLM that answers questions about your sources. You keep the files on your own computer. Setup takes technical knowledge.",
+   "who": "People who want to keep their sources private",
+   "example": "Add several PDFs and ask what they have in common"
+  },
+  "Big-AGI": {
+   "summary": "A workspace for using and comparing AI models from different companies. You connect it with API keys from the AI providers.",
+   "who": "People who want to compare several AIs",
+   "example": "Ask three AIs the same question at once"
+  },
+  "TypingMind": {
+   "summary": "A chat interface that works with your own API keys for many AIs. It suits people who prefer paying per use instead of a monthly fee.",
+   "who": "People who want to pay only for what they use",
+   "example": "Switch between ChatGPT and Claude in one place"
+  },
+  "SillyTavern": {
+   "summary": "An interface for chatting and telling stories with AI characters. You install it on your computer and connect an AI model separately.",
+   "who": "People who enjoy creating stories with AI",
+   "example": "Play out an adventure with a character you made"
+  },
+  "KoboldCpp": {
+   "summary": "Free software for running AI models on your own computer. There is nothing to install: just open one file. AI models are downloaded separately.",
+   "who": "People who want to use AI offline",
+   "example": "Have it continue a story on your own PC"
+  },
+  "LocalAI": {
+   "summary": "Software for running AI on your own server in place of services like OpenAI. You can build AI into your systems without sending data outside.",
+   "who": "Developers who want to run AI in-house",
+   "example": "Connect a local AI to an internal system"
+  },
+  "Vane（旧Perplexica）": {
+   "summary": "Open-source software that searches the web and answers with sources, running on your own computer. Setup takes technical knowledge.",
+   "who": "People who want to keep their searches private",
+   "example": "Get a sourced answer to a research question"
+  },
+  "RAGFlow": {
+   "summary": "Open-source software for building an AI that answers from your own documents. It can read complex PDFs and Word files.",
+   "who": "Companies building an internal Q&A assistant",
+   "example": "Load company rules and let staff ask questions"
+  },
+  "kotaemon": {
+   "summary": "Open-source software for asking questions about your documents. You can check the supporting passage in the PDF. Setup takes technical knowledge.",
+   "who": "People who want answers backed by their documents",
+   "example": "Load a contract and ask about cancellation terms"
+  },
+  "Page Assist": {
+   "summary": "A browser extension that puts the AI running on your own computer in a side panel. You need Ollama or similar set up first.",
+   "who": "People who run AI on their own computer",
+   "example": "Ask for the key points of an article"
+  },
+  "PocketPal AI": {
+   "summary": "A free app that runs small AI models on your phone with no internet. Answers are weaker than large AIs, but your chats stay on the device.",
+   "who": "People who want AI without a connection",
+   "example": "Draft a message with AI on a plane"
+  },
+  "Google AI Edge Gallery": {
+   "summary": "A free Google app for trying AI that runs on your phone. Load small models such as Gemma to chat or ask about images.",
+   "who": "People curious about on-device AI",
+   "example": "Ask what is in a photo you took"
+  },
+  "SGLang": {
+   "summary": "Specialist software for running open AI models quickly on servers. It is suited to answering many users at the same time.",
+   "who": "Engineers who operate AI services",
+   "example": "Serve an open model from your own servers"
+  },
+  "Mastra": {
+   "summary": "A framework for building AI agents in TypeScript, a language widely used for web development. It comes with a testing screen.",
+   "who": "Web app developers",
+   "example": "Add an AI that answers inquiries to your site"
+  },
+  "Pydantic AI": {
+   "summary": "A Python framework for building AI programs. It automatically checks that the AI's answers follow the format you set.",
+   "who": "Developers adding AI with Python",
+   "example": "Reliably extract names and dates from text"
+  },
+  "DSPy": {
+   "summary": "A Python framework that improves prompts automatically from examples, instead of by hand. It started at Stanford University.",
+   "who": "Developers who want more accurate AI output",
+   "example": "Improve a classification prompt from examples"
+  },
+  "smolagents": {
+   "summary": "A small library from Hugging Face for building AI agents. Its simple design also makes it good for learning how agents work.",
+   "who": "People learning to build agents",
+   "example": "Make a small AI that searches and answers"
+  },
+  "LlamaFactory": {
+   "summary": "Software for training open AI models further on your own data. You can set it up on screen without code. A computer with a GPU is needed.",
+   "who": "People who want a custom AI model",
+   "example": "Train a model on past support questions"
+  },
+  "Piper": {
+   "summary": "Text-to-speech software light enough for small computers such as a Raspberry Pi. Voices are available in many languages.",
+   "who": "Developers adding a voice to devices",
+   "example": "Make a homemade device speak"
+  },
+  "F5-TTS": {
+   "summary": "An open AI model that reads text in a voice similar to a short sample. Only use voices you have permission to use.",
+   "who": "Researchers and developers exploring speech AI",
+   "example": "Make an English narration in your own voice"
+  },
+  "CosyVoice": {
+   "summary": "An open speech model from Alibaba. It reads Japanese, English, Chinese and more, following your directions on style. Only use voices you have permission to use.",
+   "who": "Developers making multilingual audio",
+   "example": "Make Japanese and English guides in one voice"
+  },
+  "IndexTTS": {
+   "summary": "A speech model released by the Chinese video site bilibili. It can read text with emotions such as joy or sadness. Only use voices you have permission to use.",
+   "who": "Developers exploring expressive speech",
+   "example": "Make a cheerful English narration"
+  },
+  "WhisperX": {
+   "summary": "Transcription software that adds word timing and speaker separation to OpenAI's Whisper. It works from the command line.",
+   "who": "People who need precise timestamps",
+   "example": "Transcribe an interview by speaker"
+  },
+  "MinerU": {
+   "summary": "A tool that turns PDFs and other files into Markdown while keeping tables and formulas. The web version is mostly in Chinese.",
+   "who": "People who feed papers and documents to AI",
+   "example": "Convert a formula-heavy paper into text"
+  },
+  "Marker": {
+   "summary": "Software that quickly converts PDFs into text data that AI can use. It runs from the command line, so some technical knowledge helps.",
+   "who": "People converting many PDFs",
+   "example": "Turn a batch of papers into Markdown"
+  },
+  "EasyOCR": {
+   "summary": "A Python library that turns text in photos and images into data. It can read Japanese.",
+   "who": "Developers adding text recognition",
+   "example": "Extract text from a receipt photo"
+  },
+  "olmOCR": {
+   "summary": "An AI from the US institute Ai2 that turns PDFs into clean text. It is aimed at English documents and needs a powerful GPU.",
+   "who": "Researchers handling many English PDFs",
+   "example": "Digitize a batch of old English papers"
+  },
+  "NDLOCR-Lite": {
+   "summary": "Software from Japan's National Diet Library that turns Japanese material into text. It runs without a GPU and has a graphical interface.",
+   "who": "People digitizing Japanese books",
+   "example": "Turn a page of an old magazine into searchable text"
+  },
+  "Manga OCR": {
+   "summary": "An AI made to read the text in Japanese manga, popular with people learning Japanese. It runs from the command line.",
+   "who": "Japanese learners and developers",
+   "example": "Extract the text from a speech bubble"
+  },
+  "MediaPipe": {
+   "summary": "Google's toolkit for adding hand, face and body tracking to apps through the camera.",
+   "who": "Developers making motion-based apps",
+   "example": "Build an app controlled by hand gestures"
+  },
+  "LiteRT（旧TensorFlow Lite）": {
+   "summary": "Google's runtime for AI models on phones and other devices. It used to be called TensorFlow Lite.",
+   "who": "Developers adding AI to mobile apps",
+   "example": "Make an app that sorts photos offline"
+  },
+  "ExecuTorch": {
+   "summary": "A tool for running PyTorch AI models on phones and small devices.",
+   "who": "App developers who use PyTorch",
+   "example": "Put a small AI model in an Android app"
+  },
+  "Create ML": {
+   "summary": "A model-making tool that comes with Apple's Xcode. Add photos or sounds and it learns to tell them apart. A Mac is required.",
+   "who": "People making iPhone apps",
+   "example": "Make a model that recognizes flowers"
+  },
+  "CatBoost": {
+   "summary": "A library for predicting things like sales or cancellations from table data. It is strong with categories such as region or job.",
+   "who": "Analysts building prediction models",
+   "example": "Predict which customers may cancel"
+  },
+  "PyCaret": {
+   "summary": "A Python library that tries many prediction methods in a few lines and helps pick the best. It also suits beginners in machine learning.",
+   "who": "People who want to try machine learning quickly",
+   "example": "Compare forecasting methods for sales data"
+  },
+  "Stable-Baselines3": {
+   "summary": "A Python library for reinforcement learning, where AI learns from rewards. Its many examples make it popular with learners.",
+   "who": "People learning reinforcement learning",
+   "example": "Make an AI that learns to beat a game"
+  },
+  "JAX": {
+   "summary": "Google's computing library for AI research and science. It can greatly speed up Python calculations on GPUs.",
+   "who": "Researchers in AI and scientific computing",
+   "example": "Speed up training of a new model"
+  },
+  "Netron": {
+   "summary": "A tool that opens AI model files and shows how the layers connect.",
+   "who": "People checking how a model is built",
+   "example": "View the structure of a downloaded model"
+  },
+  "Ray": {
+   "summary": "A framework that finishes heavy AI computing faster by spreading it over many computers.",
+   "who": "Engineers working with large AI",
+   "example": "Train a model across several servers"
+  },
+  "BERTopic": {
+   "summary": "A Python library that groups large sets of text, such as surveys or reviews, by topic. Japanese also works with some setup.",
+   "who": "People analyzing text data",
+   "example": "Sort open-ended survey answers by topic"
+  },
+  "Sentence Transformers": {
+   "summary": "A Python library that measures how similar sentences are in meaning. It finds related text even when the wording differs.",
+   "who": "Developers building semantic search",
+   "example": "Find similar customer inquiries"
+  },
+  "Stanza": {
+   "summary": "A Python library from Stanford University for splitting text into words and analyzing sentences.",
+   "who": "Language researchers and developers",
+   "example": "Analyze texts in several languages the same way"
+  },
+  "PyGWalker": {
+   "summary": "A Python library that turns table data into charts by dragging fields. It is handy for a quick look at your data.",
+   "who": "People exploring data in Python",
+   "example": "View sales trends in different charts"
+  },
+  "Metabase": {
+   "summary": "Analytics software that connects to your database and makes charts and reports. It is free if you host it yourself.",
+   "who": "Companies sharing their numbers internally",
+   "example": "Share a monthly sales chart"
+  },
+  "ASReview": {
+   "summary": "Software for researchers that puts the papers worth reading at the top. It improves as you mark papers relevant or not.",
+   "who": "Researchers doing literature reviews",
+   "example": "Narrow down thousands of papers"
+  },
+  "Rayyan": {
+   "summary": "A service for teams that choose relevant papers from a large collection. It is widely used in medical research.",
+   "who": "Researchers reviewing literature together",
+   "example": "Screen collected papers with a colleague"
+  },
+  "ColabFold": {
+   "summary": "A research tool that lets you run protein structure prediction from the browser. A Google account is needed.",
+   "who": "Life science students and researchers",
+   "example": "Predict a structure from an amino acid sequence"
+  },
+  "nnU-Net": {
+   "summary": "Research software for building AI that marks organs and other areas in CT or MRI images. It is not meant for diagnosis as is.",
+   "who": "Medical imaging researchers",
+   "example": "Outline the liver in CT images"
+  },
+  "ilastik": {
+   "summary": "Research software that uses AI to pick out cells and other parts of microscope images. Paint a few examples and it does the rest.",
+   "who": "Researchers working with microscope images",
+   "example": "Extract only the cells from an image"
+  },
+  "CellProfiler": {
+   "summary": "Free research software for counting and measuring cells across many microscope images.",
+   "who": "Researchers doing cell experiments",
+   "example": "Measure how cell counts change after a treatment"
+  },
+  "Argos Translate": {
+   "summary": "Free translation software that runs entirely on your computer. It handles Japanese, though less naturally than services like DeepL.",
+   "who": "People translating private text",
+   "example": "Get the rough meaning of an internal document"
+  },
+  "Easy Diffusion": {
+   "summary": "Software for starting image generation such as Stable Diffusion on your own computer. A PC with a GPU works faster.",
+   "who": "People new to local image generation",
+   "example": "Try many versions of a landscape illustration"
+  },
+  "Petalica Paint": {
+   "summary": "A site where AI colors your line drawings. Add a few color hints and it paints to match.",
+   "who": "People who draw illustrations",
+   "example": "Color a line drawing with chosen hair and clothes colors"
+  },
+  "Deep Dream Generator": {
+   "summary": "A long-running image site first known for dreamlike pictures. It now offers many AI models for images and video.",
+   "who": "People who like artistic images",
+   "example": "Turn a photo into something like an oil painting"
+  },
+  "Anifusion": {
+   "summary": "A service that makes paneled manga from your story and lines. The free allowance is 100 credits at sign-up.",
+   "who": "People who want to make manga without drawing",
+   "example": "Turn an idea into a four-panel comic"
+  },
+  "LlamaGen": {
+   "summary": "A service where AI turns your story into comic panels. You can choose from different art styles.",
+   "who": "People who want to turn stories into comics",
+   "example": "Make a short folktale into a comic"
+  },
+  "3D AI Studio": {
+   "summary": "A service that brings several 3D-generation AIs together on one site. You get trial credits when you sign up.",
+   "who": "People who need 3D assets quickly",
+   "example": "Make a 3D model from a product photo"
+  },
+  "UXMagic": {
+   "summary": "A service that drafts app and website designs from a description. The free plan includes one Figma export.",
+   "who": "People who need screen design ideas",
+   "example": "Draft the home screen of a booking app"
+  },
+  "10Web": {
+   "summary": "A service where AI builds a website from your idea or an existing URL. You can start for free.",
+   "who": "People who need a site for a shop or company",
+   "example": "Make a website for a cafe"
+  },
+  "2short.ai": {
+   "summary": "A service that picks highlights from long YouTube videos and turns them into vertical shorts. Use it with videos you have rights to.",
+   "who": "YouTube creators",
+   "example": "Make shorts from an hour-long stream"
+  },
+  "Elai": {
+   "summary": "A service that turns a script into a video with an AI presenter. It is often used for company training.",
+   "who": "People making training videos",
+   "example": "Make a welcome video for new staff"
+  },
+  "Cleanvoice": {
+   "summary": "A service that removes noise and filler words from recordings automatically. It also works on video.",
+   "who": "Podcasters",
+   "example": "Trim pauses from an interview recording"
+  },
+  "Voice.ai": {
+   "summary": "Software that changes your voice in real time. Do not use it to impersonate others.",
+   "who": "Gamers and streamers",
+   "example": "Speak in a character voice while streaming"
+  },
+  "VOCALOID": {
+   "summary": "Yamaha's singing synthesis software, made famous by Hatsune Miku. You can try it with a trial version.",
+   "who": "People who want to make songs with vocals",
+   "example": "Add singing to your own song"
+  },
+  "HappyScribe": {
+   "summary": "A service that turns audio and video into text or subtitles. It supports many languages.",
+   "who": "People subtitling foreign-language videos",
+   "example": "Add subtitles to an English lecture"
+  },
+  "Sonix": {
+   "summary": "A service that turns recordings into text in minutes. Click a word to hear that part again.",
+   "who": "People transcribing interviews and meetings",
+   "example": "Transcribe an interview for an article"
+  },
+  "Saner.AI": {
+   "summary": "A service that gathers notes, email and calendar in one place and helps you organize them. It aims to be easy to use for people with ADHD.",
+   "who": "People who struggle to organize tasks",
+   "example": "Have it set the order of today's tasks"
+  },
+  "Spark": {
+   "summary": "An app that brings Gmail, Outlook and other mail together. It sorts messages by type so you are less likely to miss important ones.",
+   "who": "People with too much email",
+   "example": "View work and personal mail in one place"
+  },
+  "Goodnotes": {
+   "summary": "An app for handwritten notes on a tablet. You can search your handwriting and ask the AI for summaries. The free plan is limited.",
+   "who": "People who study or work on a tablet",
+   "example": "Annotate lecture PDFs and review them"
+  },
+  "Crowdin": {
+   "summary": "A service for teams translating apps and games into many languages. Your users can help translate as well.",
+   "who": "Developers making multilingual apps",
+   "example": "Translate your app into five languages"
+  },
+  "Genially": {
+   "summary": "A service for making interactive lessons and presentations people can click through. It is popular with teachers.",
+   "who": "Teachers who want engaging material",
+   "example": "Make a history quiz like an escape room"
+  },
+  "Eduaide": {
+   "summary": "An AI for teachers that drafts lesson plans and worksheets from your learning goals.",
+   "who": "Teachers who want to prepare faster",
+   "example": "Draft a science worksheet"
+  },
+  "Praktika": {
+   "summary": "A mobile app for practicing languages by talking with an on-screen AI tutor. There is no real person, so mistakes are no worry.",
+   "who": "People who want speaking practice",
+   "example": "Practice introducing yourself in English"
+  },
+  "Elements of AI": {
+   "summary": "An introductory AI course created by a Finnish university. You learn what AI is and what it can do through reading and exercises.",
+   "who": "People who want to learn AI from the basics",
+   "example": "Study a little during your commute"
+  },
+  "Google 機械学習集中講座": {
+   "summary": "A machine learning course Google opened to the public. It also covers how large language models work. Some school-level math helps.",
+   "who": "People starting machine learning",
+   "example": "Learn how prediction models work with diagrams"
+  },
+  "CS50's Introduction to AI with Python": {
+   "summary": "The AI edition of Harvard's popular CS50 course. You watch lectures and build AI projects. Basic Python is required.",
+   "who": "People moving from Python to AI",
+   "example": "Build a tic-tac-toe AI that never loses"
+  },
+  "Hugging Face Learn": {
+   "summary": "Free courses from the AI model hub Hugging Face. You learn by running real models.",
+   "who": "People learning AI development",
+   "example": "Learn how to build an AI agent"
+  },
+  "Generative AI for Beginners": {
+   "summary": "Microsoft's free beginner course on building generative AI apps, from writing prompts to making full apps.",
+   "who": "People who want to build AI apps",
+   "example": "Learn to make a question-answering app"
+  },
+  "Transformer Explainer": {
+   "summary": "A site that shows, with moving diagrams, how text AI picks the next word.",
+   "who": "People curious about how AI works",
+   "example": "See candidate next words and their probabilities"
+  },
+  "LLM Visualization": {
+   "summary": "A site that lets you follow an AI's internal calculations in 3D. The visuals alone make the difference in scale clear.",
+   "who": "People who want to see how AI works",
+   "example": "Compare the size of GPT-2 and GPT-3"
+  },
+  "Dive into Deep Learning": {
+   "summary": "An interactive textbook on deep learning, the core technology of modern AI. It is university level.",
+   "who": "People who want to study deep learning properly",
+   "example": "Learn image recognition through code"
+  },
+  "Stockfish": {
+   "summary": "A chess engine stronger than human world champions. You pair it with a separate board app.",
+   "who": "People who study chess games",
+   "example": "Find the mistakes in your own games"
+  },
+  "Leela Chess Zero": {
+   "summary": "A chess AI that learned by playing itself rather than copying human games. You use it with a separate board app.",
+   "who": "People interested in chess or AI learning",
+   "example": "Get a different view of a position from Stockfish"
+  },
+  "KaTrain": {
+   "summary": "A practice app that uses the strong Go AI KataGo. It tells you when you make a bad move so you can try again.",
+   "who": "People who want to improve at Go",
+   "example": "Practice against an AI at your level"
+  },
+  "ManiSkill": {
+   "summary": "Research software for teaching robots skills such as grasping inside a computer simulation.",
+   "who": "Robot learning researchers",
+   "example": "Teach a robot to stack objects"
+  },
+  "robosuite": {
+   "summary": "A virtual environment for teaching tasks to robot arms. You can experiment without a real robot.",
+   "who": "Students and researchers in robotics",
+   "example": "Test a door-opening motion"
+  },
+  "Donkeycar": {
+   "summary": "Free software for turning an RC car into one that drives itself. It is a fun way to learn how self-driving works.",
+   "who": "Makers who want to learn about self-driving",
+   "example": "Build a small car that follows a track"
   }
  }
 }
