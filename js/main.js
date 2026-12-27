@@ -79,38 +79,42 @@ function loadDetailNames() {
 }
 
 // ポップアップに出す説明文（どんなAIか・向いている人・使い方の例）
-//  件数が多いので、初めてポップアップを開いたときに読み込む（日本語のみ）
+//  件数が多いので、初めてポップアップを開いたときに、表示中の言語の分だけ読み込む
+//  （英語のファイルには、専用ページがあるAIの紹介文も入っている）
 const detailIntros = {};
-let summaries = null;
-let summariesLoading = null;
-function loadSummaries() {
-    if (!summariesLoading) {
-        summariesLoading = fetch('data/summaries.json', { cache: 'no-cache' })
+const summaries = { ja: null, en: null };
+const summariesLoading = { ja: null, en: null };
+const SUMMARY_FILES = { ja: 'data/summaries.json', en: 'data/summaries-en.json' };
+function loadSummaries(lang) {
+    if (!summariesLoading[lang]) {
+        summariesLoading[lang] = fetch(SUMMARY_FILES[lang], { cache: 'no-cache' })
             .then(r => r.ok ? r.json() : Promise.reject())
-            .then(data => { summaries = data.tools || {}; })
-            .catch(() => { summariesLoading = null; /* 次に開いたときにもう一度試す */ });
+            .then(data => { summaries[lang] = data.tools || {}; })
+            .catch(() => { summariesLoading[lang] = null; /* 次に開いたときにもう一度試す */ });
     }
-    return summariesLoading;
+    return summariesLoading[lang];
 }
 function introHTML(name) {
-    if (isEn()) return '';
-    const s = detailIntros[name] || (summaries && summaries[name]);
+    const s = (!isEn() && detailIntros[name]) || (summaries[LANG] && summaries[LANG][name]);
     if (!s) return '';
+    const label = isEn()
+        ? { who: detailNames.has(name) ? 'Plans / users' : 'Good for', example: 'Example' }
+        : { who: detailNames.has(name) ? '個人・法人' : 'こんな人に', example: '使い方の例' };
     return `
         <p class="intro-summary">${esc(s.summary)}</p>
         <dl class="intro-list">
-            ${s.who ? `<dt><span aria-hidden="true">👤 </span>${detailIntros[name] ? '個人・法人' : 'こんな人に'}</dt><dd>${esc(s.who)}</dd>` : ''}
-            ${s.example ? `<dt><span aria-hidden="true">💡 </span>使い方の例</dt><dd>${esc(s.example)}</dd>` : ''}
+            ${s.who ? `<dt><span aria-hidden="true">👤 </span>${label.who}</dt><dd>${esc(s.who)}</dd>` : ''}
+            ${s.example ? `<dt><span aria-hidden="true">💡 </span>${label.example}</dt><dd>${esc(s.example)}</dd>` : ''}
         </dl>`;
 }
 // ポップアップの説明文を表示する（読み込みが必要なら、終わってから入れる）
 function showIntro(name) {
     const box = document.getElementById('modalIntro');
-    if (!box || isEn()) return;
+    if (!box) return;
     box.innerHTML = introHTML(name);
-    if (box.innerHTML || summaries) return;
-    box.innerHTML = '<p class="intro-loading">説明を読み込み中…</p>';
-    loadSummaries().then(() => {
+    if (box.innerHTML || summaries[LANG]) return;
+    box.innerHTML = `<p class="intro-loading">${isEn() ? 'Loading description…' : '説明を読み込み中…'}</p>`;
+    loadSummaries(LANG).then(() => {
         // 読み込んでいる間に別のAIを開いた場合は、box が画面から外れているので何も起きない
         if (box.isConnected) box.innerHTML = introHTML(name);
     });
