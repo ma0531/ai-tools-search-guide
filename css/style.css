@@ -809,3 +809,95 @@ body.view-mobile .lang-btn { padding: 4px 8px; font-size: 0.75rem; }
 body.view-mobile .lang-icon { display: none; }
 .lang-btn { white-space: nowrap; }
 body.view-mobile .top-right { flex-wrap: wrap; justify-content: flex-end; }
+
+/* ==========================================
+   検索欄・注意書き・条件と目的の折りたたみ
+   ========================================== */
+/* 検索欄：一番使ってほしい場所なので大きくする */
+.search-box { position: relative; margin-bottom: 10px; }
+.search-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); font-size: 1.35rem; pointer-events: none; }
+#searchInput, body.view-mobile #searchInput {
+    padding: 16px 18px 16px 56px; font-size: 1.2rem; font-weight: 600;
+    border: 3px solid #237a52; border-radius: 14px;
+}
+body.view-mobile #searchInput { padding: 13px 10px 13px 44px; font-size: 1.05rem; }
+body.view-mobile .search-icon { left: 13px; font-size: 1.15rem; }
+#searchInput::placeholder { font-weight: 500; }
+
+/* 注意書き：落ち着いた色で、検索欄の下に置く */
+.site-notes { margin-bottom: 18px; font-size: 0.85rem; line-height: 1.6; color: #6b4410; }
+.site-notes .ai-disclaimer, body.view-mobile .site-notes .ai-disclaimer { background: none; color: inherit; font-size: inherit; font-weight: 500; padding: 0; border-radius: 0; }
+.site-notes .ai-warning, body.view-mobile .site-notes .ai-warning { color: inherit; font-size: inherit; font-weight: 500; text-align: left; text-decoration: underline; text-underline-offset: 2px; }
+body.view-mobile .site-notes { font-size: 0.78rem; margin-bottom: 12px; }
+
+/* 料金・日本語・端末：PCでは見出しを出さず、スマホ・タブレットでは折りたためる */
+.cond-details > summary { display: none; }
+body.view-mobile .cond-details > summary, body.view-tablet .cond-details > summary {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px;
+    padding: 11px 14px; margin-bottom: 12px; border-radius: 10px;
+    background: #f0faf5; border: 1px solid #b5e6cc; cursor: pointer; list-style: none;
+}
+.cond-details > summary::-webkit-details-marker { display: none; }
+.cond-title { font-weight: 700; color: #1f6f4a; }
+.cond-title::before { content: "▶ "; font-size: 0.8em; }
+.cond-details[open] .cond-title::before { content: "▼ "; }
+.cond-summary { font-size: 0.85rem; color: #4a4a4a; }
+
+/* 「目的で絞り込む」の見出しを、はっきり見せる */
+.cat-details > summary { font-size: 1.25rem; font-weight: 800; color: #1f6f4a; }
+body.view-mobile .cat-details > summary { font-size: 1.1rem; }
+body.view-mobile .guide-btn { display: inline-block; margin: 0 0 0 6px; }
+
+/* 目的を5つの見出しに分ける */
+.filters, body.view-mobile .filters, body.view-tablet .filters { display: block; margin-bottom: 14px; }
+.cat-group { display: grid; grid-template-columns: 11.5em 1fr; gap: 4px 12px; align-items: start; padding: 6px 0; border-top: 1px solid #dcefe5; }
+.cat-group-title { background: none; border: none; padding: 8px 4px; font: inherit; font-weight: 700; color: #1f6f4a; text-align: left; }
+.cat-group-picked { display: none; }
+.cat-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 2px 8px; }
+body.view-tablet .cat-group { grid-template-columns: 1fr; }
+body.view-tablet .cat-items { grid-template-columns: repeat(3, 1fr); }
+body.view-mobile .cat-group { display: block; padding: 0; }
+body.view-mobile .cat-group-title { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 8px 6px; cursor: pointer; }
+body.view-mobile .cat-group-title::after { content: "＋"; margin-left: auto; font-weight: 700; }
+body.view-mobile .cat-group.open .cat-group-title::after { content: "－"; }
+body.view-mobile .cat-group-picked { display: inline; font-size: 0.78rem; padding: 1px 8px; border-radius: 999px; background: #fff1b8; color: #6b4e00; }
+body.view-mobile .cat-group-picked:empty { display: none; }
+body.view-mobile .cat-items { display: none; grid-template-columns: 1fr 1fr; gap: 4px; padding-bottom: 8px; }
+body.view-mobile .cat-group.open .cat-items { display: grid; }
+
+/* 端末の案内・もっと見る・結果へ進むボタン */
+.device-hint { margin: -6px 0 14px; padding: 8px 12px; border-radius: 8px; background: #eef6ff; color: #1d4466; font-size: 0.88rem; }
+.device-hint[hidden] { display: none; }
+.device-hint .link-btn { color: #1f5f99; padding: 4px 0; }
+.more-btn {
+    display: block; width: 100%; max-width: 480px; margin: 18px auto 4px; padding: 14px 20px;
+    background: white; color: #1f6f4a; border: 2px solid #237a52; border-radius: 10px;
+    font: inherit; font-weight: 700; cursor: pointer;
+}
+.more-btn[hidden], .jump-btn[hidden] { display: none; }
+.more-btn:hover { background: #e8f8f0; }
+.jump-btn {
+    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 1000;
+    padding: 13px 28px; border: 2px solid white; border-radius: 999px;
+    background: #1f6f4a; color: white; font: inherit; font-weight: 700; white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.3); cursor: pointer;
+}
+.jump-btn:hover { background: #1b5e40; }
+
+/* PC・タブレット：余白を詰めて、検索結果までを近くする */
+body.view-pc .hero, body.view-tablet .hero { padding: 20px 30px 18px; margin-bottom: 14px; }
+body.view-pc .hero-sub, body.view-tablet .hero-sub { margin-top: 8px; }
+body.view-pc .search-area, body.view-tablet .search-area { padding: 18px 24px; margin-bottom: 14px; }
+body.view-pc .filter-row, body.view-tablet .filter-row { margin-bottom: 10px; }
+body.view-pc .site-notes, body.view-tablet .site-notes { margin-bottom: 12px; }
+body.view-pc .cat-group, body.view-tablet .cat-group { padding: 3px 0; }
+body.view-pc .cat-group-title, body.view-tablet .cat-group-title { padding: 3px 4px; }
+body.view-pc .cat-items label, body.view-tablet .cat-items label { padding: 3px 8px; line-height: 1.4; }
+/* PCでは項目名の長さに合わせて横に並べ、名前が途中で折り返さないようにする */
+body.view-pc .cat-items { display: flex; flex-wrap: wrap; gap: 2px 10px; }
+body.view-pc .cat-items label { white-space: nowrap; }
+body.view-pc .site-notes { display: flex; flex-wrap: wrap; gap: 0 20px; }
+/* 横向きの広いタブレットは、PCと同じように見出しを左に置く */
+@media (min-width: 1000px) {
+    body.view-tablet .cat-group { grid-template-columns: 11.5em 1fr; }
+}
