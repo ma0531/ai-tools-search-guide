@@ -11,7 +11,7 @@
     <!-- SNSで共有したときの表示（OGP） -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="AIサイト検索ガイド">
-    <meta property="og:description" content="目的や希望を選ぶだけ。約1000のAIサイトからあなたの相棒が見つかる！！">
+    <meta property="og:description" content="目的や希望を選ぶだけ。約1000のAIサイトからあなたの相棒が見つかる！">
     <meta property="og:url" content="https://ma0531.github.io/ai-tools-search-guide/">
     <meta property="og:image" content="https://ma0531.github.io/ai-tools-search-guide/images/ogp.png">
     <meta property="og:locale" content="ja_JP">
@@ -56,7 +56,6 @@
         <div class="top-bar">
             <div class="top-left">
                 <p class="last-updated">最終更新日：<span id="lastUpdated">確認中…</span></p>
-                <p class="ai-disclaimer">⚠️このサイトは生成AIで作成してますので、誤情報が含まれてる可能性があります。⚠️</p>
             </div>
             <div class="top-right">
             <a class="howto-link" href="#howto">📖 このサイトの使用方法</a>
@@ -70,14 +69,23 @@
 
         <header class="hero">
             <h1 class="hero-title"><span class="hero-icon" aria-hidden="true">🔍</span><span class="marker">AIサイト<br class="sp-br">検索ガイド</span></h1>
-            <p class="hero-sub">目的や希望を選ぶだけ。<br class="sp-br"><strong id="toolTotal">1000</strong>のAIサイトからあなたの相棒が見つかる！！</p>
+            <p class="hero-sub">目的や希望を選ぶだけ。<br class="sp-br"><strong id="toolTotal">1,000</strong>のAIサイトからあなたの相棒が見つかる！</p>
         </header>
 
         <div class="search-area">
             <div class="search-box">
-                <input type="text" id="searchInput" placeholder="国名・企業名・カテゴリなどで検索可能" aria-label="キーワード検索">
+                <span class="search-icon" aria-hidden="true">🔍</span>
+                <input type="text" id="searchInput" placeholder="例：文字起こし、翻訳、イラスト" aria-label="キーワード検索（できること・AI名・国名・会社名で探せます）">
+            </div>
+            <!-- 注意書き：必要な内容なので残し、検索のじゃまにならない落ち着いた色で出す -->
+            <div class="site-notes">
+                <p class="ai-disclaimer">⚠️ このサイトは生成AIで作成しているため、誤った情報が含まれている可能性があります。</p>
+                <p><a href="#safety" class="ai-warning">⚠️ AI利用時の注意：個人情報は入力しない ／ 著作権に注意 ／ 回答が事実と違うこと（ハルシネーション）がある</a></p>
             </div>
 
+            <!-- スマホ・タブレットでは折りたたんでおく（PCでは常に開いた状態で、見出しは出さない） -->
+            <details id="condDetails" class="cond-details" open>
+            <summary><span class="cond-title">料金・日本語・端末で絞り込む</span><span id="condSummary" class="cond-summary"></span></summary>
             <div class="filter-row">
                 <div class="filter-group">
                     <h2 class="filter-title">料金タイプ</h2>
@@ -114,39 +122,66 @@
                 </div>
             </div>
 
+            </details>
+
             <details id="catDetails" class="cat-details" open>
-            <summary class="filter-title" style="display: flex; justify-content: space-between; align-items: center;">
+            <summary class="filter-title">
                 <span class="summary-left">目的で絞り込む <button type="button" id="guideBtn" class="guide-btn">❓ 目的の説明を見る</button></span>
-                <a href="#safety" class="ai-warning">⚠️ AI利用時の注意：個人情報は入力しない ／ 著作権に注意 ／ 回答が事実と違うこと（ハルシネーション）がある</a>
             </summary>
             <div class="filters">
-                <label class="filter-top10"><input type="checkbox" class="category-filter" value="よく使われるAIのTOP10" checked> 👑 よく使われるAIサイトTOP10</label>
-                <label class="filter-top10"><input type="checkbox" class="category-filter" value="よく使われるAIのTOP11〜30"> 🥈 よく使われるAIサイトTOP11〜30</label>                <label><input type="checkbox" class="category-filter" value="パーソナルアシスタント"> 🤖 パーソナルアシスタント</label>
-                <label><input type="checkbox" class="category-filter" value="情報検索・リサーチ"> 🔍 情報検索・リサーチ</label>
-                <label><input type="checkbox" class="category-filter" value="ノーコードでアプリ作成"> 🧩 ノーコードでアプリ作成</label>
-                <label><input type="checkbox" class="category-filter" value="開発者向けツール"> 🛠️ 開発者向けツール</label>
-                <label><input type="checkbox" class="category-filter" value="コード補完"> ⌨️ コード補完</label>
-                <label><input type="checkbox" class="category-filter" value="Android開発"> 📱 Android開発</label>
-                <label><input type="checkbox" class="category-filter" value="ゲーム開発"> 🎮 ゲーム開発</label>
-                <label><input type="checkbox" class="category-filter" value="画像作成"> 🎨 画像作成</label>
-                <label><input type="checkbox" class="category-filter" value="画像編集"> ✂️ 画像編集</label>
-                <label><input type="checkbox" class="category-filter" value="3Dモデル生成"> 🧊 3Dモデル生成</label>
-                <label><input type="checkbox" class="category-filter" value="動画作成"> 🎬 動画作成</label>
-                <label><input type="checkbox" class="category-filter" value="音楽・音声生成"> 🎵 音楽・音声生成</label>
-                <label><input type="checkbox" class="category-filter" value="音声認識"> 🎙️ 音声認識</label>
-                <label><input type="checkbox" class="category-filter" value="テキスト生成・AI執筆"> ✍️ テキスト生成・AI執筆</label>
-                <label><input type="checkbox" class="category-filter" value="デザイン・UI/UX"> 🖌️ デザイン・UI/UX</label>
-                <label><input type="checkbox" class="category-filter" value="言語・翻訳"> 🌐 言語・翻訳</label>
-                <label><input type="checkbox" class="category-filter" value="要約と構造化"> 📝 要約と構造化</label>
-                <label><input type="checkbox" class="category-filter" value="データ分析・予測"> 📊 データ分析・予測</label>
-                <label><input type="checkbox" class="category-filter" value="Excel・事務作業"> 🗂️ Excel・事務作業</label>
-                <label><input type="checkbox" class="category-filter" value="タスクの自動化（RPA連携）"> ⚙️ RPA・自動化</label>
-                <label><input type="checkbox" class="category-filter" value="学習・教育"> 📚 学習・教育</label>
-                <label><input type="checkbox" class="category-filter" value="悩み相談"> 💬 悩み相談</label>
-                <label><input type="checkbox" class="category-filter" value="論文・リサーチ分析"> 🔬 論文・リサーチ分析</label>
-                <label><input type="checkbox" class="category-filter" value="医療・ヘルスケア"> 🏥 医療・ヘルスケア</label>
-                <label><input type="checkbox" class="category-filter" value="製造・ロボティクス"> 🦾 製造・ロボティクス</label>
-                <label><input type="checkbox" class="category-filter" value="日本語特化"> 🇯🇵 日本語特化</label>
+                <div class="cat-group" data-group="start">
+                    <button type="button" class="cat-group-title" aria-controls="cat-start"><span class="cat-group-name">👑 まずはここから</span><span class="cat-group-picked"></span></button>
+                    <div class="cat-items" id="cat-start">
+                        <label class="filter-top10"><input type="checkbox" class="category-filter" value="よく使われるAIのTOP10" checked> 👑 よく使われるAIサイトTOP10</label>
+                        <label class="filter-top10"><input type="checkbox" class="category-filter" value="よく使われるAIのTOP11〜30"> 🥈 よく使われるAIサイトTOP11〜30</label>
+                        <label><input type="checkbox" class="category-filter" value="日本語特化"> 🇯🇵 日本語特化</label>
+                    </div>
+                </div>
+                <div class="cat-group" data-group="ask">
+                    <button type="button" class="cat-group-title" aria-controls="cat-ask"><span class="cat-group-name">🔍 調べる・相談する</span><span class="cat-group-picked"></span></button>
+                    <div class="cat-items" id="cat-ask">
+                        <label><input type="checkbox" class="category-filter" value="パーソナルアシスタント"> 🤖 パーソナルアシスタント</label>
+                        <label><input type="checkbox" class="category-filter" value="情報検索・リサーチ"> 🔍 情報検索・リサーチ</label>
+                        <label><input type="checkbox" class="category-filter" value="論文・リサーチ分析"> 🔬 論文・リサーチ分析</label>
+                        <label><input type="checkbox" class="category-filter" value="悩み相談"> 💬 悩み相談</label>
+                        <label><input type="checkbox" class="category-filter" value="医療・ヘルスケア"> 🏥 医療・ヘルスケア</label>
+                    </div>
+                </div>
+                <div class="cat-group" data-group="make">
+                    <button type="button" class="cat-group-title" aria-controls="cat-make"><span class="cat-group-name">🎨 作る</span><span class="cat-group-picked"></span></button>
+                    <div class="cat-items" id="cat-make">
+                        <label><input type="checkbox" class="category-filter" value="画像作成"> 🎨 画像作成</label>
+                        <label><input type="checkbox" class="category-filter" value="画像編集"> ✂️ 画像編集</label>
+                        <label><input type="checkbox" class="category-filter" value="動画作成"> 🎬 動画作成</label>
+                        <label><input type="checkbox" class="category-filter" value="音楽・音声生成"> 🎵 音楽・音声生成</label>
+                        <label><input type="checkbox" class="category-filter" value="3Dモデル生成"> 🧊 3Dモデル生成</label>
+                        <label><input type="checkbox" class="category-filter" value="デザイン・UI/UX"> 🖌️ デザイン・UI/UX</label>
+                        <label><input type="checkbox" class="category-filter" value="テキスト生成・AI執筆"> ✍️ テキスト生成・AI執筆</label>
+                    </div>
+                </div>
+                <div class="cat-group" data-group="work">
+                    <button type="button" class="cat-group-title" aria-controls="cat-work"><span class="cat-group-name">💼 仕事・勉強</span><span class="cat-group-picked"></span></button>
+                    <div class="cat-items" id="cat-work">
+                        <label><input type="checkbox" class="category-filter" value="Excel・事務作業"> 🗂️ Excel・事務作業</label>
+                        <label><input type="checkbox" class="category-filter" value="要約と構造化"> 📝 要約と構造化</label>
+                        <label><input type="checkbox" class="category-filter" value="言語・翻訳"> 🌐 言語・翻訳</label>
+                        <label><input type="checkbox" class="category-filter" value="音声認識"> 🎙️ 音声認識</label>
+                        <label><input type="checkbox" class="category-filter" value="データ分析・予測"> 📊 データ分析・予測</label>
+                        <label><input type="checkbox" class="category-filter" value="タスクの自動化（RPA連携）"> ⚙️ RPA・自動化</label>
+                        <label><input type="checkbox" class="category-filter" value="学習・教育"> 📚 学習・教育</label>
+                    </div>
+                </div>
+                <div class="cat-group" data-group="dev">
+                    <button type="button" class="cat-group-title" aria-controls="cat-dev"><span class="cat-group-name">💻 開発・専門</span><span class="cat-group-picked"></span></button>
+                    <div class="cat-items" id="cat-dev">
+                        <label><input type="checkbox" class="category-filter" value="ノーコードでアプリ作成"> 🧩 ノーコードでアプリ作成</label>
+                        <label><input type="checkbox" class="category-filter" value="開発者向けツール"> 🛠️ 開発者向けツール</label>
+                        <label><input type="checkbox" class="category-filter" value="コード補完"> ⌨️ コード補完</label>
+                        <label><input type="checkbox" class="category-filter" value="Android開発"> 📱 Android開発</label>
+                        <label><input type="checkbox" class="category-filter" value="ゲーム開発"> 🎮 ゲーム開発</label>
+                        <label><input type="checkbox" class="category-filter" value="製造・ロボティクス"> 🦾 製造・ロボティクス</label>
+                    </div>
+                </div>
             </div>
             </details>
 
@@ -171,6 +206,9 @@
                 <p>検索結果：<span id="resultCount">0</span> 件</p>
                 <span id="nameHint" class="name-hint"><span aria-hidden="true">💡 </span>AI名をクリックすると、詳しい情報が見られます</span>
             </div>
+
+            <!-- 端末を「スマホ」に絞っているときの案内 -->
+            <p id="deviceHint" class="device-hint" hidden><span class="device-hint-text"></span> <button type="button" id="deviceAllBtn" class="link-btn"></button></p>
 
             <!-- PC・タブレット用の表 -->
             <table id="resultsTable">
@@ -200,6 +238,8 @@
                 </select>
             </div>
             <div id="cardList" class="card-list"></div>
+            <!-- 結果が多いときは50件ずつ出す -->
+            <button type="button" id="moreBtn" class="more-btn" hidden></button>
 
             <div id="noResults" class="no-results" hidden>
                 <p>条件に合うAIが見つかりませんでした。チェックを減らすか、「フィルタとソートをリセット」を押してください。</p>
@@ -233,19 +273,19 @@
             <ol class="howto-steps">
                 <li>
                     <h3>キーワードで探す</h3>
-                    <p>一番上の検索欄に言葉を入れると、すぐに結果がしぼり込まれます。AIの名前だけでなく、「中国」「Google」「字幕」「無料」のように、国名・会社名・できることでも探せます。</p>
+                    <p>一番上の検索欄に言葉を入れると、すぐに結果がしぼり込まれます。AIの名前だけでなく、「中国」「Google」「字幕」「無料」のように、国名・会社名・できることでも探せます。言葉を入れると、最初に付いている「TOP10」のチェックは自動で外れ、すべてのAIから探します。</p>
                 </li>
                 <li>
                     <h3>条件でしぼり込む</h3>
-                    <p><strong>料金タイプ</strong>では「全て無料で使用可能」「無料枠内で使用可能（回数や機能に制限あり）」「トライアル期間内のみ使用可能（その後は有料）」から選べます。<strong>日本語対応</strong>では、◯（画面も日本語）・△（画面は英語などだが日本語で入力・出力できる）・×（英語中心）から選べます。<strong>使用可能な端末</strong>では「PCで使用可能」「スマホで使用可能」から選べます（PCとスマホの両方で使えるAIは、どちらを選んでも表示されます）。<strong>その他</strong>では、アカウント登録なしで試せるAIや、お気に入りに登録したAIだけを表示できます。</p>
+                    <p>スマホとタブレットでは「料金・日本語・端末で絞り込む」を押すと、条件が開きます。<strong>料金タイプ</strong>では「全て無料で使用可能」「無料枠内で使用可能（回数や機能に制限あり）」「トライアル期間内のみ使用可能（その後は有料）」から選べます。<strong>日本語対応</strong>では、◯（画面も日本語）・△（画面は英語などだが日本語で入力・出力できる）・×（英語中心）から選べます。<strong>使用可能な端末</strong>では「PCで使用可能」「スマホで使用可能」から選べます（PCとスマホの両方で使えるAIは、どちらを選んでも表示されます）。スマホやタブレットで開いたときは、最初から「スマホで使用可能」が選ばれています。<strong>その他</strong>では、アカウント登録なしで試せるAIや、お気に入りに登録したAIだけを表示できます。</p>
                 </li>
                 <li>
                     <h3>目的で選ぶ</h3>
-                    <p>「画像作成」「動画作成」「Excel・事務作業」など、やりたいことにチェックを入れてください。複数選ぶと、選んだ目的のすべてに当てはまるAIだけが表示されます（例：「音声認識」と「日本語特化」を選ぶと、日本語に強い文字起こしAIだけが出ます）。ただし「よく使われるAIサイトTOP10」と「TOP11〜30」の両方を選んだときは、どちらかに入っているAIがすべて表示されます。最初は「👑 よく使われるAIサイトTOP10」にチェックが入った状態で始まります。ほかの目的で探すときはチェックを選び直してください。すべてのAIを見たいときは、チェックをすべて外します。項目の横の数字は、その目的に当てはまるAIの数です。</p>
+                    <p>目的は5つの見出しに分かれています（スマホ表示では、見出しを押すと項目が開きます）。「画像作成」「動画作成」「Excel・事務作業」など、やりたいことにチェックを入れてください。複数選ぶと、選んだ目的のすべてに当てはまるAIだけが表示されます（例：「音声認識」と「日本語特化」を選ぶと、日本語に強い文字起こしAIだけが出ます）。ただし「よく使われるAIサイトTOP10」と「TOP11〜30」の両方を選んだときは、どちらかに入っているAIがすべて表示されます。最初は「👑 よく使われるAIサイトTOP10」にチェックが入った状態で始まります。ほかの目的で探すときはチェックを選び直してください。すべてのAIを見たいときは、チェックをすべて外します。項目の横の数字は、その目的に当てはまるAIの数です。</p>
                 </li>
                 <li>
                     <h3>並び替える</h3>
-                    <p>表の「AI」「開発企業」「国」の見出しを押すと、その順に並び替わります。もう一度押すと逆の順になります。スマホ表示では、結果の上にある「並び替え」から選べます。</p>
+                    <p>表の「AI」「開発企業」「国」の見出しを押すと、その順に並び替わります。もう一度押すと逆の順になります。スマホ表示では、結果の上にある「並び替え」から選べます。結果は50件ずつ表示され、「もっと見る」を押すと続きが出ます。</p>
                 </li>
                 <li>
                     <h3>詳しく見る・使ってみる</h3>
@@ -286,6 +326,9 @@
             if (window.gaOptOut) document.getElementById('gaOptOutNote').hidden = false;
         </script>
     </div>
+
+    <!-- 検索結果がまだ画面の下にあるときだけ出すボタン -->
+    <button type="button" id="jumpBtn" class="jump-btn" hidden></button>
 
     <!-- 詳細ポップアップ -->
     <div id="modal" class="modal" hidden>

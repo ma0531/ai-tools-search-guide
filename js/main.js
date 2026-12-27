@@ -26,6 +26,17 @@ const RENAMED = {
 };
 let favorites = loadFavorites();
 let currentView = 'pc';
+// 結果は50件ずつ表示する（一度に全部出すと、とても長いページになるため）
+const PAGE_SIZE = 50;
+let shownCount = PAGE_SIZE;
+// 最初から付いている「TOP10」のチェックが、まだ使う人に変えられていないか
+let autoTop10 = false;
+// スマホ・タブレットで開いているか（最近のiPadはMacと名乗るので、タッチできるかも見る）
+const IS_TABLET = /iPad|Tablet/i.test(navigator.userAgent)
+    || (/Android/i.test(navigator.userAgent) && !/Mobi/i.test(navigator.userAgent))
+    || (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const IS_HANDHELD = IS_TABLET || /Mobi|Android|iPhone|iPod/i.test(navigator.userAgent);
+const DEFAULT_PLATFORM = IS_HANDHELD ? 'mobile' : 'all';
 
 function platformOf(tool) { return tool.platform || 'both'; }
 
@@ -144,7 +155,7 @@ function detectDevice() {
     const ua = navigator.userAgent;
     let device = 'pc';
     if (/Mobi|Android|iPhone|iPod/i.test(ua) && window.innerWidth <= 820) device = 'mobile';
-    else if (/iPad|Tablet/i.test(ua)) device = 'tablet';
+    else if (IS_TABLET) device = 'tablet';
     setView(device, false);
 }
 
@@ -158,7 +169,23 @@ function setView(device, save = true) {
     // スマホでは「目的で絞り込む」を最初は閉じておく
     const det = document.getElementById('catDetails');
     if (det) det.open = device !== 'mobile' || [...document.querySelectorAll('.category-filter:checked')].length > 0;
-    if (allTools.length) filterTools();
+    // 料金・日本語・端末の条件は、PCでは常に開き、スマホ・タブレットでは最初は閉じておく
+    document.getElementById('condDetails').open = device === 'pc';
+    openDefaultGroups();
+    if (allTools.length) renderResults();
+}
+
+// スマホ表示では、チェックが入っている目的の見出しだけを開いておく
+function openDefaultGroups() {
+    document.querySelectorAll('.cat-group').forEach(g =>
+        setGroupOpen(g, currentView !== 'mobile' || !!g.querySelector('.category-filter:checked')));
+}
+function setGroupOpen(group, open) {
+    group.classList.toggle('open', open);
+    const btn = group.querySelector('.cat-group-title');
+    // PC・タブレットではただの見出し（いつも開いている）なので、押せないようにする
+    btn.disabled = currentView !== 'mobile';
+    btn.setAttribute('aria-expanded', open);
 }
 
 // ==========================================
@@ -213,7 +240,7 @@ function saveFavorites() {
 function toggleFavorite(name) {
     favorites.has(name) ? favorites.delete(name) : favorites.add(name);
     saveFavorites();
-    filterTools();
+    renderResults();   // 「もっと見る」で開いた件数は保つ
     if (!document.getElementById('modal').hidden) openModal(name);
 }
 
@@ -242,7 +269,7 @@ function loadTools() {
 }
 
 function startApp() {
-    document.getElementById('toolTotal').textContent = META.total;
+    document.getElementById('toolTotal').textContent = META.total.toLocaleString('en-US');
     document.getElementById('favCount').textContent = favorites.size;
     updateFilterCounts();
     applyStateFromUrl();
@@ -290,8 +317,24 @@ function updateFilterCounts() {
 // イベント
 // ==========================================
 function setupEventListeners() {
-    document.getElementById('searchInput').addEventListener('input', filterTools);
-    document.querySelectorAll('.category-filter').forEach(cb => cb.addEventListener('change', filterTools));
+    document.getElementById('searchInput').addEventListener('input', () => { syncAutoTop10(); filterTools(); });
+    document.querySelectorAll('.category-filter').forEach(cb => cb.addEventListener('change', () => { autoTop10 = false; filterTools(); }));
+    document.querySelectorAll('.cat-group-title').forEach(b => b.addEventListener('click', () => {
+        const g = b.closest('.cat-group');
+        setGroupOpen(g, !g.classList.contains('open'));
+    }));
+    document.getElementById('moreBtn').addEventListener('click', showMore);
+    document.getElementById('jumpBtn').addEventListener('click', () => {
+        const r = document.querySelector('.results-area');
+        r.scrollIntoView({ block: 'start' });
+        r.focus({ preventScroll: true });
+    });
+    document.getElementById('deviceAllBtn').addEventListener('click', () => {
+        document.querySelector('input[name="platform"][value="all"]').checked = true;
+        filterTools();
+    });
+    window.addEventListener('scroll', updateJumpButton, { passive: true });
+    window.addEventListener('resize', updateJumpButton);
     document.querySelectorAll('input[name="pricing"], input[name="japanese"], input[name="platform"]').forEach(r => r.addEventListener('change', filterTools));
     document.getElementById('noSignupFilter').addEventListener('change', filterTools);
     document.getElementById('favFilter').addEventListener('change', filterTools);
@@ -415,28 +458,92 @@ function announce(text) {
     announceTimer = setTimeout(() => { live.textContent = ''; setTimeout(() => live.textContent = text, 50); }, 600);
 }
 
+// 言葉で探すときは、最初から付いている「TOP10」のチェックを外してすべてのAIから探す
+// （付いたままだと「文字起こし」などが0件になってしまう）。言葉を消したら元に戻す
+function syncAutoTop10() {
+    if (!autoTop10) return;
+    const cb = document.querySelector(`.category-filter[value="${TOP10_CAT}"]`);
+    cb.checked = !document.getElementById('searchInput').value.trim();
+}
+
+// 条件が変わったとき：最初の50件から表示し直す
 function filterTools() {
+    shownCount = PAGE_SIZE;
+    renderResults();
+}
+
+function showMore() {
+    const before = shownCount;
+    shownCount += PAGE_SIZE;
+    const tools = getFilteredAndSortedTools();
+    const mobile = currentView === 'mobile';
+    const box = document.getElementById(mobile ? 'cardList' : 'tableBody');
+    box.insertAdjacentHTML('beforeend', tools.slice(before, shownCount).map(mobile ? createCard : createRow).join(''));
+    updateMoreButton(tools.length);
+    // キーボードや読み上げで使う人が、続きの1件目から読めるようにする
+    const next = box.children[before] && box.children[before].querySelector('.name-link');
+    if (next) next.focus({ preventScroll: true });
+}
+
+function updateMoreButton(total) {
+    const btn = document.getElementById('moreBtn');
+    const rest = total - shownCount;
+    btn.hidden = rest <= 0;
+    if (rest > 0) btn.textContent = T().more(Math.min(PAGE_SIZE, rest), rest.toLocaleString('en-US'));
+}
+
+// 「〇件の結果を見る」ボタン：検索結果が画面より下にあるときだけ出す
+function updateJumpButton() {
+    const top = document.querySelector('.results-area').getBoundingClientRect().top;
+    document.getElementById('jumpBtn').hidden = top < window.innerHeight - 120;
+}
+
+// 折りたたんだ条件・目的の見出しに、今選んでいる内容を出す
+function updateSummaries() {
+    const s = getState(), c = T().cond, on = [];
+    if (s.pricing !== 'all') on.push(c.pricing[s.pricing]);
+    if (s.japanese !== 'all') on.push(c.japanese[s.japanese]);
+    if (s.platform !== 'all') on.push(c.platform[s.platform]);
+    if (s.noSignup) on.push(c.noSignup);
+    if (s.fav) on.push(c.fav);
+    document.getElementById('condSummary').textContent = on.length ? on.join(T().catSep) : c.none;
+    document.querySelectorAll('.cat-group').forEach(g => {
+        const n = g.querySelectorAll('.category-filter:checked').length;
+        g.querySelector('.cat-group-picked').textContent = n ? c.picked(n) : '';
+    });
+    const hint = document.getElementById('deviceHint');
+    hint.hidden = !(IS_HANDHELD && s.platform === 'mobile');
+    hint.querySelector('.device-hint-text').textContent = T().deviceHint;
+    document.getElementById('deviceAllBtn').textContent = T().deviceAll;
+}
+
+function renderResults() {
+    updateSummaries();
     // TOP10以外を表示するときは、先に全件のデータを読み込んでから表示し直す
     if (needsFull()) {
         document.getElementById('resultCount').textContent = '…';
-        ensureFull().then(filterTools).catch(showLoadError);
+        ensureFull().then(renderResults).catch(showLoadError);
         return;
     }
     const tools = getFilteredAndSortedTools();
     announce(T().announce(tools.length));
     updateNotices(getState().cats);
-    document.getElementById('resultCount').textContent = tools.length;
+    const total = tools.length.toLocaleString('en-US');
+    document.getElementById('resultCount').textContent = total;
+    document.getElementById('jumpBtn').textContent = T().jump(total);
     document.getElementById('noResults').hidden = tools.length !== 0;
 
     const tbody = document.getElementById('tableBody');
     const cards = document.getElementById('cardList');
     if (currentView === 'mobile') {
         tbody.innerHTML = '';
-        cards.innerHTML = tools.map(createCard).join('');
+        cards.innerHTML = tools.slice(0, shownCount).map(createCard).join('');
     } else {
         cards.innerHTML = '';
-        tbody.innerHTML = tools.map(createRow).join('');
+        tbody.innerHTML = tools.slice(0, shownCount).map(createRow).join('');
     }
+    updateMoreButton(tools.length);
+    updateJumpButton();
 }
 
 // 文中の改行（\n）を<br>にして表示する（エスケープ後に変換するので安全）
@@ -505,17 +612,20 @@ function applyStateFromUrl() {
     // 条件を指定していないURL（ふつうにトップページを開いたとき）は、TOP10にチェックを入れた状態で始める
     const hasCondition = ['q', 'cat', 'price', 'jp', 'device', 'nosign', 'all'].some(k => p.get(k));
     if (!hasCondition) cats = [TOP10_CAT];
+    autoTop10 = !hasCondition;
     document.querySelectorAll('.category-filter').forEach(cb => cb.checked = cats.includes(cb.value));
     if (cats.length) document.getElementById('catDetails').open = true;
     const price = p.get('price');
     if (price) { const r = document.querySelector(`input[name="pricing"][value="${price}"]`); if (r) r.checked = true; }
     const jp = p.get('jp');
     if (jp) { const r = document.querySelector(`input[name="japanese"][value="${jp}"]`); if (r) r.checked = true; }
-    const device = p.get('device');
+    // スマホ・タブレットで開いたときは「スマホで使用可能」から始める（共有されたURLでは、そのURLの条件に従う）
+    const device = p.get('device') || (hasCondition ? 'all' : DEFAULT_PLATFORM);
     if (device) { const r = document.querySelector(`input[name="platform"][value="${device}"]`); if (r) r.checked = true; }
     document.getElementById('noSignupFilter').checked = p.get('nosign') === '1';
     const sort = p.get('sort');
     if (sort) { const [k, d] = sort.split(':'); if (['name', 'company', 'country'].includes(k)) setSort(k, d === 'desc' ? 'desc' : 'asc'); }
+    openDefaultGroups();
 }
 
 // ==========================================
@@ -525,10 +635,11 @@ function resetFilters() {
     document.getElementById('searchInput').value = '';
     // リセットすると、トップページを開いたときと同じ「TOP10にチェック」の状態に戻る
     document.querySelectorAll('.category-filter').forEach(cb => cb.checked = cb.value === TOP10_CAT);
+    autoTop10 = true;
+    openDefaultGroups();
     document.querySelector('input[name="pricing"][value="all"]').checked = true;
     document.querySelector('input[name="japanese"][value="all"]').checked = true;
-    const pfAll = document.querySelector('input[name="platform"][value="all"]');
-    if (pfAll) pfAll.checked = true;
+    document.querySelector(`input[name="platform"][value="${DEFAULT_PLATFORM}"]`).checked = true;
     document.getElementById('noSignupFilter').checked = false;
     document.getElementById('favFilter').checked = false;
     history.replaceState(null, '', location.pathname + (isEn() && new URLSearchParams(location.search).get('lang') ? '?lang=en' : ''));
@@ -715,8 +826,10 @@ document.addEventListener('click', e => {
     }
     const cb = [...document.querySelectorAll('.category-filter')].find(c => c.value === cat);
     if (cb) cb.checked = true;
+    autoTop10 = false;
     const det = document.getElementById('catDetails');
     if (det) det.open = true;
+    openDefaultGroups();
     closeModal();
     filterTools();
     document.querySelector('.results-area').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -913,6 +1026,14 @@ const I18N = {
         dt: { company: '開発企業', jp: '日本語対応', pf: '使用可能な端末', cats: 'できること', str: '強み', limit: '無料の範囲' },
         tipsTitle: '使うときのポイント', officialSite: '公式サイトを開く', newTab: '（新しいタブ）',
         trialTip: '無料で使えるのはお試し期間・お試し分だけです。有料プランへの自動更新に注意しましょう。',
+        more: (n, rest) => `▼ もっと見る（次の${n}件 ／ 残り${rest}件）`, jump: n => `↓ ${n}件の結果を見る`,
+        deviceHint: '📱 スマホで使えるAIだけを表示しています。', deviceAll: 'PC専用のAIも表示する',
+        cond: {
+            pricing: { free: '完全無料', freemium: '無料枠あり', trial: 'トライアル' },
+            japanese: { o: '日本語◯', a: '日本語△', x: '日本語×' },
+            platform: { pc: 'PCで使える', mobile: 'スマホで使える' },
+            noSignup: '登録不要', fav: 'お気に入り', none: '指定なし', picked: n => `${n}つ選択中`
+        },
         announce: n => `検索結果 ${n}件`, catSep: '、',
         date: d => `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`, unknown: '不明',
         copied: '✅ コピーしました', share: '🔗 この条件をURLでコピー', copyPrompt: 'このURLをコピーしてください'
@@ -929,6 +1050,14 @@ const I18N = {
         dt: { company: 'Developer', jp: 'Japanese', pf: 'Devices', cats: 'What it does', str: 'Strengths', limit: 'Free usage' },
         tipsTitle: 'Tips for using it', officialSite: 'Open official site', newTab: ' (new tab)',
         trialTip: 'Only the trial period or trial credits are free. Watch out for automatic renewal to a paid plan.',
+        more: (n, rest) => `▼ Show ${n} more (${rest} left)`, jump: n => `↓ See ${n} result${n === '1' ? '' : 's'}`,
+        deviceHint: '📱 Showing only AI that works on phones.', deviceAll: 'Include PC-only AI',
+        cond: {
+            pricing: { free: 'Completely free', freemium: 'Free tier', trial: 'Trial' },
+            japanese: { o: 'Japanese ◯', a: 'Japanese △', x: 'Japanese ×' },
+            platform: { pc: 'Works on PC', mobile: 'Works on phones' },
+            noSignup: 'No sign-up', fav: 'Favorites', none: 'None', picked: n => `${n} selected`
+        },
         announce: n => `${n} results`, catSep: ', ',
         date: d => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }), unknown: 'Unknown',
         copied: '✅ Copied', share: '🔗 Copy link to these filters', copyPrompt: 'Copy this URL'
@@ -1241,7 +1370,7 @@ function labelOf(sel) { const i = document.querySelector(sel); return i ? i.clos
 const EN_TEXT = {
     title: 'AI Site Finder | Compare 1,000 AI tools by purpose',
     heroTitle: 'AI Site<br class="sp-br"> Finder',
-    heroSub: n => `Just pick your goals and wishes.<br class="sp-br"> Find your AI partner among <strong id="toolTotal">${n}</strong> AI sites!!`,
+    heroSub: n => `Just pick your goals and wishes.<br class="sp-br"> Find your AI partner among <strong id="toolTotal">${n}</strong> AI sites!`,
     notices: {
         medical: '🏥 Medical and healthcare AI is for reference only. <strong>It is not a substitute for a doctor\'s diagnosis.</strong> Please see a medical professional if you are concerned about your health.',
         consult: '💬 AI can be a casual conversation partner, but if you are struggling, please also reach out to people and support services in your area.'
@@ -1262,10 +1391,10 @@ const EN_TEXT = {
     howto: `
         <h2>📖 How to use this site</h2>
         <ol class="howto-steps">
-            <li><h3>Search by keyword</h3><p>Type in the search box at the top and results are filtered instantly. Besides AI names, you can search by country, company or what it does, such as "China", "Google", "subtitles" or "free".</p></li>
-            <li><h3>Narrow down with filters</h3><p><strong>Price</strong> lets you choose completely free tools, tools usable within a free tier (with limits), or tools usable only during a free trial. <strong>Japanese support</strong> lets you choose ◯ (Japanese interface), △ (English interface, but works in Japanese) or × (mainly English). <strong>Devices</strong> lets you choose tools that work on PC or on phones (tools that work on both appear in either). <strong>Other</strong> shows tools you can try without signing up, or only your favorites.</p></li>
-            <li><h3>Choose by purpose</h3><p>Check what you want to do, such as "Image Generation", "Video Creation" or "Excel & Office Work". If you check several, only tools that match all of them are shown (for example, "Speech Recognition" + "Japanese-Focused" shows transcription tools that are strong in Japanese). The rankings are the exception: checking both "Top 10" and "#11–30" shows the tools in either ranking. The page opens with "👑 Top 10 Most-Used AI Sites" checked. Change the checkboxes to look for other purposes, or uncheck everything to see all tools. The number next to each item is how many tools match.</p></li>
-            <li><h3>Sort</h3><p>Click the "AI", "Developer" or "Country" headings in the table to sort. Click again to reverse the order. On phones, use the "Sort" menu above the results.</p></li>
+            <li><h3>Search by keyword</h3><p>Type in the search box at the top and results are filtered instantly. Besides AI names, you can search by country, company or what it does, such as "China", "Google", "subtitles" or "free". When you type, the "Top 10" box checked at the start is cleared automatically so that all AI tools are searched.</p></li>
+            <li><h3>Narrow down with filters</h3><p>On phones and tablets, tap "Filter by price, Japanese support and device" to open these filters. <strong>Price</strong> lets you choose completely free tools, tools usable within a free tier (with limits), or tools usable only during a free trial. <strong>Japanese support</strong> lets you choose ◯ (Japanese interface), △ (English interface, but works in Japanese) or × (mainly English). <strong>Devices</strong> lets you choose tools that work on PC or on phones (tools that work on both appear in either); on a phone or tablet, "Works on phones" is selected at the start. <strong>Other</strong> shows tools you can try without signing up, or only your favorites.</p></li>
+            <li><h3>Choose by purpose</h3><p>Purposes are grouped under five headings (in phone view, tap a heading to open it). Check what you want to do, such as "Image Generation", "Video Creation" or "Excel & Office Work". If you check several, only tools that match all of them are shown (for example, "Speech Recognition" + "Japanese-Focused" shows transcription tools that are strong in Japanese). The rankings are the exception: checking both "Top 10" and "#11–30" shows the tools in either ranking. The page opens with "👑 Top 10 Most-Used AI Sites" checked. Change the checkboxes to look for other purposes, or uncheck everything to see all tools. The number next to each item is how many tools match.</p></li>
+            <li><h3>Sort</h3><p>Click the "AI", "Developer" or "Country" headings in the table to sort. Click again to reverse the order. On phones, use the "Sort" menu above the results. Results appear 50 at a time; press "Show more" for the rest.</p></li>
             <li><h3>See details and try it</h3><p>Click an AI's name to see what it can do and tips for using it. "Open →" opens the official site in a new tab.</p></li>
             <li><h3>Save favorites</h3><p>Click ☆ next to an AI's name to turn it into ★ and save it as a favorite. Favorites are stored in this browser, so they will still be there next time (they are not shared with other browsers or phones).</p></li>
             <li><h3>Save or share your filters</h3><p>"🔗 Copy link to these filters" copies your current filters as a URL. Bookmark it or send it to others. "Reset filters and sorting" returns everything to the start.</p></li>
@@ -1283,7 +1412,7 @@ function applyStaticText() {
     // 上部
     swapTextNodes(document.querySelector('.last-updated'), ['Last updated: ']);
     if (window._lastDate) document.getElementById('lastUpdated').textContent = T().date(window._lastDate);
-    swapTextNodes(document.querySelector('.ai-disclaimer'), ['⚠️This site was created with generative AI and may contain inaccurate information.⚠️']);
+    swapTextNodes(document.querySelector('.ai-disclaimer'), ['⚠️ This site was created with generative AI and may contain inaccurate information.']);
     swapTextNodes(document.querySelector('.howto-link'), [' How to use this site']);
     [['mobile', 'Phone'], ['tablet', 'Tablet'], ['pc', 'PC']].forEach(([d, label]) => {
         const b = document.getElementById('btn-' + d);
@@ -1296,14 +1425,14 @@ function applyStaticText() {
 
     // タイトル
     swapHTML(document.querySelector('.hero-title .marker'), EN_TEXT.heroTitle);
-    const n = META.total || (document.getElementById('toolTotal') || {}).textContent || '';
+    const n = (META.total && META.total.toLocaleString('en-US')) || (document.getElementById('toolTotal') || {}).textContent || '';
     swapHTML(document.querySelector('.hero-sub'), EN_TEXT.heroSub(n));
-    const tt = document.getElementById('toolTotal'); if (tt && META.total) tt.textContent = META.total;
+    const tt = document.getElementById('toolTotal'); if (tt && META.total) tt.textContent = META.total.toLocaleString('en-US');
 
     // 検索・絞り込み
     const input = document.getElementById('searchInput');
-    swapAttr(input, 'placeholder', 'Search by country, company, category and more');
-    swapAttr(input, 'aria-label', 'Keyword search');
+    swapAttr(input, 'placeholder', 'e.g. transcription, translation, video');
+    swapAttr(input, 'aria-label', 'Keyword search (by purpose, AI name, country or company)');
     swapAttr(document.querySelector('.search-area'), 'aria-label', 'Search and filter AI tools');
     const titles = { '料金タイプ': 'Price', '日本語対応': 'Japanese support', '使用可能な端末': 'Devices', 'その他': 'Other' };
     document.querySelectorAll('.filter-group .filter-title').forEach(h => {
@@ -1327,6 +1456,9 @@ function applyStaticText() {
         swapTextNodes(cb.closest('label'), [' ' + (CATEGORY_EN[cb.value] || cb.value) + ' ']);
     });
     swapAttr(document.querySelector('.filters'), 'aria-label', 'Filter by purpose (you can choose several)');
+    swapTextNodes(document.querySelector('.cond-title'), ['Filter by price, Japanese support and device']);
+    const groupsEn = { start: '👑 Start here', ask: '🔍 Research & advice', make: '🎨 Create', work: '💼 Work & study', dev: '💻 Development & specialist' };
+    document.querySelectorAll('.cat-group').forEach(g => swapHTML(g.querySelector('.cat-group-name'), groupsEn[g.dataset.group]));
     swapTextNodes(document.querySelector('.summary-left'), ['Filter by purpose ']);
     swapTextNodes(document.getElementById('guideBtn'), [' Categories explained']);
     swapTextNodes(document.querySelector('.ai-warning'), [' Using AI safely: never enter personal data / respect copyright / answers may be wrong (hallucinations)']);
