@@ -36,6 +36,9 @@ const L = isEn ? {
     official: '公式サイトを開く', pricing: '公式の料金ページ', newTab: '（新しいタブ）', typeHere: 'メッセージを入力…'
 };
 
+// 名前が変わったAI（以前の名前のURLでも開けるように）
+const RENAMED = { 'Cursor': 'Grok Build（旧Cursor）', 'Le Chat': 'Mistral Vibe（旧Le Chat）' };
+
 function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
@@ -72,13 +75,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const main = document.getElementById('detail');
     main.innerHTML = `<p class="detail-loading">${L.loading}</p>`;
-    const name = new URLSearchParams(location.search).get('ai') || '';
+    const asked = new URLSearchParams(location.search).get('ai') || '';
+    const name = RENAMED[asked] || asked;
 
     Promise.all([getJSON('data/details.json'), findTool(name)])
         .then(([data, tool]) => {
             const d = data.tools[name];
             if (!d || !tool) throw new Error('not found: ' + name);
-            render(main, tool, d, data.lastChecked);
+            render(main, tool, d, d.checked || data.lastChecked);
         })
         .catch(err => {
             console.error(err);
