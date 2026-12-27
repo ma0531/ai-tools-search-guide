@@ -310,6 +310,10 @@ function setupEventListeners() {
         if (e.target.closest('[data-close]')) closeModal();
     });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+    // 詳細ページから「戻る」で帰ってきたとき、開いていたポップアップが残らないように閉じる
+    // （ブラウザは離れる直前の画面をそのまま復元するため）
+    window.addEventListener('pagehide', closeModal);
+    window.addEventListener('pageshow', e => { if (e.persisted) closeModal(); });
 }
 
 // ==========================================
