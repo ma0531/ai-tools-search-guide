@@ -1,0 +1,3074 @@
+{
+  "lastChecked": "2026-12-18",
+  "tools": {
+    "ChatGPT": {
+      "summary": "The world's most-used chat AI, developed by OpenAI. This all-rounder handles writing, images, voice conversation, research and coding, and stands out for how many outside apps it connects to.",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "There are personal plans (Free, Go, Plus, Pro) and company plans (Business, Enterprise)."
+      },
+      "unique": [
+        {
+          "title": "Use outside apps within the chat",
+          "text": "Call up and control apps such as Canva, Spotify, PowerPoint and Excel from the ChatGPT screen. It connects to more apps than other AIs do."
+        },
+        {
+          "title": "Dots (an assistant that thinks ahead)",
+          "text": "Available on Plus and above. It brings you information and suggestions based on your interests and schedule before you ask."
+        },
+        {
+          "title": "Study mode",
+          "text": "A mode for studying. Instead of giving the answer right away, it asks questions that lead you to understand it yourself."
+        },
+        {
+          "title": "Automatic work at set times (scheduled tasks)",
+          "text": "Ask something like \"Every morning at 7, sum up today's news in 3 lines\" and it runs at the set time and notifies you (paid plans)."
+        },
+        {
+          "title": "Codex (coding done for you)",
+          "text": "An AI agent that can write, fix and test programs for you. You can try it a little on the free plan too."
+        }
+      ],
+      "models": [
+        {
+          "name": "GPT-6 Luna",
+          "plan": "Free and up",
+          "text": "A fast, light model. Good for everyday questions and writing."
+        },
+        {
+          "name": "GPT-6.2 Sol",
+          "plan": "Plus and up",
+          "text": "A high-performance model released in November 2026. It is tuned for everyday conversation and is better at reading fine details in photos and following web search instructions."
+        },
+        {
+          "name": "GPT-6.2 Astra",
+          "plan": "Plus and up (most on Pro)",
+          "text": "The top reasoning model. Good for specialist research and hard problems."
+        },
+        {
+          "name": "GPT-5.6 Luna",
+          "plan": "Work and Codex",
+          "text": "A model from the previous generation. GPT-5.6 Sol and Terra ended on December 23, 2026, and only Luna remains available in Work and Codex."
+        }
+      ],
+      "modelNote": "Switch models from the model name at the top of the screen. Names and the plans that include them change often.",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "¥0",
+          "who": "Personal",
+          "text": "You can use GPT-6 Luna. Image creation, voice conversation and Deep Research can also be tried with usage limits."
+        },
+        {
+          "name": "Go",
+          "price": "¥1,400/month",
+          "who": "Personal",
+          "text": "More usage than the free plan. Ads may be shown."
+        },
+        {
+          "name": "Plus",
+          "price": "¥3,000/month",
+          "who": "Personal",
+          "text": "High-performance models, more Deep Research, projects, plugins, Dots and more."
+        },
+        {
+          "name": "Pro",
+          "price": "From ¥16,800/month (3 levels)",
+          "who": "Personal",
+          "text": "The top model and the highest usage. Includes monthly API credits."
+        },
+        {
+          "name": "Business",
+          "price": "¥3,050 per person/month (billed yearly) or ¥3,850 (billed monthly)",
+          "who": "Business",
+          "text": "A company plan for 2 or more people, with admin features."
+        },
+        {
+          "name": "Enterprise",
+          "price": "Contact sales",
+          "who": "Business",
+          "text": "For large companies."
+        }
+      ],
+      "priceNote": "Yen prices are those shown on the official pricing page for Japan (as of October–November 2026). The amount may differ if you pay inside the app.",
+      "pricingUrl": "https://chatgpt.com/pricing",
+      "marks": [
+        {
+          "at": "top",
+          "label": "Model name: press to switch models"
+        },
+        {
+          "at": "plus",
+          "label": "+: add files and images, or use tools such as Deep Research"
+        },
+        {
+          "at": "input",
+          "label": "Input box: write what you want in ordinary sentences"
+        },
+        {
+          "at": "mic",
+          "label": "Microphone: speak to type, or have a voice conversation"
+        }
+      ],
+      "steps": [
+        "Open chatgpt.com or install the phone app. You can try it a little without logging in.",
+        "Write what you want in the box at the bottom in ordinary sentences and send it (for example, \"Give me 3 versions of an opening greeting for next week's meeting\").",
+        "To have it read a document, add a PDF or image with \"+\".",
+        "If the answer is not right, keep asking: \"make it shorter\" or \"put it in a table\".",
+        "Put work you do often into a \"project\" so you do not have to add the same files and instructions every time."
+      ],
+      "cautions": [
+        "Custom GPTs, which let you make your own ChatGPT, ended on December 11, 2026. Use \"plugins\" and \"projects\" instead.",
+        "The free plan has usage limits when it is busy or when you use it a lot.",
+        "The Go plan may show ads.",
+        "Check important information against its sources or official sites."
+      ],
+      "sources": [
+        {
+          "label": "Model release notes (OpenAI Help)",
+          "url": "https://help.openai.com/en/articles/9624314-model-release-notes"
+        },
+        {
+          "label": "ChatGPT official pricing page",
+          "url": "https://chatgpt.com/pricing"
+        },
+        {
+          "label": "ChatGPT plan prices compared in yen (Zenken AI, Japanese)",
+          "url": "https://ai.zenken.co.jp/post/chatgpt-plan-comparison/"
+        },
+        {
+          "label": "End of custom GPTs and how to migrate (OpenAI Help)",
+          "url": "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq"
+        },
+        {
+          "label": "GPT-6.2 Sol rollout and planned end of GPT-5.6 Sol (9to5Mac)",
+          "url": "https://9to5mac.com/2026/11/23/chatgpt-expands-gpt-6-2-sol-as-openai-sets-retirement-date-for-two-models/"
+        }
+      ],
+      "checked": "2026-12-27"
+    },
+    "Google Gemini": {
+      "summary": "An AI developed by Google. Its biggest feature is its connection to Google services such as Gmail, Drive, Calendar, Maps and YouTube. It is also good at editing images and making video.",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "There are personal plans (Free, Google AI Plus, Pro, Ultra) and company plans (Gemini with Google Workspace, Gemini Enterprise)."
+      },
+      "unique": [
+        {
+          "title": "Works with Google services",
+          "text": "It can answer using information from Gmail, Google Drive, Calendar, Maps and YouTube. You can ask things like \"Sum up the travel booking emails I got last week\"."
+        },
+        {
+          "title": "Natural image editing with Nano Banana",
+          "text": "It is good at natural edits, such as changing only part of a photo, or changing clothes or background while keeping the person's look."
+        },
+        {
+          "title": "Audio explanations in Gemini Notebook",
+          "text": "Give it documents and it makes audio in which two people explain the content in conversation, like a radio show."
+        },
+        {
+          "title": "Gemini Live (talk while showing your camera or screen)",
+          "text": "Ask for advice by voice while showing your phone's camera or screen."
+        },
+        {
+          "title": "Storage included",
+          "text": "Paid plans come with storage (400GB and up) that you can also use for Gmail and Google Photos."
+        }
+      ],
+      "models": [
+        {
+          "name": "Gemini Helium",
+          "plan": "Google AI Plus and up",
+          "text": "The model available on the Plus plan. Good for everyday conversation and research."
+        },
+        {
+          "name": "Gemini Neon",
+          "plan": "Google AI Pro and up",
+          "text": "A model with a good balance of performance and speed."
+        },
+        {
+          "name": "Gemini Carbon",
+          "plan": "Google AI Ultra",
+          "text": "The top model. Good for difficult analysis and reading long documents. On Pro, you can use it in AI Mode in Google Search."
+        },
+        {
+          "name": "Nano Banana / Veo",
+          "plan": "Free and up (limits depend on plan)",
+          "text": "Nano Banana is the model for creating and editing images, and Veo is for creating video."
+        }
+      ],
+      "modelNote": "On the free plan, the model is chosen automatically. Names and the plans that include them change often.",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "¥0",
+          "who": "Personal",
+          "text": "Image creation and editing, Deep Research, Gemini Live, Canvas and more. 15GB of storage."
+        },
+        {
+          "name": "Google AI Plus",
+          "price": "¥725/month",
+          "who": "Personal",
+          "text": "2 times the free plan's usage, video generation, use in Gmail, and 400GB of storage."
+        },
+        {
+          "name": "Google AI Pro",
+          "price": "¥2,900/month",
+          "who": "Personal",
+          "text": "4 times the free plan's usage, use in Gmail and Docs, and 5TB of storage."
+        },
+        {
+          "name": "Google AI Ultra",
+          "price": "¥14,500/month or ¥32,000/month",
+          "who": "Personal",
+          "text": "5 or 20 times Pro's usage, early access to the latest features, and 20TB of storage or more."
+        },
+        {
+          "name": "Gemini with Google Workspace",
+          "price": "$14 per person/month",
+          "who": "Business",
+          "text": "Use Gemini in your company's Gmail, Docs and more."
+        },
+        {
+          "name": "Gemini Enterprise",
+          "price": "$30 per person/month",
+          "who": "Business",
+          "text": "AI for companies that connects with internal data."
+        }
+      ],
+      "priceNote": "Personal prices are the yen prices on the official page for Japan (checked December 2026). Business prices are in US dollars.",
+      "pricingUrl": "https://gemini.google/subscriptions/",
+      "marks": [
+        {
+          "at": "top",
+          "label": "Mode: choose \"Auto\", Deep Research and more"
+        },
+        {
+          "at": "plus",
+          "label": "+: add files, photos or documents from Google Drive"
+        },
+        {
+          "at": "input",
+          "label": "Input box: write your question in \"Ask Gemini\""
+        },
+        {
+          "at": "mic",
+          "label": "Microphone / Live: talk by voice (you can also show your camera or screen)"
+        }
+      ],
+      "steps": [
+        "Open gemini.google.com or install the phone app, then sign in with your Google account.",
+        "Write a question or request in the input box and send it.",
+        "To make an image, ask \"make an image of ...\". To fix a photo, add it and ask something like \"make the background a blue sky\".",
+        "To use information from Gmail or Drive, turn on the connection under \"Apps\" in the settings.",
+        "For thorough research, choose \"Deep Research\" from the tools and it writes a research report."
+      ],
+      "cautions": [
+        "Connecting Gmail and other services means the AI reads your personal information. Check in the settings how much you connect.",
+        "Paid plans are billed as a Google One subscription.",
+        "Images you make contain an invisible mark (SynthID) showing they were made with AI."
+      ],
+      "sources": [
+        {
+          "label": "Gemini official plans page",
+          "url": "https://gemini.google/subscriptions/"
+        },
+        {
+          "label": "Gemini official site (feature overview)",
+          "url": "https://gemini.google/overview/"
+        }
+      ],
+      "checked": "2026-12-27"
+    },
+    "Claude": {
+      "summary": "An AI developed by Anthropic. It is strong at reading long documents, natural and careful writing, and coding. Its Artifacts feature creates working apps and diagrams beside the chat.",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "There are personal plans (Free, Pro, Max, Ultra) and company plans (Team, Enterprise)."
+      },
+      "unique": [
+        {
+          "title": "Artifacts (what you make runs on the spot)",
+          "text": "Ask \"make a household budget app\" or \"turn this table into a chart\", and a working app or chart appears beside the chat. You can also share it with a link."
+        },
+        {
+          "title": "Claude Code (hand over whole coding tasks)",
+          "text": "An AI agent that can take on everything from writing and fixing programs to testing them (Pro and up)."
+        },
+        {
+          "title": "Works inside Chrome, Excel and Word",
+          "text": "Claude in Chrome helps you operate the browser, and the Microsoft 365 version works inside Excel, Word and PowerPoint (Pro and up)."
+        },
+        {
+          "title": "Make slides, documents and designs",
+          "text": "Use Claude Slides, Docs and Design to make presentation slides, documents and designs. They are available on the free plan too."
+        },
+        {
+          "title": "Keep documents and instructions together in projects",
+          "text": "Put documents you use often and instructions such as \"answer like this\" into a project, and you need not explain every time."
+        }
+      ],
+      "models": [
+        {
+          "name": "Haiku",
+          "plan": "Free and up",
+          "text": "The fastest and lightest model. Good for simple questions and short text."
+        },
+        {
+          "name": "Sonnet",
+          "plan": "Free and up",
+          "text": "The main model for everyday use, with a good balance of performance and speed. It was updated to the new Sonnet 5.6 on December 21, 2026."
+        },
+        {
+          "name": "Opus",
+          "plan": "Pro and up",
+          "text": "A high-performance model. Good for difficult analysis, long text and complex programs. It was updated to the new Opus 5.6 on December 21, 2026."
+        },
+        {
+          "name": "Fable (Mythos series)",
+          "plan": "Pro and up (with usage credits on Pro)",
+          "text": "The top model. On Max and above, you can use it for up to half of your weekly limit."
+        }
+      ],
+      "modelNote": "The official site presents the models without version numbers. Switch from the model name in the input box.",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "$0",
+          "who": "Personal",
+          "text": "You can use Sonnet and Haiku. Includes web search, file creation, artifacts, memory and more. There are 5-hour and weekly limits."
+        },
+        {
+          "name": "Pro",
+          "price": "$20/month ($17/month billed yearly)",
+          "who": "Personal",
+          "text": "Opus and Fable are also available. Includes Claude Code, Research, projects, Claude in Chrome and more."
+        },
+        {
+          "name": "Max",
+          "price": "$100/month",
+          "who": "Personal",
+          "text": "5 times Pro's usage. Includes $100 of API credits each month."
+        },
+        {
+          "name": "Ultra",
+          "price": "$200/month",
+          "who": "Personal",
+          "text": "10 times Pro's usage (per week). Includes $200 of API credits each month. No 5-hour limit once your identity is verified."
+        },
+        {
+          "name": "Team",
+          "price": "$25 per person/month ($20 billed yearly); premium seats $125/month ($100 billed yearly)",
+          "who": "Business",
+          "text": "For 2 to 150 people. Admin features, single sign-on, and by default your input is not used for training."
+        },
+        {
+          "name": "Enterprise",
+          "price": "$20 per person/month plus usage (billed yearly, 20 people or more)",
+          "who": "Business",
+          "text": "Security and admin features for large companies."
+        }
+      ],
+      "priceNote": "The official page shows prices in US dollars, before tax (checked December 2026).",
+      "pricingUrl": "https://claude.com/pricing",
+      "marks": [
+        {
+          "at": "plus",
+          "label": "+: add files, projects and connections to outside services"
+        },
+        {
+          "at": "input",
+          "label": "Input box: write your request"
+        },
+        {
+          "at": "toggle",
+          "label": "Model name: press to switch to Sonnet, Opus and others"
+        },
+        {
+          "at": "mic",
+          "label": "Microphone: talk in voice mode"
+        }
+      ],
+      "steps": [
+        "Open claude.ai and sign up with an email address or Google account.",
+        "Write your request in the input box and send it (for example, attach a PDF and ask \"Tell me 3 things to watch for in this contract\").",
+        "Ask \"make an app for ...\" or \"turn this into a chart\" and an artifact appears on the right.",
+        "Put documents and instructions you use often into a \"project\".",
+        "If you reach the limit, wait until the time shown or consider a paid plan."
+      ],
+      "cautions": [
+        "You need to create an account to use it.",
+        "The free plan has limits on how much you can use every 5 hours and every week.",
+        "Longer conversations reach the limit sooner, so it is best to start a new chat when the topic changes."
+      ],
+      "sources": [
+        {
+          "label": "Claude official pricing page",
+          "url": "https://claude.com/pricing"
+        },
+        {
+          "label": "Claude official site",
+          "url": "https://claude.com/product/overview"
+        }
+      ],
+      "checked": "2026-12-27"
+    },
+    "DeepSeek": {
+      "summary": "An AI developed by the Chinese company DeepSeek. Its biggest feature is strong reasoning that is free on both web and app. The models are also open for anyone to download.",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "Individuals can use the web version and app for free. Companies and developers can use a pay-as-you-go API."
+      },
+      "unique": [
+        {
+          "title": "Even deep thinking is free",
+          "text": "Turn on \"DeepThink\" and it works carefully through hard math and logic problems while showing its thinking. Other companies often charge for this."
+        },
+        {
+          "title": "The models are open (open weights)",
+          "text": "The AI model itself is public, so you can run it on your own PC or company server."
+        },
+        {
+          "title": "Low prices for developers",
+          "text": "Its API costs less than those of other companies, making it popular with developers who want AI in their apps."
+        }
+      ],
+      "models": [
+        {
+          "name": "DeepSeek V4.1 Flash",
+          "plan": "Free",
+          "text": "The latest model used in the app (updated October 2026). It is fast and low-cost, and better at carrying out tasks."
+        },
+        {
+          "name": "DeepSeek V4",
+          "plan": "Free, API",
+          "text": "The previous main model."
+        },
+        {
+          "name": "DeepThink (deep thinking mode)",
+          "plan": "Free",
+          "text": "A mode, not a type of model. When it is on, the AI thinks carefully before answering."
+        }
+      ],
+      "modelNote": "The app switches to newer models automatically.",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "¥0",
+          "who": "Personal",
+          "text": "Both the web version and the app are free. There is no paid plan for individuals."
+        },
+        {
+          "name": "API",
+          "price": "Pay as you go",
+          "who": "Developers / Business",
+          "text": "The price for building DeepSeek into your own app or service."
+        }
+      ],
+      "priceNote": "At busy times you may see \"The server is busy\" and be unable to use it.",
+      "pricingUrl": "https://www.deepseek.com",
+      "marks": [
+        {
+          "at": "top",
+          "label": "New chat: press when you change the topic"
+        },
+        {
+          "at": "input",
+          "label": "Input box: write your question"
+        },
+        {
+          "at": "toggle",
+          "label": "DeepThink / Search: turn on deep thinking or web search"
+        },
+        {
+          "at": "plus",
+          "label": "Clip: attach files or images"
+        }
+      ],
+      "steps": [
+        "Open chat.deepseek.com or install the app, then sign up with an email address or similar.",
+        "Write a question in the input box and send it.",
+        "For hard problems, turn on \"DeepThink\" and it thinks carefully before answering.",
+        "When you need the latest information, turn on \"Search\"."
+      ],
+      "cautions": [
+        "What you enter is stored on servers in China. Do not enter personal or company information.",
+        "Some countries, local governments and companies ban its use for work. Check your workplace rules.",
+        "It may not answer some topics, such as politics."
+      ],
+      "sources": [
+        {
+          "label": "DeepSeek official site",
+          "url": "https://www.deepseek.com"
+        },
+        {
+          "label": "What DeepSeek offers for free (Apidog)",
+          "url": "https://apidog.com/blog/is-deepseek-free/"
+        }
+      ]
+    },
+    "Grok": {
+      "summary": "An AI developed by Elon Musk's xAI. Drawing on posts on X (formerly Twitter), it is strong on what is being talked about right now. It also has Grok Imagine for images and video.",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "Mainly for individuals. Companies and developers can use the API."
+      },
+      "unique": [
+        {
+          "title": "Real-time information from X",
+          "text": "It can sum up the latest topics and public reactions based on posts on X (formerly Twitter)."
+        },
+        {
+          "title": "Grok Imagine (image and video generation)",
+          "text": "Make images and short videos from text or photos."
+        },
+        {
+          "title": "Companions (talk with characters)",
+          "text": "A feature for voice conversations with characters. It is available only in the iPhone app."
+        },
+        {
+          "title": "Heavy (several AIs think together)",
+          "text": "On higher plans, you can use a mode in which several AIs work together on hard problems."
+        },
+        {
+          "title": "Includes the coding AI Grok Build",
+          "text": "Cursor, acquired in August 2026, was renamed Grok Build. One Grok subscription now covers both chat and coding."
+        }
+      ],
+      "models": [
+        {
+          "name": "Grok 4 series",
+          "plan": "Free and up",
+          "text": "Grok's main models. Check the official site for the name of the latest version."
+        },
+        {
+          "name": "Grok Heavy",
+          "plan": "Higher paid plans",
+          "text": "The highest-performing mode, in which several AIs work together to answer."
+        }
+      ],
+      "modelNote": "Model names and plan contents change within short periods.",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "$0",
+          "who": "Personal",
+          "text": "Try chat and image generation with usage limits."
+        },
+        {
+          "name": "Plus",
+          "price": "$8/month",
+          "who": "Personal",
+          "text": "An entry plan that combines Grok Chat, Grok Build and X benefits."
+        },
+        {
+          "name": "Premium",
+          "price": "$30/month",
+          "who": "Personal",
+          "text": "4 times the usage of Plus. Includes the latest models, image and video generation, Grok Bot and more."
+        },
+        {
+          "name": "Super",
+          "price": "$100/month",
+          "who": "Personal",
+          "text": "15 times the usage of Plus. Faster responses at busy times and early access to new features."
+        },
+        {
+          "name": "Ultra",
+          "price": "$200/month",
+          "who": "Personal",
+          "text": "50 times the usage of Plus, the earliest access to new models, and Heavy mode."
+        },
+        {
+          "name": "API",
+          "price": "Pay as you go",
+          "who": "Developers / Business",
+          "text": "The price for building Grok into your own service."
+        }
+      ],
+      "priceNote": "One subscription covers Grok Chat, Grok Build, Grok Bot and X benefits. Using other companies' models in Grok Build costs extra (checked December 2026).",
+      "pricingUrl": "https://grok.com/pricing",
+      "marks": [
+        {
+          "at": "top",
+          "label": "Mode: choose speed, careful thinking and more"
+        },
+        {
+          "at": "plus",
+          "label": "Clip: attach images or files"
+        },
+        {
+          "at": "input",
+          "label": "Input box: write your question (asking \"What are people on X saying?\" also works well)"
+        },
+        {
+          "at": "mic",
+          "label": "Microphone: talk by voice"
+        }
+      ],
+      "steps": [
+        "Open grok.com or install the app, then log in with an X or Google account.",
+        "Write a question in the input box and send it (for example, \"Tell me 5 news stories people are talking about on X today\").",
+        "To make images or video, open \"Imagine\" and describe what you want."
+      ],
+      "cautions": [
+        "Answers based on X posts may contain rumors or false information.",
+        "Avoid uses that hurt people, such as making images of real people.",
+        "Use by people under 18 is restricted."
+      ],
+      "sources": [
+        {
+          "label": "Grok official pricing page",
+          "url": "https://grok.com/pricing"
+        },
+        {
+          "label": "SpaceX combines Grok, Cursor and X into one subscription (Yahoo Finance)",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/spacex-just-rolled-grok-cursor-111541462.html"
+        }
+      ],
+      "checked": "2026-12-27"
+    },
+    "Character.AI": {
+      "summary": "An AI for enjoying conversation with anime and film characters, historical figures and original characters made by other users. You can also create your own.",
+      "for": {
+        "personal": true,
+        "business": false,
+        "text": "A service for personal enjoyment."
+      },
+      "unique": [
+        {
+          "title": "A huge number of characters",
+          "text": "Characters made by users around the world are public, so you can pick one you like and talk with it."
+        },
+        {
+          "title": "Make your own characters",
+          "text": "Just write a name, personality, way of speaking and so on to create an original character."
+        },
+        {
+          "title": "Talk by voice call",
+          "text": "Have spoken conversations with characters, as if on the phone."
+        },
+        {
+          "title": "Stories (choose how the story goes)",
+          "text": "Move a story forward together with characters by picking from choices."
+        }
+      ],
+      "models": [
+        {
+          "name": "Its own model",
+          "plan": "Free and up",
+          "text": "An original model made for enjoying conversation. Its name is not public."
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "¥0",
+          "who": "Personal",
+          "text": "Chat with characters, create characters and more."
+        },
+        {
+          "name": "c.ai+",
+          "price": "About $9.99/month (US estimate)",
+          "who": "Personal",
+          "text": "Priority access at busy times and extra features."
+        }
+      ],
+      "priceNote": "We could not confirm the price of c.ai+ on an official page, so this is an estimate based on news reports.",
+      "pricingUrl": "https://character.ai",
+      "marks": [
+        {
+          "at": "top",
+          "label": "Character name: who you are talking to"
+        },
+        {
+          "at": "input",
+          "label": "Input box: speak to the character"
+        },
+        {
+          "at": "mic",
+          "label": "Phone icon: talk by voice"
+        }
+      ],
+      "steps": [
+        "Open character.ai or install the app, then create an account.",
+        "Choose a character to talk to from search or the recommendations.",
+        "Write something in the input box and the character replies.",
+        "You can also make your own character from \"Create\"."
+      ],
+      "cautions": [
+        "In October 2026 the company filed for bankruptcy protection in the US, a process for rebuilding a company. The service continues but may change. Keep copies of important chats and think carefully before buying a paid plan.",
+        "Since November 2025, people under 18 can no longer chat freely (some features, such as Stories, are available). You may be asked to verify your age.",
+        "What characters say is fiction. It is not the opinion of any real person.",
+        "Set a time limit so that you do not use it for too long."
+      ],
+      "sources": [
+        {
+          "label": "Report on the bankruptcy filing (CBS News)",
+          "url": "https://www.cbsnews.com/news/character-ai-files-bankruptcy-disney-license/"
+        },
+        {
+          "label": "Character.AI official site",
+          "url": "https://character.ai"
+        },
+        {
+          "label": "Explanation of limits for under-18s (Dawiso)",
+          "url": "https://www.dawiso.com/glossary/character-ai-safety-guide"
+        }
+      ],
+      "checked": "2026-12-27"
+    },
+    "Perplexity": {
+      "summary": "An AI search engine that always adds source links to its answers. It checks many websites at once and gives clear summaries with evidence.",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "There are personal plans (Free, Pro, Max) and a company plan (Enterprise)."
+      },
+      "unique": [
+        {
+          "title": "Source links on every answer",
+          "text": "Numbered links show which sites an answer is based on, so you can check the original article right away."
+        },
+        {
+          "title": "Uses AIs from several companies",
+          "text": "It automatically picks the best model for each question from several companies, including ChatGPT, Gemini and Claude. On paid plans you can choose the model yourself."
+        },
+        {
+          "title": "Model Council (compare AI answers)",
+          "text": "Have several AIs answer the same question and compare the results (paid plans)."
+        },
+        {
+          "title": "Perplexity Computer (tasks done for you)",
+          "text": "An AI agent that can take on everything from research to creating documents and apps (Pro and up)."
+        },
+        {
+          "title": "Comet, an AI browser",
+          "text": "A web browser with AI built in. It helps you summarize and operate the page you have open."
+        }
+      ],
+      "models": [
+        {
+          "name": "Chosen automatically",
+          "plan": "Free and up",
+          "text": "It picks a model that suits your question from ChatGPT, Gemini, Claude, NVIDIA Nemotron and others."
+        },
+        {
+          "name": "Choose your model",
+          "plan": "Pro and up",
+          "text": "Choose the model you like and ask your question."
+        },
+        {
+          "name": "Advanced reasoning models",
+          "plan": "Max",
+          "text": "Models for large amounts of data and difficult research."
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "$0",
+          "who": "Personal",
+          "text": "Search with sources. There is a weekly usage limit."
+        },
+        {
+          "name": "Pro",
+          "price": "$17/month (billed yearly)",
+          "who": "Personal",
+          "text": "Deep Research, model choice, more file uploads and Perplexity Computer."
+        },
+        {
+          "name": "Max",
+          "price": "$167/month (billed yearly)",
+          "who": "Personal",
+          "text": "The highest usage, the most advanced models and early access to new features."
+        },
+        {
+          "name": "Enterprise",
+          "price": "See official site",
+          "who": "Business",
+          "text": "Admin features and security for companies."
+        }
+      ],
+      "priceNote": "The official page shows US dollar prices. These are the monthly amounts when billed yearly (checked December 2026).",
+      "pricingUrl": "https://www.perplexity.ai/enterprise/pricing",
+      "marks": [
+        {
+          "at": "top",
+          "label": "Mode: choose ordinary search or in-depth research"
+        },
+        {
+          "at": "plus",
+          "label": "+: add files and choose where to look (web, papers and so on)"
+        },
+        {
+          "at": "input",
+          "label": "Input box: write your question in \"Ask anything\""
+        },
+        {
+          "at": "mic",
+          "label": "Microphone: ask by voice"
+        }
+      ],
+      "steps": [
+        "Open perplexity.ai. You can search without signing up.",
+        "Write what you want to know in the input box and send it (for example, \"Compare ways to lower my electricity bill\").",
+        "Press a number in the answer to open the original article.",
+        "Keep asking and it digs deeper based on the earlier answers."
+      ],
+      "cautions": [
+        "Even with sources, the original article itself may be wrong. Check the linked page for important information."
+      ],
+      "sources": [
+        {
+          "label": "Perplexity official pricing page",
+          "url": "https://www.perplexity.ai/enterprise/pricing"
+        }
+      ]
+    },
+    "Microsoft Copilot": {
+      "summary": "Microsoft's AI. It comes with Windows and Edge and offers free chat, search, image generation and voice conversation. Paid plans also work inside Word and Excel.",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "The free version and Microsoft 365 Premium for individuals are separate from Microsoft 365 Copilot for companies."
+      },
+      "unique": [
+        {
+          "title": "Built into Windows and Edge",
+          "text": "No installation needed. Use it right away from your PC's taskbar or the Edge browser."
+        },
+        {
+          "title": "Works inside Word, Excel and PowerPoint",
+          "text": "On paid plans, AI can draft text in Word, analyze tables in Excel and make slides in PowerPoint."
+        },
+        {
+          "title": "Research and analysis agents",
+          "text": "On paid plans, you can use Researcher, which writes research reports, and Analyst, which analyzes data."
+        },
+        {
+          "title": "Free image generation",
+          "text": "Make images from text even on the free version."
+        }
+      ],
+      "models": [
+        {
+          "name": "OpenAI's GPT models plus Microsoft's own models",
+          "plan": "Free and up",
+          "text": "It switches between them automatically to suit the question. In general you do not choose a model by name."
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "¥0",
+          "who": "Personal",
+          "text": "Chat, search, image generation and voice conversation on the web, Windows and Edge. It does not work inside Office apps."
+        },
+        {
+          "name": "Microsoft 365 Premium",
+          "price": "$19.99/month (US)",
+          "who": "Personal",
+          "text": "Copilot in Word, Excel, PowerPoint and Outlook, Researcher and Analyst, plus the Office apps and storage."
+        },
+        {
+          "name": "Microsoft 365 Copilot",
+          "price": "See official site",
+          "who": "Business",
+          "text": "Copilot for companies, which can use information from work email, files and meetings."
+        }
+      ],
+      "priceNote": "Check the official site for prices in your country.",
+      "pricingUrl": "https://www.microsoft.com/microsoft-365/copilot",
+      "marks": [
+        {
+          "at": "top",
+          "label": "Conversation style: quick answers, careful thinking (Think Deeper) and more"
+        },
+        {
+          "at": "plus",
+          "label": "+: add images or files"
+        },
+        {
+          "at": "input",
+          "label": "Input box: write your message"
+        },
+        {
+          "at": "mic",
+          "label": "Microphone: talk by voice"
+        }
+      ],
+      "steps": [
+        "Open copilot.com, or press the Copilot button on the Windows taskbar or at the top right of Edge.",
+        "Write a question or request in the input box and send it. Sign in with a Microsoft account to keep your history.",
+        "To make an image, ask \"make an image of ...\".",
+        "If you subscribe to Microsoft 365 Premium, you can also use it from the Copilot button in Word and Excel."
+      ],
+      "cautions": [
+        "The free version does not work inside Office apps such as Word and Excel.",
+        "It differs in features and in the data it handles from the Copilot on a work account (Microsoft 365 Copilot)."
+      ],
+      "sources": [
+        {
+          "label": "Microsoft 365 Copilot official page",
+          "url": "https://www.microsoft.com/microsoft-365/copilot"
+        },
+        {
+          "label": "Free and paid Copilot compared (Microsoft Software Swap)",
+          "url": "https://microsoftsoftwareswap.com/blogs/blog/copilot-vs-microsoft-365-copilot"
+        }
+      ]
+    },
+    "Meta AI": {
+      "summary": "The AI from Meta, which runs Facebook and Instagram. Call it up inside Instagram, WhatsApp and Messenger to chat or make images.",
+      "for": {
+        "personal": true,
+        "business": false,
+        "text": "A free service for individuals."
+      },
+      "unique": [
+        {
+          "title": "Works inside social apps",
+          "text": "Call up the AI from the search box or chats in Instagram, WhatsApp and Messenger without switching apps."
+        },
+        {
+          "title": "Make images and animations",
+          "text": "Make an image from text, then turn it into a short animation."
+        },
+        {
+          "title": "Works with smart glasses",
+          "text": "It connects with AI glasses such as Ray-Ban Meta, so you can ask by voice about what you are looking at."
+        }
+      ],
+      "models": [
+        {
+          "name": "Meta's own models",
+          "plan": "Free",
+          "text": "It uses models developed by Meta."
+        }
+      ],
+      "modelNote": "Since October 2026, Meta has also offered a separate personal AI agent called Muse in Japan (18 and over, basically free with paid plans available).",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "¥0",
+          "who": "Personal",
+          "text": "Use chat, image generation and more for free."
+        }
+      ],
+      "priceNote": "",
+      "pricingUrl": "https://www.meta.ai",
+      "marks": [
+        {
+          "at": "top",
+          "label": "Meta AI: in Instagram and other apps, open it from the blue circle icon"
+        },
+        {
+          "at": "input",
+          "label": "Input box: write a question or \"make an image of ...\""
+        },
+        {
+          "at": "mic",
+          "label": "Microphone: talk by voice"
+        }
+      ],
+      "steps": [
+        "Open meta.ai, or call up Meta AI from the search box or chats in Instagram or WhatsApp.",
+        "Write a question in the input box and send it.",
+        "To make an image, ask \"make an image of ...\"."
+      ],
+      "cautions": [
+        "Its replies in Japanese can be less natural than those in English.",
+        "Your conversations may be used to improve the service. Do not enter personal information."
+      ],
+      "sources": [
+        {
+          "label": "Meta AI official site",
+          "url": "https://www.meta.ai"
+        },
+        {
+          "label": "Muse launches in Japan (Meta official news, Japanese)",
+          "url": "https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/"
+        }
+      ]
+    },
+    "Qwen Chat（通义千问）": {
+      "summary": "An AI developed by China's Alibaba. It offers many features for free, including chat, research, image and video generation, and web page creation.",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "Individuals can use Qwen Chat for free. Companies and developers can use the API and open models."
+      },
+      "unique": [
+        {
+          "title": "Many features, all free",
+          "text": "Deep Research (research reports), image creation and editing, video generation, slide making and more are all available for free."
+        },
+        {
+          "title": "Make video (Wan)",
+          "text": "Make short videos from text or images."
+        },
+        {
+          "title": "Make web pages and apps",
+          "text": "Describe what you want and it makes a working web page."
+        },
+        {
+          "title": "Open models",
+          "text": "Many Qwen models are public, so you can run them on your own PC and elsewhere."
+        }
+      ],
+      "models": [
+        {
+          "name": "Qwen3.7-Plus",
+          "plan": "Free",
+          "text": "The standard model. It can also understand images and video."
+        },
+        {
+          "name": "Qwen3.7-Max",
+          "plan": "Free",
+          "text": "The top model, for hard problems."
+        },
+        {
+          "name": "Qwen-Image / Wan",
+          "plan": "Free",
+          "text": "Qwen-Image is the model for creating and editing images, and Wan is for creating video."
+        }
+      ],
+      "modelNote": "Switch from the model name at the top of the screen (you can also choose \"Auto\").",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "¥0",
+          "who": "Personal",
+          "text": "Use chat, Deep Research, image and video generation and more for free."
+        },
+        {
+          "name": "API",
+          "price": "Pay as you go",
+          "who": "Developers / Business",
+          "text": "The price for building it into your own service."
+        }
+      ],
+      "priceNote": "",
+      "pricingUrl": "https://chat.qwen.ai",
+      "marks": [
+        {
+          "at": "top",
+          "label": "Model name: switch to Qwen3.7-Plus and others"
+        },
+        {
+          "at": "plus",
+          "label": "+: add files or images"
+        },
+        {
+          "at": "input",
+          "label": "Input box: write your question"
+        },
+        {
+          "at": "toggle",
+          "label": "Feature buttons: choose Deep Research, image generation, video generation and more"
+        }
+      ],
+      "steps": [
+        "Open chat.qwen.ai and sign up with an email address or Google account.",
+        "Write a question in the input box and send it. You can also type in Japanese.",
+        "To make images or video, choose \"Image Generation\" or \"Video Generation\" from the feature buttons below the input box."
+      ],
+      "cautions": [
+        "This service is run by a Chinese company. Do not enter personal or company information.",
+        "Its answers in Japanese can be slightly unnatural."
+      ],
+      "sources": [
+        {
+          "label": "Qwen Chat",
+          "url": "https://chat.qwen.ai"
+        },
+        {
+          "label": "Qwen3.7-Plus announcement (Qwen official blog)",
+          "url": "https://qwen.ai/blog?id=qwen3.7-plus"
+        }
+      ]
+    },
+    "Microsoft 365 Copilot": {
+      "summary": "An AI app integrated with Microsoft 365, including Word, Excel, PowerPoint, Outlook and Teams. With a work or school account, it answers based on your organization's files, email and meetings.",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "It opens with a personal Microsoft account, but it is at its best with a work or school account. For personal AI, see Microsoft Copilot."
+      },
+      "unique": [
+        {
+          "title": "Answers based on your company's information",
+          "text": "It can answer questions like \"What did we decide in last week's meeting?\" using Teams meetings, email and internal files (paid Microsoft 365 Copilot license)."
+        },
+        {
+          "title": "Copilot Chat at no extra cost with a work account",
+          "text": "Companies with an eligible Microsoft 365 subscription can use Copilot Chat, which draws on web information, at no extra cost. What you enter is covered by your company's data protection."
+        },
+        {
+          "title": "Research and analysis agents",
+          "text": "Call up agents such as Researcher, which writes research reports, and Analyst, which analyzes data (paid license)."
+        },
+        {
+          "title": "Works inside your usual Office apps",
+          "text": "Ask for drafts in Word, analysis in Excel, slides in PowerPoint and meeting summaries in Teams, right on each screen."
+        }
+      ],
+      "models": [
+        {
+          "name": "OpenAI's GPT models and others",
+          "plan": "All plans",
+          "text": "Microsoft chooses automatically to suit the task. In general you do not choose a model by name."
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "Copilot Chat",
+          "price": "No extra cost",
+          "who": "Business",
+          "text": "Available with an eligible Microsoft 365 subscription (for business or enterprise). It answers based on web information."
+        },
+        {
+          "name": "Microsoft 365 Copilot",
+          "price": "Monthly add-on per person (see official site)",
+          "who": "Business",
+          "text": "Uses information from internal files, email and meetings, works inside Word, Excel and Teams, and more."
+        },
+        {
+          "name": "Personal Microsoft 365",
+          "price": "See official site",
+          "who": "Personal",
+          "text": "For the Copilot included in personal plans, see the details for Microsoft Copilot."
+        }
+      ],
+      "priceNote": "Microsoft 365 business prices were revised on July 1, 2026. Check the official page for the latest prices.",
+      "pricingUrl": "https://www.microsoft.com/ja-jp/microsoft-365/business/with-copilot-plans-and-pricing",
+      "marks": [
+        {
+          "at": "top",
+          "label": "Web / Work: switch between answers from the web and from your company's information"
+        },
+        {
+          "at": "plus",
+          "label": "+: add a file and ask about it"
+        },
+        {
+          "at": "input",
+          "label": "Input box: write a message to Copilot"
+        },
+        {
+          "at": "toggle",
+          "label": "Agents: call up Researcher or Analyst"
+        }
+      ],
+      "steps": [
+        "Open m365.cloud.microsoft and sign in with your work or school account.",
+        "Choose \"Copilot\" on the left and write a question in the input box.",
+        "To ask about a particular file, add it with \"+\".",
+        "When you have Word or Excel open, you can also ask from the Copilot button at the top of the screen."
+      ],
+      "cautions": [
+        "Before entering company information, check that your company's rules allow the use of AI.",
+        "Answers that use internal files or email require a paid Microsoft 365 Copilot license."
+      ],
+      "sources": [
+        {
+          "label": "Microsoft 365 Copilot business plans and pricing (Microsoft official, Japanese)",
+          "url": "https://www.microsoft.com/ja-jp/microsoft-365/business/with-copilot-plans-and-pricing"
+        },
+        {
+          "label": "New Microsoft 365 features and price changes (Windows Blog, Japanese)",
+          "url": "https://blogs.windows.com/japan/2025/12/05/advancing-microsoft-365-new-capabilities-and-pricing-update/"
+        }
+      ]
+    },
+    "Lovable": {
+      "summary": "An AI that builds web apps and websites when you talk to it. It is good at attractive screens and can include login and databases.",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "Suitable for everything from personal prototypes to development by teams and companies."
+      },
+      "unique": [
+        {
+          "title": "Full web apps just by chatting",
+          "text": "Write \"make an app for taking bookings\" and it builds an app complete with screens, buttons and data storage. No programming knowledge is needed."
+        },
+        {
+          "title": "Plan Mode (talk before building)",
+          "text": "A mode for discussing what the screens should be like with the AI before it starts building."
+        },
+        {
+          "title": "Lovable Cloud (everything through publishing in one place)",
+          "text": "Set up login, a database and the server for publishing, all inside Lovable."
+        },
+        {
+          "title": "Save to GitHub",
+          "text": "Save your program to GitHub and continue developing it with other tools."
+        }
+      ],
+      "models": [
+        {
+          "name": "Not public",
+          "plan": "All plans",
+          "text": "Lovable automatically chooses which AI model to use."
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "$0",
+          "who": "Personal",
+          "text": "For trying it out. Only people you invite can see what you publish (up to 10 per project)."
+        },
+        {
+          "name": "Pro",
+          "price": "$25/month",
+          "who": "Personal / Team",
+          "text": "100 credits a month, your own domain, and the Lovable logo can be removed."
+        },
+        {
+          "name": "Business",
+          "price": "$50/month",
+          "who": "Business",
+          "text": "Team workspace, single sign-on and a security center."
+        },
+        {
+          "name": "Enterprise",
+          "price": "Contact sales",
+          "who": "Business",
+          "text": "Admin and security features for large companies."
+        }
+      ],
+      "priceNote": "US dollar prices from the official page (checked December 2026). Paying yearly saves you 2 months' cost. Pricing is by credits, not people, so you can add any number of members. Students get up to 50% off Pro.",
+      "pricingUrl": "https://lovable.dev/pricing",
+      "marks": [
+        {
+          "at": "top",
+          "label": "Project name: the app you are making (a preview appears on the right)"
+        },
+        {
+          "at": "plus",
+          "label": "+: attach images or documents (it can read hand-drawn screens too)"
+        },
+        {
+          "at": "input",
+          "label": "Input box: write what to make or fix"
+        },
+        {
+          "at": "toggle",
+          "label": "Plan: a mode for discussing the plan before building"
+        }
+      ],
+      "steps": [
+        "Open lovable.dev and create an account.",
+        "Write the app you want in the box on the top page (for example, \"make an attendance list for neighborhood events\").",
+        "The finished screen appears on the right, so try it out.",
+        "Ask for changes in conversation, such as \"make the button bigger\" or \"make it green\".",
+        "When it is ready, publish it with \"Publish\"."
+      ],
+      "cautions": [
+        "How fast credits run out depends on how heavy each action is.",
+        "If your app handles personal information, check its security before publishing."
+      ],
+      "sources": [
+        {
+          "label": "Lovable official pricing page",
+          "url": "https://lovable.dev/pricing"
+        }
+      ]
+    },
+    "Duck.ai": {
+      "summary": "The AI chat from the search engine DuckDuckGo. Use AIs from several companies, such as ChatGPT and Claude, privately and without signing up.",
+      "for": {
+        "personal": true,
+        "business": false,
+        "text": "A service for individuals."
+      },
+      "unique": [
+        {
+          "title": "No sign-up, anonymous use",
+          "text": "Use it without creating an account. DuckDuckGo makes your chats anonymous before sending them to each AI company."
+        },
+        {
+          "title": "Chats are not used to train AI",
+          "text": "It is designed not to record your chats or use them for AI training."
+        },
+        {
+          "title": "History stays on your device",
+          "text": "Recent chats are stored only on the device you are using, not on DuckDuckGo's servers."
+        },
+        {
+          "title": "Choose AIs from several companies",
+          "text": "Choose from models by several companies, including Claude, GPT, Mistral and Gemma."
+        }
+      ],
+      "models": [
+        {
+          "name": "Claude Haiku 5.5 / GPT-6 Luna / GPT-5.4 mini / Mistral Small 4 / gpt-oss-120b / Gemma 4 31B",
+          "plan": "Free",
+          "text": "Models you can use for free."
+        },
+        {
+          "name": "GPT-5.6 Terra / Claude Sonnet 5.5",
+          "plan": "Plus",
+          "text": "Adds higher-performing models."
+        },
+        {
+          "name": "Claude Opus 5.5 / GPT-5.6 Sol",
+          "plan": "Pro",
+          "text": "The top models. They think more deeply than those on Plus, and you get 2 times the usage."
+        }
+      ],
+      "modelNote": "Switch from the model name at the top of the screen.",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "¥0",
+          "who": "Personal",
+          "text": "Use the free models without signing up."
+        },
+        {
+          "name": "Plus (DuckDuckGo subscription)",
+          "price": "See official site",
+          "who": "Personal",
+          "text": "Adds high-performance models."
+        },
+        {
+          "name": "Pro (DuckDuckGo subscription)",
+          "price": "See official site",
+          "who": "Personal",
+          "text": "The top models and 2 times the usage of Plus."
+        }
+      ],
+      "priceNote": "The official help page does not list prices for the paid plans, so check them on the sign-up screen.",
+      "pricingUrl": "https://duckduckgo.com/duckduckgo-help-pages/duckai/",
+      "marks": [
+        {
+          "at": "top",
+          "label": "Model name: choose which AI to use"
+        },
+        {
+          "at": "plus",
+          "label": "+: add files or images"
+        },
+        {
+          "at": "input",
+          "label": "Input box: write your question"
+        },
+        {
+          "at": "mic",
+          "label": "Microphone: type or talk by voice"
+        }
+      ],
+      "steps": [
+        "Open duck.ai (no sign-up needed).",
+        "Choose the AI model you want at the top of the screen.",
+        "Write a question in the input box and send it."
+      ],
+      "cautions": [
+        "History is stored only on your device, so you cannot see it on another one. Clearing your browser data also deletes it.",
+        "\"Pin\" chats you want to keep (up to 5)."
+      ],
+      "sources": [
+        {
+          "label": "Duck.ai help page (DuckDuckGo official)",
+          "url": "https://duckduckgo.com/duckduckgo-help-pages/duckai/"
+        }
+      ]
+    },
+    "Grok Build（旧Cursor）": {
+      "summary": "An AI-centered programming tool. Its name changed from Cursor to Grok Build in November 2026. The AI understands your whole project, edits several files at once and carries out tasks on its own.",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "Used by everyone from individual programmers to company development teams."
+      },
+      "unique": [
+        {
+          "title": "Understands the whole project before fixing it",
+          "text": "It reads the structure of the whole project, not just one file, and fixes all the related files together."
+        },
+        {
+          "title": "Hand work over to an agent",
+          "text": "Ask \"add a login feature\" and the AI reads and rewrites files itself, checking that things work as it goes."
+        },
+        {
+          "title": "Tab, which predicts your next edit",
+          "text": "As you write, it suggests what you are likely to write next. Press the Tab key to accept."
+        },
+        {
+          "title": "Feels the same as VS Code",
+          "text": "It is based on the popular editor VS Code, so your settings and extensions work as they are."
+        }
+      ],
+      "models": [
+        {
+          "name": "Grok",
+          "plan": "Free and up",
+          "text": "The model included in the plans. Choose \"Auto\" and it picks a model to suit the task."
+        },
+        {
+          "name": "Other companies' models (GPT, Claude and others)",
+          "plan": "Paid plans",
+          "text": "You can also choose Claude, GPT and open models. These are charged separately from your plan's usage."
+        }
+      ],
+      "modelNote": "In August 2026, SpaceX, which runs Grok, acquired Cursor.",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "$0",
+          "who": "Personal",
+          "text": "Try giving tasks to the agent, with usage limits."
+        },
+        {
+          "name": "Plus / Premium / Super / Ultra",
+          "price": "$8 / $30 / $100 / $200 per month",
+          "who": "Personal",
+          "text": "Prices that also include Grok Chat, Grok Bot and X benefits. Higher plans give you more usage."
+        },
+        {
+          "name": "For business",
+          "price": "See official site",
+          "who": "Business",
+          "text": "Admin features for teams and more."
+        }
+      ],
+      "priceNote": "Cursor's pricing page now redirects to Grok's. Check the official site for how existing subscribers are treated (checked December 2026).",
+      "pricingUrl": "https://grok.com/pricing",
+      "marks": [
+        {
+          "at": "top",
+          "label": "Mode: choose Agent (hand over work), Ask (questions only) and more"
+        },
+        {
+          "at": "plus",
+          "label": "@: point to the files or folders you want to discuss"
+        },
+        {
+          "at": "input",
+          "label": "Chat box: write the change you want"
+        },
+        {
+          "at": "toggle",
+          "label": "Model name: choose which AI model to use"
+        }
+      ],
+      "steps": [
+        "Download the software from grok.com/product/build and install it on your PC.",
+        "Open the folder you want to work on.",
+        "Write what you want in the AI panel on the right (for example, \"Add a contact form to this page\").",
+        "Check what the AI changed and accept it if it looks right."
+      ],
+      "cautions": [
+        "Always check that programs written by AI work before you use them.",
+        "The name changed only recently, so articles and guides may still call it Cursor."
+      ],
+      "sources": [
+        {
+          "label": "Grok Build official page",
+          "url": "https://grok.com/product/build"
+        },
+        {
+          "label": "Name change from Cursor to Grok Build (official forum)",
+          "url": "https://forum.cursor.com/t/cursor-is-now-grok-build/179623"
+        },
+        {
+          "label": "SpaceX combines Grok, Cursor and X into one subscription (Yahoo Finance)",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/spacex-just-rolled-grok-cursor-111541462.html"
+        },
+        {
+          "label": "Cursor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Cursor_(code_editor)"
+        }
+      ],
+      "checked": "2026-12-27"
+    },
+    "Gamma": {
+      "summary": "An AI that creates well-designed slides, documents and web pages when you give it a topic.",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "Useful for school presentations through business proposals. It also supports teams."
+      },
+      "unique": [
+        {
+          "title": "A full set of slides from one line",
+          "text": "Write something like \"Business manners for new staff, 10 slides\" and it makes slides complete with headings, text, images and design."
+        },
+        {
+          "title": "Slides, documents and web pages in the same way",
+          "text": "Turn the same content into slides, a document to scroll through or a web page."
+        },
+        {
+          "title": "Gamma Agent (changes after it is made)",
+          "text": "Ask AI for changes to the finished work too, such as \"make it all more casual\" or \"add a chart\"."
+        },
+        {
+          "title": "Export to PowerPoint and Google Slides",
+          "text": "Export your slides to PowerPoint, Google Slides or PDF."
+        }
+      ],
+      "models": [
+        {
+          "name": "Not public (chosen automatically)",
+          "plan": "All plans",
+          "text": "Higher plans give you higher-performing text, image and video models."
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "$0",
+          "who": "Personal",
+          "text": "400 credits when you sign up (not refilled)."
+        },
+        {
+          "name": "Plus",
+          "price": "About $9/month",
+          "who": "Personal",
+          "text": "Remove the Gamma logo and use higher-performing image models."
+        },
+        {
+          "name": "Pro",
+          "price": "About $18/month",
+          "who": "Personal / Team",
+          "text": "Up to 60 slides at a time, your own branding, analytics and API."
+        },
+        {
+          "name": "Ultra",
+          "price": "About $90/month",
+          "who": "Personal / Team",
+          "text": "The most advanced text, image and video models, and early access to new features."
+        }
+      ],
+      "priceNote": "We could not load the official pricing page, so these are estimates based on articles (per person, with a discount for yearly billing).",
+      "pricingUrl": "https://gamma.app/pricing",
+      "marks": [
+        {
+          "at": "top",
+          "label": "What to make: choose a presentation, document or web page"
+        },
+        {
+          "at": "input",
+          "label": "Input box: write your topic or content"
+        },
+        {
+          "at": "toggle",
+          "label": "Settings: choose the number of slides, language and amount of text"
+        },
+        {
+          "at": "plus",
+          "label": "+: load your own documents or text"
+        }
+      ],
+      "steps": [
+        "Open gamma.app and create an account.",
+        "From \"Create new\", choose \"Generate\", then what to make (a presentation, for example).",
+        "Enter the topic, number of slides and language. An outline appears first, so check and edit it.",
+        "Choose a design (theme) and your slides are made.",
+        "Use \"Export\" to save as PowerPoint or PDF."
+      ],
+      "cautions": [
+        "Credits on the free plan are not refilled, so you need a paid plan once they run out.",
+        "Check numbers and facts written by AI before you present."
+      ],
+      "sources": [
+        {
+          "label": "Gamma official pricing page",
+          "url": "https://gamma.app/pricing"
+        },
+        {
+          "label": "Gamma pricing explained (eesel AI)",
+          "url": "https://www.eesel.ai/en/blog/gamma-pricing"
+        }
+      ]
+    },
+    "Base44": {
+      "summary": "A Wix service that builds web apps with login and a database from a written request. It is well suited to internal business tools.",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "Plans range from small personal apps to a company's main service."
+      },
+      "unique": [
+        {
+          "title": "Login and a database from the start",
+          "text": "Every app you make comes with login, data storage and usage analytics built in."
+        },
+        {
+          "title": "Publish right away, with a free domain for 1 year",
+          "text": "You can publish your app at once, and paid plans include your own domain free for 1 year."
+        },
+        {
+          "title": "Two-way sync with GitHub",
+          "text": "Save your program to GitHub and bring changes you make by hand back into Base44 (Builder and up)."
+        }
+      ],
+      "models": [
+        {
+          "name": "Choose the AI model",
+          "plan": "Builder and up",
+          "text": "On Builder and higher plans, you can choose which AI model to use. How fast credits run out depends on the model."
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "$0",
+          "who": "Personal",
+          "text": "25 messages a month, up to 5 apps."
+        },
+        {
+          "name": "Starter",
+          "price": "$16/month",
+          "who": "Personal",
+          "text": "100 messages a month, unlimited apps and your own domain."
+        },
+        {
+          "name": "Builder",
+          "price": "$40/month",
+          "who": "Personal / Team",
+          "text": "250 messages a month, choice of AI model and GitHub connection."
+        },
+        {
+          "name": "Pro",
+          "price": "$80/month",
+          "who": "Team",
+          "text": "500 messages a month and early access to new features."
+        },
+        {
+          "name": "Elite",
+          "price": "$160/month",
+          "who": "Business",
+          "text": "1,200 messages a month and priority support."
+        },
+        {
+          "name": "Enterprise",
+          "price": "Contact sales",
+          "who": "Business",
+          "text": "Single sign-on, a dedicated contact and more."
+        }
+      ],
+      "priceNote": "US dollar prices from the official page. These are the monthly amounts when billed yearly (monthly billing costs about 20% more; checked December 2026).",
+      "pricingUrl": "https://base44.com/pricing",
+      "marks": [
+        {
+          "at": "input",
+          "label": "Input box: write the app you want"
+        },
+        {
+          "at": "plus",
+          "label": "+: attach images or documents"
+        },
+        {
+          "at": "top",
+          "label": "App name: switch between preview, editing and publishing"
+        }
+      ],
+      "steps": [
+        "Open base44.com and create an account.",
+        "Write the app you want in the input box (for example, \"an app for managing equipment loans\").",
+        "Try the finished app and ask for changes in conversation.",
+        "Publish it with \"Publish\"."
+      ],
+      "cautions": [
+        "Outside services such as sending email and taking payments cost extra."
+      ],
+      "sources": [
+        {
+          "label": "Base44 official pricing page",
+          "url": "https://base44.com/pricing"
+        }
+      ]
+    },
+    "OpenRouter": {
+      "summary": "A service for developers that offers hundreds of AI models through one account and one API. Choose models by comparing price and speed.",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "Mainly for developers adding AI to their own apps. There is also a chat screen to try in your browser."
+      },
+      "unique": [
+        {
+          "title": "Over 700 models through one API",
+          "text": "Call over 700 models from over 100 providers in the same way. To change models, you change just one line."
+        },
+        {
+          "title": "Switches automatically during outages",
+          "text": "If a provider goes down or gets busy, it switches to another one automatically and still returns an answer."
+        },
+        {
+          "title": "Free models available",
+          "text": "Use over 25 free models up to 50 times a day (up to 1,000 times a day once you buy $10 or more)."
+        },
+        {
+          "title": "Budget settings to prevent overspending",
+          "text": "Set a limit on how much can be spent to avoid an unexpectedly large bill."
+        }
+      ],
+      "models": [
+        {
+          "name": "Paid models from each company",
+          "plan": "Standard and up",
+          "text": "GPT, Claude, Gemini, DeepSeek, Qwen and more, at each company's list price."
+        },
+        {
+          "name": "Free models (:free)",
+          "plan": "Free and up",
+          "text": "Models with \":free\" at the end of the name can be used for free."
+        }
+      ],
+      "modelNote": "See the list of models and prices at openrouter.ai/models.",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "$0",
+          "who": "Personal",
+          "text": "Free models only. Up to 50 times a day."
+        },
+        {
+          "name": "Standard",
+          "price": "Pay as you go (5.5% fee when buying credits)",
+          "who": "Personal / Developers",
+          "text": "Over 700 models. The minimum fee is $0.80."
+        },
+        {
+          "name": "Business",
+          "price": "Pay as you go (8% fee)",
+          "who": "Business",
+          "text": "Processing within the EU or US, admin workspaces and more."
+        },
+        {
+          "name": "Enterprise",
+          "price": "Contact sales",
+          "who": "Business",
+          "text": "Payment by invoice, single sign-on and more."
+        }
+      ],
+      "priceNote": "Credits you buy expire after 1 year (checked December 2026).",
+      "pricingUrl": "https://openrouter.ai/pricing",
+      "marks": [
+        {
+          "at": "top",
+          "label": "Model choice: choose a model (choose several to compare answers side by side)"
+        },
+        {
+          "at": "input",
+          "label": "Input box: write your question"
+        },
+        {
+          "at": "plus",
+          "label": "+: add files or images"
+        }
+      ],
+      "steps": [
+        "Open openrouter.ai and create an account.",
+        "In \"Chat\", choose a model and try asking a question.",
+        "To use it in your own app, buy credits and create an \"API key\"."
+      ],
+      "cautions": [
+        "The screens are in English only.",
+        "Prices differ greatly between models, so check before you use one.",
+        "In August 2026 it announced it would join the payment company Stripe. The name and service continue."
+      ],
+      "sources": [
+        {
+          "label": "OpenRouter official pricing page",
+          "url": "https://openrouter.ai/pricing"
+        },
+        {
+          "label": "OpenRouter frequently asked questions",
+          "url": "https://openrouter.ai/docs/faq"
+        }
+      ],
+      "checked": "2026-12-27"
+    },
+    "Kimi": {
+      "summary": "An AI developed by China's Moonshot AI. It stands out for reading very long documents at once and for agents that handle research, documents and coding.",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "Individuals can start for free. Developers can use the API and open models."
+      },
+      "unique": [
+        {
+          "title": "Reads very long documents at once",
+          "text": "It can take in up to 1 million tokens of text (several books' worth) at once, then summarize it and answer questions."
+        },
+        {
+          "title": "One of the world's largest open models",
+          "text": "Kimi K3, released in July 2026, is one of the largest models in the world that anyone can download."
+        },
+        {
+          "title": "Kimi Work and Kimi Code for handing over tasks",
+          "text": "Hand the AI work with many steps, such as research, document making and programming."
+        }
+      ],
+      "models": [
+        {
+          "name": "Kimi K3.2 Flash",
+          "plan": "See official site",
+          "text": "A new model released on December 22, 2026. Check the official site for which plans include it."
+        },
+        {
+          "name": "Kimi K3.1 Pro",
+          "plan": "Free and up",
+          "text": "A model released in October 2026. It is good at reasoning, programming and agent work, and can understand images and video."
+        },
+        {
+          "name": "Kimi K3.1 Pro Highspeed",
+          "plan": "Paid members",
+          "text": "A model with the same performance that answers 2 to 3 times faster."
+        },
+        {
+          "name": "Kimi K3",
+          "plan": "Free and up",
+          "text": "The previous main model, released in July 2026."
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "Free (Adagio)",
+          "price": "$0",
+          "who": "Personal",
+          "text": "Use the basic features."
+        },
+        {
+          "name": "Paid membership",
+          "price": "$19 / $39 / $99 per month and others",
+          "who": "Personal",
+          "text": "More usage and more features (information as of July 2026)."
+        },
+        {
+          "name": "API",
+          "price": "Pay as you go",
+          "who": "Developers / Business",
+          "text": "The price for building it into your own service."
+        }
+      ],
+      "priceNote": "We could not load the official page, so these are estimates based on news reports as of July 2026.",
+      "pricingUrl": "https://www.kimi.com",
+      "marks": [
+        {
+          "at": "top",
+          "label": "Model name: choose K3.1 Pro and others"
+        },
+        {
+          "at": "plus",
+          "label": "+: add files (more than one is fine)"
+        },
+        {
+          "at": "input",
+          "label": "Input box: write a question or request"
+        },
+        {
+          "at": "toggle",
+          "label": "Feature buttons: choose agents, slide making and more"
+        }
+      ],
+      "steps": [
+        "Open kimi.com and create an account.",
+        "If you have documents for it to read, add them with \"+\", then write your question.",
+        "For big jobs such as making documents, choose an agent from the feature buttons and ask."
+      ],
+      "cautions": [
+        "This service is run by a Chinese company. Do not enter personal or company information.",
+        "Its answers in Japanese can be slightly unnatural."
+      ],
+      "sources": [
+        {
+          "label": "Kimi official blog",
+          "url": "https://www.kimi.com/blog"
+        },
+        {
+          "label": "Kimi K3.1 Pro announcement (Unite.AI)",
+          "url": "https://unite.ai/moonshot-ai-releases-kimi-k3-1-pro-first-model-in-new-k3-1-series"
+        },
+        {
+          "label": "Kimi official site",
+          "url": "https://www.kimi.com"
+        }
+      ],
+      "checked": "2026-12-27"
+    },
+    "Manus": {
+      "summary": "An AI agent that researches on its own and carries your request through to finished documents or websites.",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "There are plans for individuals and for teams."
+      },
+      "unique": [
+        {
+          "title": "Researches, organizes and creates automatically",
+          "text": "Ask \"Compare hotels in Osaka for families with children and put them in a table\" and it searches, compares and makes the table or report itself."
+        },
+        {
+          "title": "You can watch it work",
+          "text": "See on screen which page the AI is looking at and what it is doing. You can add instructions along the way."
+        },
+        {
+          "title": "Makes reports, slides and websites",
+          "text": "It hands you the results as an easy-to-read report, slides or website."
+        }
+      ],
+      "models": [
+        {
+          "name": "Not public",
+          "plan": "All plans",
+          "text": "The free plan can use only the light model (Lite)."
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "$0",
+          "who": "Personal",
+          "text": "300 credits a day, light model only."
+        },
+        {
+          "name": "Paid plans",
+          "price": "From about $20 to about $200/month",
+          "who": "Personal",
+          "text": "Plans differ by the number of credits per month."
+        },
+        {
+          "name": "Team",
+          "price": "See official site",
+          "who": "Business",
+          "text": "For use by teams."
+        }
+      ],
+      "priceNote": "We could not load the official pricing page, so these are estimates based on articles. Yearly billing is about 17% cheaper.",
+      "pricingUrl": "https://manus.im/pricing",
+      "marks": [
+        {
+          "at": "input",
+          "label": "Input box: write the work you want done"
+        },
+        {
+          "at": "plus",
+          "label": "+: attach documents"
+        },
+        {
+          "at": "top",
+          "label": "Work screen: shows the page the AI is viewing and its progress"
+        }
+      ],
+      "steps": [
+        "Open manus.im and create an account.",
+        "Describe the work you want done in detail in the input box.",
+        "Watch it work and add instructions along the way if needed.",
+        "Check the finished report or files and download them."
+      ],
+      "cautions": [
+        "Bigger jobs use more credits.",
+        "Meta announced its acquisition in December 2025, but Chinese authorities did not approve it in April 2026. Reports differ on what has happened since."
+      ],
+      "sources": [
+        {
+          "label": "Manus official pricing page",
+          "url": "https://manus.im/pricing"
+        },
+        {
+          "label": "Manus pricing explained (Enrich Labs)",
+          "url": "https://www.enrichlabs.ai/blog/manus-pricing"
+        },
+        {
+          "label": "Manus company information (Sacra)",
+          "url": "https://sacra.com/research/manus"
+        }
+      ]
+    },
+    "SeaArt": {
+      "summary": "An image generation site that is strong in anime and illustration styles. Choose from many styles, turn images into video and chat with characters.",
+      "for": {
+        "personal": true,
+        "business": false,
+        "text": "Mainly for personal creative work."
+      },
+      "unique": [
+        {
+          "title": "A great many style models",
+          "text": "There are huge numbers of style models made and shared by users. Just pick one to make pictures in the look you like."
+        },
+        {
+          "title": "From images to video and movies",
+          "text": "Animate your images into short videos or make movies that join several scenes."
+        },
+        {
+          "title": "AI apps",
+          "text": "Use generation tools made by other people, such as portrait converters, as they are."
+        },
+        {
+          "title": "Character chat",
+          "text": "Talk with the characters you create."
+        }
+      ],
+      "models": [
+        {
+          "name": "Many image and video models",
+          "plan": "Free and up",
+          "text": "Choose from many models, including those shared by users."
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "¥0",
+          "who": "Personal",
+          "text": "Create within the \"stamina\" you receive each day."
+        },
+        {
+          "name": "VIP",
+          "price": "From a few dollars/month (varies by region)",
+          "who": "Personal",
+          "text": "More daily stamina, more items at the same time and faster creation."
+        }
+      ],
+      "priceNote": "Prices vary by region and time, and can be checked only in the \"Mall\" on the official site. When your stamina runs out, credits are used.",
+      "pricingUrl": "https://www.seaart.ai/mall",
+      "marks": [
+        {
+          "at": "top",
+          "label": "Model: choose a style"
+        },
+        {
+          "at": "input",
+          "label": "Input box: describe the picture you want"
+        },
+        {
+          "at": "toggle",
+          "label": "Settings: image size, number of images and more"
+        },
+        {
+          "at": "plus",
+          "label": "+: add an image for reference"
+        }
+      ],
+      "steps": [
+        "Open seaart.ai and create an account.",
+        "Open \"Create Image\" and choose a style (model) you like.",
+        "Describe the picture you want and press \"Generate\".",
+        "You can also animate pictures you like with \"Create Video\"."
+      ],
+      "cautions": [
+        "Pictures that resemble existing anime or game characters can cause copyright problems.",
+        "Adult works are also posted, so check your display settings.",
+        "The stamina and credit system is hard to follow, so check it before paying."
+      ],
+      "sources": [
+        {
+          "label": "SeaArt official store",
+          "url": "https://www.seaart.ai/mall"
+        },
+        {
+          "label": "SeaArt pricing explained (Flowith)",
+          "url": "https://flowith.io/blog/seaart-pricing-2026-free-vs-standard-vs-pro"
+        }
+      ]
+    },
+    "Genspark": {
+      "summary": "A \"super agent\" AI that handles search, documents and even phone calls for you. It automatically turns its research into pages, slides and tables.",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "There are plans for individuals and for teams."
+      },
+      "unique": [
+        {
+          "title": "Super Agent (hand over anything)",
+          "text": "Hand over several tasks at once, such as \"Compare hotels for next month's business trip and make an itinerary too\"."
+        },
+        {
+          "title": "AI Slides, Sheets and Docs",
+          "text": "It makes slides, tables and documents automatically from what it has researched."
+        },
+        {
+          "title": "Call for Me (phone calls made for you)",
+          "text": "The AI phones shops and other places for you to make bookings or ask questions."
+        },
+        {
+          "title": "Fact checking",
+          "text": "It has a feature that researches whether what a text says is correct."
+        }
+      ],
+      "models": [
+        {
+          "name": "A mix of models from several companies",
+          "plan": "All plans",
+          "text": "It uses the latest models from each company to suit the task."
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "$0",
+          "who": "Personal",
+          "text": "About 100 credits a day."
+        },
+        {
+          "name": "Plus",
+          "price": "$24.99/month ($19.99 billed yearly)",
+          "who": "Personal",
+          "text": "From 10,000 credits a month."
+        },
+        {
+          "name": "Pro",
+          "price": "$249.99/month ($199.99 billed yearly)",
+          "who": "Personal",
+          "text": "125,000 credits a month."
+        },
+        {
+          "name": "Team",
+          "price": "See official site",
+          "who": "Business",
+          "text": "For use by teams."
+        }
+      ],
+      "priceNote": "These are estimates based on articles. Until December 31, 2026, paid plans can use chat and image generation without spending credits.",
+      "pricingUrl": "https://www.genspark.ai/pricing",
+      "marks": [
+        {
+          "at": "top",
+          "label": "Agents: choose a feature, such as slides, tables or phone calls"
+        },
+        {
+          "at": "input",
+          "label": "Input box: write the work you want done"
+        },
+        {
+          "at": "plus",
+          "label": "+: attach documents"
+        },
+        {
+          "at": "mic",
+          "label": "Microphone: ask by voice"
+        }
+      ],
+      "steps": [
+        "Open genspark.ai and create an account.",
+        "Choose the agent that suits what you want to make (slides, for example).",
+        "Describe the work in the input box, then check and edit the result."
+      ],
+      "cautions": [
+        "Phone calls and video creation use a lot of credits.",
+        "Check the official site for whether phone calls work with Japanese numbers."
+      ],
+      "sources": [
+        {
+          "label": "Genspark pricing explained (eesel AI, Japanese)",
+          "url": "https://www.eesel.ai/ja/blog/genspark-ai-pricing"
+        }
+      ]
+    },
+    "Replit": {
+      "summary": "A service for writing, running and publishing programs using only a browser. Ask its AI, Replit Agent, and it builds an app for you.",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "Useful for personal learning and hobbies, app development at work, and companies."
+      },
+      "unique": [
+        {
+          "title": "A development environment with nothing to install",
+          "text": "Just open your browser to write programs and run them right away. There is no PC setup."
+        },
+        {
+          "title": "Replit Agent (AI that builds apps)",
+          "text": "Describe the app you want and the AI writes the program, running and checking it until it is finished."
+        },
+        {
+          "title": "Publish in one click",
+          "text": "Publish your app on the internet with one button."
+        },
+        {
+          "title": "Rewind your database",
+          "text": "On the Pro plan, you can return your database to its state up to 28 days earlier."
+        }
+      ],
+      "models": [
+        {
+          "name": "Not public (chosen automatically)",
+          "plan": "All plans",
+          "text": "Paid plans include a monthly allowance for using high-performance models."
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "Core",
+          "price": "$20/month ($18 billed yearly)",
+          "who": "Personal",
+          "text": "For personal projects and simple apps. Includes $20 a month for high-performance models."
+        },
+        {
+          "name": "Pro",
+          "price": "From $100/month (from $90 billed yearly)",
+          "who": "Work / Team",
+          "text": "Includes $100 a month for high-performance models, teamwork for up to 15 people and priority support."
+        },
+        {
+          "name": "Enterprise",
+          "price": "Contact sales",
+          "who": "Business",
+          "text": "Single sign-on, audit logs and advanced security."
+        }
+      ],
+      "priceNote": "US dollar prices from the official page (before tax, checked December 2026). Check the official site for what you can try for free.",
+      "pricingUrl": "https://replit.com/pricing",
+      "marks": [
+        {
+          "at": "input",
+          "label": "Input box: write the app you want"
+        },
+        {
+          "at": "plus",
+          "label": "+: attach images or documents"
+        },
+        {
+          "at": "top",
+          "label": "Preview: try your app on the spot and publish it"
+        }
+      ],
+      "steps": [
+        "Open replit.com and create an account.",
+        "Write the app you want in the box at the top.",
+        "Try the app the AI made in the preview and tell it what to fix.",
+        "Publish it on the internet with \"Deploy\"."
+      ],
+      "cautions": [
+        "If your published app gets more use, you may be charged extra."
+      ],
+      "sources": [
+        {
+          "label": "Replit official pricing page",
+          "url": "https://replit.com/pricing"
+        }
+      ]
+    },
+    "Civitai": {
+      "summary": "A community site for sharing image generation models (checkpoints and LoRAs) and sample work. You can also make images with those models in your browser.",
+      "for": {
+        "personal": true,
+        "business": false,
+        "text": "Mainly for individual creators."
+      },
+      "unique": [
+        {
+          "title": "One of the world's largest model-sharing sites",
+          "text": "Huge numbers of image generation models and LoRAs (extra data that adds a style or character) made by users are available."
+        },
+        {
+          "title": "See the prompts behind sample images",
+          "text": "Look at the instructions (prompts) and settings used for posted images and try something similar."
+        },
+        {
+          "title": "Buzz, the site's currency",
+          "text": "You use Buzz to generate images. If you share a model and others use it, you receive Buzz."
+        }
+      ],
+      "models": [
+        {
+          "name": "Stable Diffusion, FLUX and many more",
+          "plan": "Free and up",
+          "text": "Combine many public models with LoRAs made by users."
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "$0",
+          "who": "Personal",
+          "text": "Browse and download models, and generate images with Buzz."
+        },
+        {
+          "name": "Bronze",
+          "price": "$10/month",
+          "who": "Personal",
+          "text": "10,000 Buzz a month."
+        },
+        {
+          "name": "Silver",
+          "price": "$25/month",
+          "who": "Personal",
+          "text": "25,000 Buzz a month."
+        },
+        {
+          "name": "Gold",
+          "price": "$50/month",
+          "who": "Personal",
+          "text": "50,000 Buzz a month, plus a bonus when you buy Buzz."
+        }
+      ],
+      "priceNote": "These are estimates based on a review site (as of November 2026).",
+      "pricingUrl": "https://civitai.com/pricing",
+      "marks": [
+        {
+          "at": "top",
+          "label": "Search: look for models and images"
+        },
+        {
+          "at": "input",
+          "label": "Input box: describe the image you want (the prompt)"
+        },
+        {
+          "at": "toggle",
+          "label": "Settings: choose the model, LoRA and size"
+        }
+      ],
+      "steps": [
+        "Open civitai.com and create an account.",
+        "Look for images or models you like and check the prompts used.",
+        "From \"Create\", choose a model, write a prompt and make an image."
+      ],
+      "cautions": [
+        "It contains a lot of adult content, so check your display settings.",
+        "What you may use a model for, such as commercial use, differs from model to model. Read the description carefully.",
+        "Do not make images that resemble real people."
+      ],
+      "sources": [
+        {
+          "label": "Civitai pricing (Toolradar)",
+          "url": "https://toolradar.com/tools/civitai/pricing"
+        },
+        {
+          "label": "Guide to Civitai memberships (Civitai official)",
+          "url": "https://education.civitai.com/civitais-guide-to-membership-tiers/"
+        }
+      ]
+    },
+    "Liner": {
+      "summary": "An AI search for research and papers that prioritizes reliable sources. It has features for finding and citing papers and forming hypotheses.",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "There are plans for individuals such as students and researchers, and for teams and organizations."
+      },
+      "unique": [
+        {
+          "title": "Puts reliable sources first",
+          "text": "It answers with priority on reliable sources, such as papers and official information, and shows where the answer came from."
+        },
+        {
+          "title": "Liner Scholar (research agents)",
+          "text": "Agents help at each stage of research, including forming hypotheses, reviewing literature, finding citations and making surveys."
+        },
+        {
+          "title": "Choose from over 350 AI models",
+          "text": "Use models from many companies, including GPT, Claude, Gemini, Grok and DeepSeek (Pro and up)."
+        }
+      ],
+      "models": [
+        {
+          "name": "GPT-6.2 Sol / Claude Fable 5.2 / Gemini 4 Neon / Grok 4.7 and others",
+          "plan": "Pro and up",
+          "text": "Choose from each company's latest models."
+        },
+        {
+          "name": "Image models (Nano Banana 2.1 and others)",
+          "plan": "Free and up",
+          "text": "It can generate images too."
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "$0",
+          "who": "Personal",
+          "text": "Search, image generation and Deep Research. Shows ads, and you can add 1 file a day."
+        },
+        {
+          "name": "Pro",
+          "price": "$17.99/month ($14.99 billed yearly)",
+          "who": "Personal",
+          "text": "No ads, 20 files a day and over 350 models."
+        },
+        {
+          "name": "Max",
+          "price": "$35.99/month ($29.99 billed yearly)",
+          "who": "Personal",
+          "text": "Unlimited files and all Liner products."
+        },
+        {
+          "name": "Team",
+          "price": "$26.99 per person/month",
+          "who": "Business",
+          "text": "For 2 to 20 people. Your team's data is not used to train AI."
+        },
+        {
+          "name": "Enterprise",
+          "price": "Contact sales",
+          "who": "Business",
+          "text": "A dedicated contact, audit logs and more."
+        }
+      ],
+      "priceNote": "US dollar prices from the official page (checked December 2026).",
+      "pricingUrl": "https://liner.com/pricing",
+      "marks": [
+        {
+          "at": "top",
+          "label": "Products: switch between Search, Scholar (research) and Write (writing)"
+        },
+        {
+          "at": "input",
+          "label": "Input box: write what you want to know"
+        },
+        {
+          "at": "plus",
+          "label": "+: add papers or files"
+        },
+        {
+          "at": "toggle",
+          "label": "Model name: choose which AI to use"
+        }
+      ],
+      "steps": [
+        "Open liner.com and create an account.",
+        "Write what you want to know in the input box and send it.",
+        "Open the sources in the answer and check the content.",
+        "To look for papers, switch to \"Scholar\"."
+      ],
+      "cautions": [
+        "The free plan shows ads."
+      ],
+      "sources": [
+        {
+          "label": "Liner official pricing page",
+          "url": "https://liner.com/pricing"
+        }
+      ]
+    },
+    "Poe": {
+      "summary": "A service run by Quora for using many AIs, including ChatGPT, Claude and Gemini, on one screen. You can also make your own bots.",
+      "for": {
+        "personal": true,
+        "business": false,
+        "text": "Mainly for individuals. There is also an API for developers."
+      },
+      "unique": [
+        {
+          "title": "Many AIs in one place",
+          "text": "Switch between hundreds of AIs, including each company's latest models and bots that make images, video and audio."
+        },
+        {
+          "title": "Ask another AI the same question",
+          "text": "If you are not satisfied with an answer, put the same question straight to another AI and compare."
+        },
+        {
+          "title": "Make your own bots",
+          "text": "Make a bot for yourself, such as an English proofreader, just by writing instructions. You can publish it too."
+        }
+      ],
+      "models": [
+        {
+          "name": "Each company's latest models and hundreds of bots",
+          "plan": "Free and up",
+          "text": "GPT, Claude, Gemini, Grok, Veo and more. Higher-performing models use more points."
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "$0",
+          "who": "Personal",
+          "text": "Use it within the points you receive each day."
+        },
+        {
+          "name": "Paid plans",
+          "price": "From $5/month or from $19.99/month",
+          "who": "Personal",
+          "text": "Plans differ by the number of points you receive each month."
+        }
+      ],
+      "priceNote": "We could not load the official page, so these are estimates based on articles. How fast points run out differs greatly by model.",
+      "pricingUrl": "https://poe.com/subscribe",
+      "marks": [
+        {
+          "at": "top",
+          "label": "Bot name: choose which AI to use"
+        },
+        {
+          "at": "plus",
+          "label": "+: add files or images"
+        },
+        {
+          "at": "input",
+          "label": "Input box: write your question"
+        },
+        {
+          "at": "toggle",
+          "label": "@: call up another AI and ask again"
+        }
+      ],
+      "steps": [
+        "Open poe.com or install the app, then create an account.",
+        "Choose the AI (bot) you want from the list on the left.",
+        "Write a question in the input box. To ask another AI as well, call it up with \"@bot name\"."
+      ],
+      "cautions": [
+        "High-performance models and video bots can use up your points quickly."
+      ],
+      "sources": [
+        {
+          "label": "Poe pricing explained (Activepieces)",
+          "url": "https://www.activepieces.com/blog/poe-subscription-pricing-2026-plans-and-point-costs.md"
+        }
+      ]
+    },
+    "Mistral Vibe（旧Le Chat）": {
+      "summary": "The AI chat from France's Mistral AI, renamed from Le Chat to Mistral Vibe. It is known for very fast answers and a design that respects European privacy standards.",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "There are personal plans (Free, Pro) and company plans (Team, Enterprise)."
+      },
+      "unique": [
+        {
+          "title": "Very fast answers",
+          "text": "With its high-speed Flash answers, you wait less than with other AIs."
+        },
+        {
+          "title": "From Europe, with a focus on privacy",
+          "text": "It is built to meet Europe's strict standards for handling data."
+        },
+        {
+          "title": "Automatic work at set times",
+          "text": "Schedule tasks such as \"sum up the news every morning\" (up to 5 on the free plan)."
+        },
+        {
+          "title": "Verified news",
+          "text": "It has a feature that marks out news from reliable news organizations."
+        }
+      ],
+      "models": [
+        {
+          "name": "Mistral Large 4",
+          "plan": "Free and up",
+          "text": "The main model, for everyday questions through programming."
+        },
+        {
+          "name": "Mistral Small 4",
+          "plan": "Free and up",
+          "text": "A light, fast model."
+        },
+        {
+          "name": "Devstral / Voxtral / OCR 4.1",
+          "plan": "By purpose",
+          "text": "Devstral is for programming, Voxtral for speech, and OCR for reading documents."
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "$0",
+          "who": "Personal",
+          "text": "Chat, web search, image generation and connections to over 100 outside services, with usage limits."
+        },
+        {
+          "name": "Pro",
+          "price": "$14.99/month",
+          "who": "Personal",
+          "text": "More usage, faster responses, and creation of tables and slides. Students pay $5.99/month."
+        },
+        {
+          "name": "Team",
+          "price": "$24.99 per person/month",
+          "who": "Business",
+          "text": "Even more usage and 30GB of storage per person."
+        },
+        {
+          "name": "Enterprise",
+          "price": "Contact sales",
+          "who": "Business",
+          "text": "Installation in your own environment, and custom models and agents."
+        }
+      ],
+      "priceNote": "US dollar prices from the official page (before tax). You can also switch to euros (checked December 2026).",
+      "pricingUrl": "https://mistral.ai/pricing",
+      "marks": [
+        {
+          "at": "plus",
+          "label": "+: add files and connect outside services"
+        },
+        {
+          "at": "input",
+          "label": "Input box: write your question"
+        },
+        {
+          "at": "toggle",
+          "label": "Tools: choose web search, image generation, Canvas and more"
+        },
+        {
+          "at": "mic",
+          "label": "Microphone: talk by voice"
+        }
+      ],
+      "steps": [
+        "Open chat.mistral.ai and create an account.",
+        "Write a question in the input box and send it.",
+        "To make images or do research, choose the feature from the tools."
+      ],
+      "cautions": [
+        "Its answers in Japanese can be slightly less natural than those in English or French."
+      ],
+      "sources": [
+        {
+          "label": "Mistral Vibe official page",
+          "url": "https://mistral.ai/products/vibe"
+        },
+        {
+          "label": "Mistral AI official pricing page",
+          "url": "https://mistral.ai/pricing"
+        }
+      ],
+      "checked": "2026-12-27"
+    },
+    "AI Hay": {
+      "summary": "A question-and-answer AI app popular in Vietnam. It explains homework step by step and answers based on sources. The interface is in Vietnamese and English.",
+      "for": {
+        "personal": true,
+        "business": false,
+        "text": "Mainly for students and the general public in Vietnam."
+      },
+      "unique": [
+        {
+          "title": "Made for school and life in Vietnam",
+          "text": "Its features suit local life, such as explaining Vietnamese entrance exam questions, estimating which schools your score could get you into and advising on study paths."
+        },
+        {
+          "title": "Chatbots with a personality you choose",
+          "text": "Choose the personality you talk to, from humorous to serious."
+        },
+        {
+          "title": "Answers with sources",
+          "text": "It answers based on verified sources."
+        }
+      ],
+      "models": [
+        {
+          "name": "Not public",
+          "plan": "All plans",
+          "text": "The AI model it uses is not made public."
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "$0",
+          "who": "Personal",
+          "text": "Use the basic features."
+        },
+        {
+          "name": "AI Hay Pro",
+          "price": "$2.99/month or $29.99/year",
+          "who": "Personal",
+          "text": "Extra features. It has at times been offered free to students."
+        }
+      ],
+      "priceNote": "Prices are based on the App Store listing.",
+      "pricingUrl": "https://ai-hay.vn",
+      "marks": [
+        {
+          "at": "input",
+          "label": "Input box: write your question (Vietnamese or English)"
+        },
+        {
+          "at": "plus",
+          "label": "Camera: take a photo of a problem and ask about it"
+        },
+        {
+          "at": "top",
+          "label": "Character: choose the personality you talk to"
+        }
+      ],
+      "steps": [
+        "Open ai-hay.vn or install the app.",
+        "Write a question, or take a photo of a problem and send it."
+      ],
+      "cautions": [
+        "It does not support Japanese."
+      ],
+      "sources": [
+        {
+          "label": "AI Hay (App Store)",
+          "url": "https://apps.apple.com/app/id1567885193"
+        },
+        {
+          "label": "How AI apps are used in Vietnam (VnExpress)",
+          "url": "https://e.vnexpress.net/news/business/vietnamese-ai-app-outpaces-global-rivals-as-local-user-engagement-climbs-5105558.html"
+        }
+      ]
+    },
+    "Bolt.new": {
+      "summary": "An AI that builds web apps in your browser from written instructions and runs them right away. You can publish what you make directly.",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "There are plans for individuals, teams and companies."
+      },
+      "unique": [
+        {
+          "title": "Runs right in your browser",
+          "text": "Your app is built inside the browser with nothing installed on your PC, and you can run and check it on the spot."
+        },
+        {
+          "title": "Publishing and hosting included",
+          "text": "Publish the websites and apps you make directly. You can set up a database too."
+        },
+        {
+          "title": "Edit the program directly",
+          "text": "Besides asking AI, you can rewrite the program shown on screen yourself."
+        },
+        {
+          "title": "Unused amounts carry over",
+          "text": "On paid plans, tokens (your usage allowance) that you do not use carry over to the next month."
+        }
+      ],
+      "models": [
+        {
+          "name": "Not public",
+          "plan": "All plans",
+          "text": "How much you can use is set by tokens (your usage allowance)."
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "$0",
+          "who": "Personal",
+          "text": "300,000 tokens a day and 1 million a month. Your site shows the Bolt logo."
+        },
+        {
+          "name": "Pro",
+          "price": "$25/month",
+          "who": "Personal",
+          "text": "From 10 million tokens a month, no logo and your own domain."
+        },
+        {
+          "name": "Teams",
+          "price": "$30 per person/month",
+          "who": "Team",
+          "text": "Combined billing and member management."
+        },
+        {
+          "name": "Enterprise",
+          "price": "Contact sales",
+          "who": "Business",
+          "text": "Single sign-on, audit logs and 24-hour support."
+        }
+      ],
+      "priceNote": "US dollar prices from the official page (billed monthly). Yearly billing is up to 28% cheaper (checked December 2026).",
+      "pricingUrl": "https://bolt.new/pricing",
+      "marks": [
+        {
+          "at": "input",
+          "label": "Input box: write the app you want"
+        },
+        {
+          "at": "plus",
+          "label": "+: attach images or design documents"
+        },
+        {
+          "at": "top",
+          "label": "Preview: try your app and publish it"
+        }
+      ],
+      "steps": [
+        "Open bolt.new and create an account.",
+        "Write the app you want in the input box.",
+        "Check how it works in the preview on the right and tell it what to fix.",
+        "Publish it on the internet with \"Deploy\"."
+      ],
+      "cautions": [
+        "Tokens on the free plan do not carry over to the next month."
+      ],
+      "sources": [
+        {
+          "label": "Bolt.new official pricing page",
+          "url": "https://bolt.new/pricing"
+        }
+      ]
+    },
+    "Chatbot App": {
+      "summary": "An AI chat for using more than 35 AIs, such as GPT, Claude, Gemini and DeepSeek, on one screen.",
+      "for": {
+        "personal": true,
+        "business": false,
+        "text": "A service for individuals (team features are in preparation)."
+      },
+      "unique": [
+        {
+          "title": "More than 35 AIs in one place",
+          "text": "Switch between chat AIs from many companies and more than 10 image generation AIs."
+        },
+        {
+          "title": "Compare the same question across AIs",
+          "text": "Have several AIs answer the same question and compare them, which makes mistakes easier to spot."
+        },
+        {
+          "title": "Deep Research and Agent Mode",
+          "text": "It can also write research reports and carry out tasks for you (Pro)."
+        }
+      ],
+      "models": [
+        {
+          "name": "GPT-5.6 Luna",
+          "plan": "Free",
+          "text": "Available with usage limits."
+        },
+        {
+          "name": "GPT-5.6 Sol / Claude Opus 5 / Gemini 3.1 Pro / DeepSeek V4 Pro and others",
+          "plan": "Pro",
+          "text": "Choose from high-performance models by many companies."
+        },
+        {
+          "name": "FLUX 1.1 Pro / GPT Image 2.0 and others",
+          "plan": "Pro",
+          "text": "Image generation models."
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "$0",
+          "who": "Personal",
+          "text": "GPT-5.6 Luna with usage limits, and basic web search."
+        },
+        {
+          "name": "Pro",
+          "price": "$29.99/month",
+          "who": "Personal",
+          "text": "High-performance models, image generation, PDF and Excel reading, Deep Research and more. The first week is a $1.99 trial."
+        }
+      ],
+      "priceNote": "US dollar prices from the official site (checked December 2026).",
+      "pricingUrl": "https://chatbotapp.ai",
+      "marks": [
+        {
+          "at": "top",
+          "label": "Model name: choose which AI to use"
+        },
+        {
+          "at": "plus",
+          "label": "+: add files or images"
+        },
+        {
+          "at": "input",
+          "label": "Input box: write your question"
+        },
+        {
+          "at": "toggle",
+          "label": "Compare: show answers from several AIs side by side"
+        }
+      ],
+      "steps": [
+        "Open chatbotapp.ai.",
+        "Choose the AI you want at the top of the screen and write your question."
+      ],
+      "cautions": [
+        "When the $1.99 trial ends, it switches automatically to a $29.99/month subscription. If you do not want to continue, cancel during the trial.",
+        "This is not an official service of OpenAI or the other AI companies."
+      ],
+      "sources": [
+        {
+          "label": "Chatbot App official site",
+          "url": "https://chatbotapp.ai"
+        }
+      ]
+    },
+    "ChatPDF": {
+      "summary": "A service for asking AI about a PDF just by uploading it. Answers include the page numbers they came from.",
+      "for": {
+        "personal": true,
+        "business": true,
+        "text": "Useful for students reading papers and for checking documents at work."
+      },
+      "unique": [
+        {
+          "title": "Page numbers on answers",
+          "text": "It shows the page an answer is based on. Press it to jump there and check."
+        },
+        {
+          "title": "Simple and ready to use",
+          "text": "Just drop a PDF on the screen and start asking."
+        },
+        {
+          "title": "Works with Japanese PDFs",
+          "text": "It can read Japanese PDFs and take questions in Japanese. You can also have an English paper summarized in Japanese."
+        }
+      ],
+      "models": [
+        {
+          "name": "Not public",
+          "plan": "All plans",
+          "text": "The AI model it uses is not made public."
+        }
+      ],
+      "modelNote": "",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "$0",
+          "who": "Personal",
+          "text": "Up to 2 PDFs a day, 120 pages each (estimate)."
+        },
+        {
+          "name": "Plus",
+          "price": "See official site",
+          "who": "Personal",
+          "text": "No daily limit, up to 2,000 pages each (estimate)."
+        }
+      ],
+      "priceNote": "We could not load the official pricing page, and review sites gave very different amounts, so check the price on the official site.",
+      "pricingUrl": "https://www.chatpdf.com",
+      "marks": [
+        {
+          "at": "plus",
+          "label": "Upload: drop your PDF here"
+        },
+        {
+          "at": "input",
+          "label": "Input box: ask about the PDF"
+        },
+        {
+          "at": "top",
+          "label": "PDF view: press a page number in the answer to jump there"
+        }
+      ],
+      "steps": [
+        "Open chatpdf.com and upload a PDF.",
+        "When the summary of the PDF appears, write a question in the input box.",
+        "Press the page number in the answer to check the original text."
+      ],
+      "cautions": [
+        "Do not upload confidential company documents or PDFs containing personal information."
+      ],
+      "sources": [
+        {
+          "label": "ChatPDF pricing (Toolradar)",
+          "url": "https://toolradar.com/tools/chatpdf/pricing"
+        }
+      ]
+    },
+    "Muse": {
+      "summary": "A personal AI agent from Meta, which runs Facebook and Instagram. Beyond chatting, it sends email, makes bookings, shops and arranges schedules for you. It launched in September 2026 and has been available in Japan since October 23.",
+      "for": {
+        "personal": true,
+        "business": false,
+        "text": "A service for individuals. In Japan it is for people aged 18 and over."
+      },
+      "unique": [
+        {
+          "title": "Carries work through to the end for you",
+          "text": "Tell it a goal and it makes a plan, opens a browser, fills in forms, negotiates and moves the work forward itself. It keeps working after you close the app and tells you when there is progress."
+        },
+        {
+          "title": "Always checks before important actions",
+          "text": "It always asks you before important actions, such as sending an email or buying something. You can also see a record of what it has done and what it plans to do."
+        },
+        {
+          "title": "Designed not to see passwords or card numbers",
+          "text": "It runs on an isolated cloud computer just for you (Muse Secure VM), and Muse itself cannot see your passwords or payment details."
+        },
+        {
+          "title": "Connections with Japanese services",
+          "text": "Besides Gmail, Google Calendar and Instagram, it is working on connections with the Japanese services Mercari, Money Forward ME and Ticket Pia."
+        }
+      ],
+      "models": [
+        {
+          "name": "Muse Spark",
+          "plan": "Free and up",
+          "text": "Described as the highest-performing model Meta has made so far."
+        }
+      ],
+      "modelNote": "This is a separate service from Meta AI (meta.ai).",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "¥0",
+          "who": "Personal",
+          "text": "Use many basic features for free (with a weekly limit)."
+        },
+        {
+          "name": "Paid plans",
+          "price": "From ¥2,799/month (in the US, $20/month and $100/month)",
+          "who": "Personal",
+          "text": "For people who want to hand over more work."
+        }
+      ],
+      "priceNote": "The official announcement does not give prices, so these are estimates based on news reports.",
+      "pricingUrl": "https://muse.ai",
+      "marks": [
+        {
+          "at": "top",
+          "label": "Activity log: check what Muse has done and what it will do"
+        },
+        {
+          "at": "plus",
+          "label": "+: send photos or documents"
+        },
+        {
+          "at": "input",
+          "label": "Input box: write what you want done"
+        },
+        {
+          "at": "mic",
+          "label": "Microphone: ask by voice"
+        }
+      ],
+      "steps": [
+        "Install the iPhone or Android app, or open muse.ai, and sign up.",
+        "If you need them, turn on connections such as Gmail and Google Calendar (you can also choose how much to allow).",
+        "Write what you want done (for example, \"Suggest 3 places to stay in Kyoto for our family trip next month\").",
+        "It asks you before sending email or making payments, so check the details and approve."
+      ],
+      "cautions": [
+        "In Japan it is available only to people aged 18 and over.",
+        "You will be trusting it with a lot of personal information, such as email and schedules. Connect only what you need.",
+        "Some features, such as advanced voice mode and avatars, are not yet available in Japan.",
+        "You can also set it not to use your conversations to train AI."
+      ],
+      "sources": [
+        {
+          "label": "Muse launches in Japan (Meta official news, Japanese)",
+          "url": "https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/"
+        },
+        {
+          "label": "Introducing Muse (Meta official news)",
+          "url": "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"
+        },
+        {
+          "label": "Report on the Muse launch in Japan (gihyo.jp, Japanese)",
+          "url": "https://gihyo.jp/article/2026/10/muse-launches-in-japan"
+        }
+      ]
+    }
+  }
+}
