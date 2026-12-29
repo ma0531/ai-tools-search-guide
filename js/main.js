@@ -983,12 +983,93 @@ const COUNTRY_EN = {
     'スウェーデン': 'Sweden', 'スペイン': 'Spain', 'スロベニア': 'Slovenia', 'チェコ': 'Czechia', 'デンマーク': 'Denmark',
     'ドイツ': 'Germany', 'ニュージーランド': 'New Zealand', 'ノルウェー': 'Norway', 'フランス': 'France',
     'ブラジル': 'Brazil', 'ポーランド': 'Poland', 'ルクセンブルク': 'Luxembourg', 'ロシア': 'Russia', '中国': 'China',
-    '中国（香港）': 'China (Hong Kong)', '台湾': 'Taiwan', 'アルメニア': 'Armenia', 'イタリア': 'Italy', 'インドネシア': 'Indonesia', 'キプロス': 'Cyprus', 'ジョージア': 'Georgia', 'スロバキア': 'Slovakia', 'ハンガリー': 'Hungary', 'フィリピン': 'Philippines', 'フィンランド': 'Finland', 'ブルガリア': 'Bulgaria', 'ベトナム': 'Vietnam', 'ベルギー': 'Belgium', 'マレーシア': 'Malaysia', 'ラトビア': 'Latvia', 'リトアニア': 'Lithuania', 'ルーマニア': 'Romania', '日本': 'Japan', '要確認': 'Unconfirmed', '不明': 'Unknown', '韓国': 'South Korea'
+    '中国（香港）': 'China (Hong Kong)', '台湾': 'Taiwan', 'アルメニア': 'Armenia', 'イタリア': 'Italy', 'インドネシア': 'Indonesia', 'キプロス': 'Cyprus', 'ジョージア': 'Georgia', 'スロバキア': 'Slovakia', 'ハンガリー': 'Hungary', 'フィリピン': 'Philippines', 'フィンランド': 'Finland', 'ブルガリア': 'Bulgaria', 'ベトナム': 'Vietnam', 'ベルギー': 'Belgium', 'マレーシア': 'Malaysia', 'ラトビア': 'Latvia', 'リトアニア': 'Lithuania', 'ルーマニア': 'Romania', '日本': 'Japan', '要確認': 'Unconfirmed', '不明': 'Unknown', '韓国': 'South Korea',
+    'エストニア': 'Estonia', 'タイ': 'Thailand', 'トルコ': 'Türkiye'
 };
 const COMPANY_EN = {
     '秘塔科技': 'Metaso Technology', '東京科学大学': 'Institute of Science Tokyo', '国立情報学研究所': 'National Institute of Informatics',
     'scikit-learnコミュニティ（Inria発）': 'scikit-learn community (from Inria)', 'UVRチーム': 'UVR team', 'ヒホ': 'Hiho',
-    'ゼンプロダクツ': 'Zen Products', 'デジタルレシピ': 'Digital Recipe', 'リュブリャナ大学': 'University of Ljubljana'
+    'ゼンプロダクツ': 'Zen Products', 'デジタルレシピ': 'Digital Recipe', 'リュブリャナ大学': 'University of Ljubljana',
+    'AIdeaLab（旧AI Picasso）': 'AIdeaLab (formerly AI Picasso)',
+    'Ai2（アレン人工知能研究所）': 'Ai2 (Allen Institute for AI)',
+    'Amp（Sourcegraph発）': 'Amp (from Sourcegraph)',
+    'GMO天秤AI': 'GMO Tenbin AI',
+    'GRASグループ': 'GRAS Group',
+    'Genesis（大学の共同研究）': 'Genesis (joint university research)',
+    'Invoke（オープンソース版）': 'Invoke (open-source edition)',
+    'Lichess（非営利）': 'Lichess (nonprofit)',
+    'MONAI（NVIDIA・キングス・カレッジ・ロンドンほか）': 'MONAI (NVIDIA, King\'s College London and others)',
+    'Megagon Labs（リクルート）': 'Megagon Labs (Recruit)',
+    'NTTアドバンステクノロジ': 'NTT Advanced Technology',
+    'NTTドコモビジネス': 'NTT DOCOMO BUSINESS',
+    'OpenDataLab（上海AIラボ）': 'OpenDataLab (Shanghai AI Laboratory)',
+    'Pl@ntNet（研究機関の共同事業）': 'Pl@ntNet (joint project of research institutes)',
+    'SB Intuitions（ソフトバンク）': 'SB Intuitions (SoftBank)',
+    'SpaceXSI（旧Anysphere）': 'SpaceXSI (formerly Anysphere)',
+    'UCバークレー（オープンソース）': 'UC Berkeley (open source)',
+    'vLLMプロジェクト（UCバークレー発）': 'vLLM project (from UC Berkeley)',
+    '石原淳也ほか（オープンソース）': 'Junya Ishihara and others (open source)',
+    'くふうAIスタジオ': 'Kufu AI Studio',
+    'みらい翻訳': 'Mirai Translate',
+    'アイシン': 'Aisin',
+    'アドバンスト・メディア': 'Advanced Media',
+    'アルク・Riiid': 'ALC / Riiid',
+    'イルシル': 'Irusiru',
+    'ウェブライダー': 'Web Rider',
+    'エディンバラ大学': 'University of Edinburgh',
+    'エピックベース': 'Epicbase',
+    'エムティーアイ': 'MTI',
+    'エーアイ': 'AI, Inc. (Japan)',
+    'カリフォルニア大学サンディエゴ校ほか': 'UC San Diego and others',
+    'カーネギーメロン大学': 'Carnegie Mellon University',
+    'ケンブリッジ大学': 'University of Cambridge',
+    'コクー': 'Cocoo',
+    'サイバーエージェント': 'CyberAgent',
+    'シェアモル': 'Sharemol',
+    'シャムロック・レコード': 'Shamrock Records',
+    'シロワニ': 'Shirowani',
+    'ジョージア工科大学': 'Georgia Tech',
+    'スタジオ・ケイ': 'Studio K',
+    'スタンフォード大学': 'Stanford University',
+    'スピークバディ': 'SpeakBuddy',
+    'ソウル大学などの研究者': 'Researchers at Seoul National University and others',
+    'ソニー': 'Sony',
+    'テクノスピーチ': 'Techno-Speech',
+    'ドイツがん研究センター（DKFZ）': 'German Cancer Research Center (DKFZ)',
+    'ドイツ航空宇宙センター（DLR）': 'German Aerospace Center (DLR)',
+    'ナレッジセンス': 'Knowledge Sense',
+    'ニューヨーク大学': 'New York University',
+    'ネクストラボ': 'Nextlab',
+    'ハワード・ヒューズ医学研究所': 'Howard Hughes Medical Institute',
+    'ハーバード大学': 'Harvard University',
+    'バイオーム': 'Biome',
+    'バーゼル大学病院': 'University Hospital Basel',
+    'フィート（NICTの技術）': 'Feat (NICT technology)',
+    'フリー': 'freee',
+    'ブロード研究所': 'Broad Institute',
+    'ヘルシンキ大学・MinnaLearn': 'University of Helsinki / MinnaLearn',
+    'ペライチ': 'Peraichi',
+    'ポケトーク': 'Pocketalk',
+    'マサチューセッツ工科大学': 'MIT',
+    'マネーフォワード': 'Money Forward',
+    'ミッドナイトブレックファスト': 'Midnight Breakfast',
+    'モノグサ': 'Monoxer',
+    'ヤマハ': 'Yamaha',
+    'ユトレヒト大学': 'Utrecht University',
+    'ユーザーローカル': 'User Local',
+    'ライフログテクノロジー': 'Life Log Technology',
+    'リコー': 'Ricoh',
+    'レアゾン・ホールディングス': 'Reazon Holdings',
+    '上海交通大学ほか': 'Shanghai Jiao Tong University and others',
+    '八楽': 'Yaraku',
+    '千葉工業大学': 'Chiba Institute of Technology',
+    '南洋理工大学': 'Nanyang Technological University',
+    '国立国会図書館': 'National Diet Library',
+    '情報通信研究機構（NICT）': 'NICT (Japan)',
+    '朝日新聞社': 'The Asahi Shimbun',
+    '楽天グループ': 'Rakuten Group',
+    '樋口耕一（立命館大学）': 'Koichi Higuchi (Ritsumeikan University)',
+    '香港科技大学ほか': 'HKUST and others'
 };
 const PRICING_EN = { '完全無料': 'Completely free', '無料枠あり': 'Free tier', 'トライアルのみ': 'Trial only' };
 const DEFAULT_LIMIT_EN = {
@@ -1060,7 +1141,12 @@ const isEn = () => LANG === 'en';
 // データの表示用（英語のときは英語の項目を使う）
 function nameOf(t) { return isEn() && t.nameEn ? t.nameEn : t.name; }
 function countryOf(t) { return isEn() ? (COUNTRY_EN[t.country] || t.country) : t.country; }
-function companyOf(t) { return isEn() ? (COMPANY_EN[t.company] || t.company) : t.company; }
+function companyOf(t) {
+    if (!isEn()) return t.company;
+    // 表にない会社名は、「（オープンソース）」やカッコ・中点だけを英語の書き方に直す
+    return COMPANY_EN[t.company] || t.company.replace(/（オープンソース）/g, ' (open source)')
+        .replace(/（/g, ' (').replace(/）/g, ')').replace(/・/g, ' / ');
+}
 // 日本語の画面でだけ表示名を変えるカテゴリ（データ上の値やURLの値はそのまま使う）
 const CATEGORY_JA_LABEL = {
     [TOP10_CAT]: 'よく使われるAIサイトTOP10',
