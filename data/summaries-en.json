@@ -5404,6 +5404,11 @@
    "summary": "Free software for turning an RC car into one that drives itself. It is a fun way to learn how self-driving works.",
    "who": "Makers who want to learn about self-driving",
    "example": "Build a small car that follows a track"
+  },
+  "Agent Parts": {
+   "summary": "A free English catalog that lets AI agents look up developer tools and APIs. It is not an AI model itself; you connect it to an AI you already use.",
+   "who": "Developers who build with AI",
+   "example": "Ask your AI to find tools for web search"
   }
  }
 }
