@@ -42,9 +42,9 @@
           "text": "2026年11月に登場した高性能モデル。ふだんの会話向けに調整され、写真の細かい部分の読み取りやWeb検索の指示に従う力が上がっています。"
         },
         {
-          "name": "GPT-6.2 Astra",
-          "plan": "Plus〜（Proで最大限）",
-          "text": "最上位の推論モデル。専門的な調査や難しい問題に向いています。"
+          "name": "GPT-6.3 Astra",
+          "plan": "Plus〜（Work・Codex）",
+          "text": "2026年12月11日に登場した、プログラミング・デザイン・分析が得意な高性能モデル。音声や動画の中身も読み取れます。GPT-6.2 Astraの後継で、WorkとCodexで選べます（順番に提供中）。"
         },
         {
           "name": "GPT-5.6 Luna",
@@ -144,9 +144,13 @@
         {
           "label": "GPT-6.2 Solの提供とGPT-5.6 Solの終了予定（9to5Mac）",
           "url": "https://9to5mac.com/2026/11/23/chatgpt-expands-gpt-6-2-sol-as-openai-sets-retirement-date-for-two-models/"
+        },
+        {
+          "label": "GPT-6.3 Astraの紹介（OpenAI 公式）",
+          "url": "https://learn.chatgpt.com/docs/whats-new/gpt-63-astra"
         }
       ],
-      "checked": "2026-12-27"
+      "checked": "2027-01-02"
     },
     "Google Gemini": {
       "summary": "Googleが開発したAIです。Gmail・Googleドライブ・カレンダー・マップ・YouTubeなどGoogleのサービスとつながるのが最大の特徴で、画像の編集や動画づくりも得意です。",
@@ -703,8 +707,8 @@
         "「作成」から、自分だけのキャラクターも作れます。"
       ],
       "cautions": [
-        "運営会社は2026年10月に、米国で破産法（会社の立て直しの手続き）を申請しました。サービスは続いていますが、今後変わる可能性があります。大事な会話は控えを残し、有料プランの契約は慎重に考えましょう。",
-        "2025年11月から、18歳未満は自由な会話ができなくなりました（Storiesなど一部の機能は利用可能）。年齢確認が求められることがあります。",
+        "運営会社は2026年10月に米国で破産法の手続きを申請し、12月に裁判所が新しい会社への売却を認めました。サービスは新しい運営会社のもとで続く予定です。18歳以上の人は、これまでの会話を残すかどうかを選ぶ画面が順番に表示されます（選ばないと3年後に消えます）。有料プランの契約は慎重に考えましょう。",
+        "18歳未満は、数週間のうちに使えなくなると案内されています（データの書き出しは期間限定で申し込めます）。閲覧だけになったアカウントは、年齢確認をすると使い続けられます。",
         "キャラクターの発言は作り話です。本物の人物の意見ではありません。",
         "長時間使いすぎないよう、時間を決めて楽しみましょう。"
       ],
@@ -712,6 +716,14 @@
         {
           "label": "破産法の申請についての報道（CBS News）",
           "url": "https://www.cbsnews.com/news/character-ai-files-bankruptcy-disney-license/"
+        },
+        {
+          "label": "運営会社の変更についてのQ&A（Character.AI 公式・英語）",
+          "url": "https://blog.character.ai/faq-smirks-and-pangs/"
+        },
+        {
+          "label": "売却の承認についての報道（The Next Web・英語）",
+          "url": "https://thenextweb.com/news/character-ai-sale-approved-disney-licence-smirks-pangs"
         },
         {
           "label": "Character.AI 公式サイト",
@@ -722,7 +734,7 @@
           "url": "https://www.dawiso.com/glossary/character-ai-safety-guide"
         }
       ],
-      "checked": "2026-12-27"
+      "checked": "2027-01-02"
     },
     "Perplexity": {
       "summary": "答えに必ず出典のリンクを付ける「AI検索エンジン」です。たくさんのWebサイトをまとめて調べ、根拠つきで分かりやすく要約してくれます。",
@@ -2139,12 +2151,12 @@
         },
         {
           "name": "Team",
-          "price": "公式で確認",
+          "price": "1人 月40ドル（年払いなら35ドル）",
           "who": "法人",
           "text": "チームでの利用向け。"
         }
       ],
-      "priceNote": "解説記事をもとにした目安です。2026年12月31日までは、有料プランならチャットと画像生成をクレジットを使わずに利用できます。",
+      "priceNote": "公式ヘルプのドル表示です（2027年1月確認）。PlusとProでは、チャットと画像生成を主要モデルならクレジットを使わずに利用できます（上位モデルはクレジットが必要。Plusは上限を超えるとクレジットを使います）。この内容は2027年6月30日まで有効とされています。",
       "pricingUrl": "https://www.genspark.ai/pricing",
       "marks": [
         {
@@ -2175,10 +2187,15 @@
       ],
       "sources": [
         {
+          "label": "Gensparkの会員プラン（公式ヘルプ・英語）",
+          "url": "https://www.genspark.ai/helpcenter/membership-plans"
+        },
+        {
           "label": "Gensparkの料金解説（eesel AI）",
           "url": "https://www.eesel.ai/ja/blog/genspark-ai-pricing"
         }
-      ]
+      ],
+      "checked": "2027-01-02"
     },
     "Replit": {
       "summary": "ブラウザだけでプログラムを書いて動かし、公開まででき、AI（Replit Agent）に頼むとアプリを作ってくれるサービスです。",
