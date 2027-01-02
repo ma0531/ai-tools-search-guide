@@ -42,9 +42,9 @@
           "text": "A high-performance model released in November 2026. It is tuned for everyday conversation and is better at reading fine details in photos and following web search instructions."
         },
         {
-          "name": "GPT-6.2 Astra",
-          "plan": "Plus and up (most on Pro)",
-          "text": "The top reasoning model. Good for specialist research and hard problems."
+          "name": "GPT-6.3 Astra",
+          "plan": "Plus and up (Work and Codex)",
+          "text": "A high-performance model released on December 11, 2026, strong at coding, design and analysis. It can also understand audio and video. It follows GPT-6.2 Astra and can be chosen in Work and Codex (rolling out in stages)."
         },
         {
           "name": "GPT-5.6 Luna",
@@ -144,9 +144,13 @@
         {
           "label": "GPT-6.2 Sol rollout and planned end of GPT-5.6 Sol (9to5Mac)",
           "url": "https://9to5mac.com/2026/11/23/chatgpt-expands-gpt-6-2-sol-as-openai-sets-retirement-date-for-two-models/"
+        },
+        {
+          "label": "Introducing GPT-6.3 Astra (OpenAI official)",
+          "url": "https://learn.chatgpt.com/docs/whats-new/gpt-63-astra"
         }
       ],
-      "checked": "2026-12-27"
+      "checked": "2027-01-02"
     },
     "Google Gemini": {
       "summary": "An AI developed by Google. Its biggest feature is its connection to Google services such as Gmail, Drive, Calendar, Maps and YouTube. It is also good at editing images and making video.",
@@ -703,8 +707,8 @@
         "You can also make your own character from \"Create\"."
       ],
       "cautions": [
-        "In October 2026 the company filed for bankruptcy protection in the US, a process for rebuilding a company. The service continues but may change. Keep copies of important chats and think carefully before buying a paid plan.",
-        "Since November 2025, people under 18 can no longer chat freely (some features, such as Stories, are available). You may be asked to verify your age.",
+        "The company filed for bankruptcy protection in the US in October 2026, and in December a court approved its sale to a new company. The service is set to continue under the new owner. Adults will be shown a screen asking whether to keep their past chats (if you do not choose, they are deleted after 3 years). Think carefully before buying a paid plan.",
+        "People under 18 are being told they will lose access within weeks (they can ask for an export of their data for a limited time). If your account has become read-only, verify your age to keep using it.",
         "What characters say is fiction. It is not the opinion of any real person.",
         "Set a time limit so that you do not use it for too long."
       ],
@@ -712,6 +716,14 @@
         {
           "label": "Report on the bankruptcy filing (CBS News)",
           "url": "https://www.cbsnews.com/news/character-ai-files-bankruptcy-disney-license/"
+        },
+        {
+          "label": "Q&A about the new owner (Character.AI official)",
+          "url": "https://blog.character.ai/faq-smirks-and-pangs/"
+        },
+        {
+          "label": "Report on the approved sale (The Next Web)",
+          "url": "https://thenextweb.com/news/character-ai-sale-approved-disney-licence-smirks-pangs"
         },
         {
           "label": "Character.AI official site",
@@ -722,7 +734,7 @@
           "url": "https://www.dawiso.com/glossary/character-ai-safety-guide"
         }
       ],
-      "checked": "2026-12-27"
+      "checked": "2027-01-02"
     },
     "Perplexity": {
       "summary": "An AI search engine that always adds source links to its answers. It checks many websites at once and gives clear summaries with evidence.",
@@ -2139,12 +2151,12 @@
         },
         {
           "name": "Team",
-          "price": "See official site",
+          "price": "$40 per person/month ($35 billed yearly)",
           "who": "Business",
           "text": "For use by teams."
         }
       ],
-      "priceNote": "These are estimates based on articles. Until December 31, 2026, paid plans can use chat and image generation without spending credits.",
+      "priceNote": "Dollar prices from the official help page (checked January 2027). On Plus and Pro, chat and image generation with core models do not use credits (flagship models do, and Plus uses credits once you pass the limit). These benefits are stated as valid through June 30, 2027.",
       "pricingUrl": "https://www.genspark.ai/pricing",
       "marks": [
         {
@@ -2175,10 +2187,15 @@
       ],
       "sources": [
         {
+          "label": "Genspark membership plans (official help)",
+          "url": "https://www.genspark.ai/helpcenter/membership-plans"
+        },
+        {
           "label": "Genspark pricing explained (eesel AI, Japanese)",
           "url": "https://www.eesel.ai/ja/blog/genspark-ai-pricing"
         }
-      ]
+      ],
+      "checked": "2027-01-02"
     },
     "Replit": {
       "summary": "A service for writing, running and publishing programs using only a browser. Ask its AI, Replit Agent, and it builds an app for you.",

@@ -4935,11 +4935,6 @@
    "who": "People who want AI to handle programming work",
    "example": "Ask it to find and fix the cause of an error"
   },
-  "Jules": {
-   "summary": "Google's coding agent. Give it code on GitHub and it works on fixes and other tasks in the background, then shows you the result.",
-   "who": "Developers who want to hand off small fixes",
-   "example": "Ask it to update old dependencies in one go"
-  },
   "DeepWiki": {
    "summary": "A site where AI turns public GitHub projects into wiki-style documentation. You can view diagrams and ask questions.",
    "who": "People who want to understand open-source code",
